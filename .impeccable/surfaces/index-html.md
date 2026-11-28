@@ -7,24 +7,24 @@ related_targets: []
 
 # Surface: index.html (single-page portfolio)
 
-Scope: whole site, one scrolling page. Visitor mode: Experience (portfolio) with a Read register: the work and credentials lead, the interface recedes.
+Scope: whole site, one scrolling page. Visitor mode: Experience (portfolio) with a Read register: the work and credentials lead; the play layer invites exploring and never blocks reading.
 
 Audience and job: recruiters, internship coordinators, hackathon organizers verifying Kim De Guzman's credentials and projects in under two minutes, often on a phone from a resume or LinkedIn link. Action: contact by email, or open GitHub/LinkedIn.
 
 Proof/content: real content only: education, skills, three internships/trainings, two organizations, five projects with screenshots, the Pieces of Home trailer (0:57) and the DevTayo launch film (2:54), three awards, six certificates, contact links.
 
-Constraints: plain HTML/CSS/JS, zero build, Vercel static. Monochrome colorway pinned by the user (same gray ramp, dark default, light theme). Not themed on Kim's hometown or region (user ruling, 2026-11-29). Kuro the cat stays as is. The bryllim.com look (sidebar rail, pixel display font, mono micro-labels, halftone dots, soft rounded cards) is the anti-reference.
+Constraints: plain HTML/CSS/JS, zero build, Vercel static. Monochrome colorway pinned by the user (same gray ramp, dark default, light theme). Minimal type like Bryl Lim's portfolio (user ruling, 2026-11-29: the gallery's type was "too much"): small Geist and Geist Mono, no expanded display capitals. Fun and interactive, 2D/3D welcome (same ruling). Not themed on Kim's hometown or region. Kuro the cat stays as is. Do not copy bryllim.com's structure or signature devices (sidebar rail, pixel display font, halftone dots).
 
 ## Direction contract
 
-THESIS: Kim's work hung as a catalogued collection: every system shipped, honour won and paper earned is an object with a catalogue number, a plain-spoken tombstone label and a matted plate. Refuses the dev-portfolio card grid and the sidebar-rail clone.
+THESIS: the portfolio is played as a quiet level-select: ten stages from Start to Contact, mapped on a 3D board you can turn, a marker that hops to wherever you are, and stages that stay explored. Refuses the static developer-portfolio scroll and the gallery wall it replaces.
 
-OWN-WORLD: gallery wall ground (#0c0c0f lights-down, #f0f0ed lights-up), ink #f4f4f5 / #0a0a0a, nine-step gray ramp, no accent; colour only inside photographs and official marks. Archivo throughout: expanded heavy caps for titles, normal width for labels and text, tabular figures for catalogue numbers, no mono. Square-cornered mats with a fine bevel line, thin black frames on a salon wall, track-light pools in lights-down and cast shadows in lights-up. No card shells, no halftone, no pills.
+OWN-WORLD: monochrome game UI on the incumbent ramp (#0c0c0f night, #f0f0ed day; ink #f4f4f5 / #0a0a0a). Isometric blocks with fine edges on a base plate; unexplored blocks in dashed outline; the selected block's top filled with ink. Key-cap controls with a pressed lip, printed key legends, a selection-cursor triangle on menu rows, a pause menu. Geist for text, Geist Mono for numbers, counters and keys. Radii 5 to 16px.
 
-STORY: the visitor reads the entrance wall (name, roles, wall text), follows the gallery guide room by room, plays the two films, reads tombstone labels that say what each work is, who it was for and what it won, checks the certificates on the salon wall, and writes from the inquiries desk.
+STORY: the visitor meets Kim's name and the board, sees ten stages and where the work sits, clicks or keys to a stage (or simply scrolls), watches the marker hop and stages light up, plays the two films in Projects, reads honours and certificates, and ends at Contact with the email one key away.
 
-FIRST VIEWPORT: thin fixed header: name left, current room centre, a live floor-plan guide with a you-are-here marker, resume, and a lights switch right. Entrance wall: the name in expanded caps across two lines at about 7.5vw, "Selected works, 2023 to present" beneath, the matted portrait plate at right with its own label, the roles line, the wall text at 19px, then the inquiries row with the email as the solid primary action.
+FIRST VIEWPORT: thin HUD header: brand tile and name left; current-stage readout between previous/next keys in the centre; explored meter (ten pips), resume, day/night key and Menu (Esc) right. Left column: avatar beside the name at about 2.25rem, roles in mono, a three-line lead, Email Kim as the primary key and View resume, status and socials. Right column, larger: the board with the marker over 00 Start and its tag, a one-line hint with key legends beneath.
 
-FORM: The Collection, position 5 on the ordered list, assigned by roll; seed key a5475673. Raises: call-outs (leader-line captions on every plate), depth (the wall recedes behind an opened plate), provenance (made-for line on every object), one wall (no card shells), ruler (identical label anatomy). Signature interaction: the floor-plan guide with a gliding you-are-here marker; secondary: the salon wall and its numbered key, linked both ways.
+FORM: game level-select (stage select), position 3 on the ordered list, assigned by roll, chosen unattended because the user delegated every choice ("u are free to do anything"); seed key 00220b37. Raises: Posada broadside (density: facts as tight mono-labelled rows), CD-ROM console (control travel: every button is a key that depresses), variable-font specimen (live readout: HUD stage and explored count), seven-segment display (ghost states designed: unexplored blocks in dashed outline), Versailles (one axis: Start to Contact in order), Jacquard (traceability: every block links to its section, every level to its real stack). Signature interaction: the board (turn, hover, click, arrow keys) and the marker hop; secondary: pause menu on Esc, a minimap that flashes in at each new stage, explored progress kept between visits.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

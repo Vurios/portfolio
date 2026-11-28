@@ -44,9 +44,10 @@ Undecided: whether a downloadable resume PDF will be added later (not in this pa
 
 ## Brand Commitments
 
-- Visual world: "The Collection", recorded in DESIGN.md. The work is hung as a catalogued collection: gallery wall ground, matted plates, framed papers, tombstone labels, catalogue numbers, a floor-plan guide, a light switch for the theme. Type is Archivo only.
-- Colorway pinned by Kim: monochrome, the same gray ramp in both themes, dark (lights down) as the default and a light theme (lights up). Colour appears only inside photographs, films and official marks.
-- Anti-reference: the bryllim.com look the site used to wear (sidebar rail, pixel display font, monospace micro-labels, halftone dots, soft rounded cards). The site must not read as a copy of it.
+- Visual world: "Stage select", recorded in DESIGN.md. The portfolio plays as a quiet, monochrome level-select: ten stages from Start to Contact on a 3D board you can turn, a marker that hops to wherever you are, stages that stay explored between visits, key-cap controls and a pause menu. It replaced "The Collection" (a gallery wall in heavy Archivo capitals), which Kim found boring and too loud in type.
+- Type: minimal, in Geist and Geist Mono, by Kim's ruling of 2026-11-29: the type should be small and quiet, "minimalist like Bryl's". No display capitals or expanded widths. Fun and interactive 2D/3D work is welcome (same ruling).
+- Colorway pinned by Kim: monochrome, the same gray ramp in both themes, dark (night) as the default and a light theme (day). Colour appears only inside photographs, films and official marks.
+- Anti-reference: bryllim.com's structure and signature devices (the sidebar rail, the pixel display font, halftone dots). Bryl's minimal type scale is an allowed influence; a copy of the site is not.
 - Not themed on Kim's hometown or region (Kim's ruling, 2026-11-29). Place names appear only as facts: the contact location and project descriptions.
 - Kuro the cat stays unchanged in sprite and behaviour; only the speech bubble follows the site's type.
 - Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".

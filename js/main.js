@@ -1,8 +1,8 @@
 /* Adrian Kim P. De Guzman — portfolio
-   Plates (carousels and films), the viewer, the lights (theme), the gallery
-   guide (floor plan, current room, overlay), the salon key, plates settling
-   onto the wall, resume viewer, copy button, back-to-top.
-   Image and film lists live in js/images.js (loaded first).
+   Media (carousels and films), the viewer, certificates, day and night
+   modes, the pause menu, resume viewer, copy button, back to start.
+   The stage board, the HUD and explored stages live in js/stages.js; image
+   and film lists in js/images.js (loaded first).
    No dependencies. The page reads fine without this file. */
 
 (function () {
@@ -74,11 +74,11 @@
     var rail = el("div", "lightbox__thumbs", { role: "tablist", "aria-label": "Choose image" });
     stage.appendChild(rail);
 
-    var close = el("button", "lightbox__close", { type: "button", "aria-label": "Close viewer" });
+    var close = el("button", "key key--icon lightbox__close", { type: "button", "aria-label": "Close viewer" });
     close.appendChild(iconSvg("i-close"));
-    var prev = el("button", "lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "key key--icon lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next" });
+    var next = el("button", "key key--icon lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next" });
     next.appendChild(iconSvg("i-arrow-right"));
 
     node.appendChild(backdrop);
@@ -90,7 +90,6 @@
 
     var state = { items: [], index: 0, opener: null, title: "", onClose: null };
     var thumbEls = [];
-    var main = document.getElementById("main");
 
     function dropVideo() {
       if (!video) return;
@@ -177,8 +176,6 @@
       state.title = (opts && opts.title) || "";
       state.onClose = (opts && opts.onClose) || null;
       buildThumbs();
-      // The wall recedes around what you were looking at
-      if (main) main.style.transformOrigin = "50% " + Math.round(window.scrollY + window.innerHeight / 2 - main.offsetTop) + "px";
       node.hidden = false;
       document.body.classList.add("is-lightboxed");
       show(index || 0);
@@ -274,7 +271,7 @@
     node.style.touchAction = "pan-y";
   }
 
-  /* ---------------------------------------------------------------- plates */
+  /* ----------------------------------------------------------------- media */
   function placeholder() {
     return el("span", "thumb__ph", { "aria-hidden": "true" });
   }
@@ -308,7 +305,7 @@
     for (var s = 0; s < list.length; s++) sources.push(normalize(list[s], s, altBase));
 
     // Probe every file (a film by its poster); keep what actually loads, so
-    // a plate can be listed before its pictures exist.
+    // a project can be listed before its pictures exist.
     var loaded = [];
     var pending = sources.length;
     if (!pending) return finish();
@@ -336,7 +333,7 @@
         only.appendChild(placeholder());
         track.appendChild(only);
         host.setAttribute("role", "img");
-        host.setAttribute("aria-label", altBase + ": not on view yet");
+        host.setAttribute("aria-label", altBase + ": no images yet");
         return;
       }
 
@@ -401,7 +398,7 @@
         }
       }
 
-      // The call-out bar under the plate
+      // The bar under the media: slide count, caption, arrows
       var plate = host.closest(".plate");
       var bar = null;
       var countEl = null;
@@ -416,13 +413,13 @@
       }
 
       function label(n) {
-        if (countEl) countEl.textContent = loaded.length > 1 ? pad2(n + 1) + " / " + pad2(loaded.length) : "";
+        if (countEl) countEl.textContent = loaded.length > 1 ? pad2(n + 1) + "/" + pad2(loaded.length) : "";
         if (capEl) capEl.textContent = loaded[n].caption || "";
         if (bar) bar.hidden = !countEl.textContent && !capEl.textContent;
       }
       label(0);
 
-      // Image slides enlarge into the viewer; films play where they hang
+      // Image slides enlarge into the viewer; films play where they are
       var zoom = el("button", "carousel__zoom", { type: "button" });
       host.appendChild(zoom);
       function syncZoom() {
@@ -480,9 +477,9 @@
     host.setAttribute("aria-roledescription", "carousel");
     host.setAttribute("aria-label", altBase + ", " + count + " images and films");
 
-    var prev = el("button", "plate__btn", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "key key--icon key--sm plate__btn", { type: "button", "aria-label": "Previous" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "plate__btn", { type: "button", "aria-label": "Next" });
+    var next = el("button", "key key--icon key--sm plate__btn", { type: "button", "aria-label": "Next" });
     next.appendChild(iconSvg("i-arrow-right"));
     if (bar) {
       var nav = el("span", "plate__nav");
@@ -532,7 +529,7 @@
     buildPlate(hosts[h], group[key[1]]);
   }
 
-  /* "Watch the trailer" and "Watch the launch film" play the film in its plate */
+  /* "Watch the trailer" and "Watch the launch film" play the film in place */
   var players = document.querySelectorAll("[data-play]");
   for (var pl = 0; pl < players.length; pl++) {
     players[pl].addEventListener("click", function () {
@@ -545,87 +542,110 @@
     });
   }
 
-  /* Papers (certificates, internship certificates) open in the same viewer */
-  var papers = document.querySelectorAll(".thumb--cert img, .doc img");
-  for (var t = 0; t < papers.length; t++) {
-    (function (img) {
+  /* ---------------------------------------------------------- certificates */
+  // Every certificate (and internship certificate) is a button that opens it
+  // in the viewer. A file that is not supplied yet leaves its button inert.
+  var papers = document.querySelectorAll("[data-paper]");
+  for (var pa = 0; pa < papers.length; pa++) {
+    (function (btn) {
+      var img = btn.querySelector("img");
+      if (!img) return;
       var byPointer = false;
-      function openThis() {
-        var cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
+      var named = btn.querySelector(".badge__title");
+      var issuer = btn.querySelector(".badge__issuer");
+      var cap = btn.querySelector(".paper__cap");
+      function missing() {
+        return !!btn.querySelector(".thumb--missing") || (img.complete && img.naturalWidth === 0);
+      }
+      function sync() {
+        btn.disabled = missing();
+      }
+      img.addEventListener("error", sync);
+      img.addEventListener("load", sync);
+      if (img.complete) sync();
+      btn.setAttribute("aria-label", "Read: " + (named ? named.textContent + ", " + (issuer ? issuer.textContent : "") : img.getAttribute("alt")));
+      btn.addEventListener("pointerdown", function () {
+        byPointer = true;
+      });
+      btn.addEventListener("blur", function () {
+        byPointer = false;
+      });
+      btn.addEventListener("click", function () {
+        if (missing()) return;
         box.open(
-          [{ type: "image", src: img.getAttribute("src"), alt: img.getAttribute("alt") || "", caption: cap ? cap.textContent.trim() : "", w: img.naturalWidth, h: img.naturalHeight }],
+          [
+            {
+              type: "image",
+              src: img.getAttribute("src"),
+              alt: img.getAttribute("alt") || "",
+              caption: issuer ? issuer.textContent : cap ? cap.textContent.trim() : "",
+              w: img.naturalWidth || parseInt(img.getAttribute("width"), 10) || 0,
+              h: img.naturalHeight || parseInt(img.getAttribute("height"), 10) || 0
+            }
+          ],
           0,
-          byPointer ? null : img,
-          { title: img.getAttribute("alt") || "" }
+          byPointer ? null : btn,
+          { title: named ? named.textContent : img.getAttribute("alt") || "" }
         );
-      }
-      img.__open = openThis;
-      function activate() {
-        if (!img.naturalWidth) return;
-        img.classList.add("thumb--zoomable");
-        img.setAttribute("tabindex", "0");
-        img.setAttribute("role", "button");
-        img.setAttribute("aria-label", "Read: " + (img.getAttribute("alt") || "certificate"));
-        img.addEventListener("pointerdown", function () {
-          byPointer = true;
-        });
-        img.addEventListener("blur", function () {
-          byPointer = false;
-        });
-        img.addEventListener("mousedown", function (e) {
-          if (e.detail > 1) e.preventDefault();
-        });
-        img.addEventListener("click", openThis);
-        img.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openThis();
-          }
-        });
-      }
-      if (img.complete) activate();
-      else img.addEventListener("load", activate);
-    })(papers[t]);
+      });
+    })(papers[pa]);
   }
 
-  /* ------------------------------------------------------------- salon key */
-  // Point at a frame or its number and the two find each other; the rest of
-  // the wall dims. A number in the key also opens its certificate.
-  var salon = document.querySelector(".salon");
-  if (salon) {
-    var marks = salon.querySelectorAll("[data-salon]");
-    var point = function (n) {
-      salon.classList.toggle("is-pointing", !!n);
-      for (var i = 0; i < marks.length; i++) marks[i].classList.toggle("is-on", marks[i].getAttribute("data-salon") === n);
-    };
-    for (var m = 0; m < marks.length; m++) {
-      (function (mark) {
-        var n = mark.getAttribute("data-salon");
-        mark.addEventListener("pointerenter", function () {
-          point(n);
-        });
-        mark.addEventListener("pointerleave", function () {
-          point(null);
-        });
-        mark.addEventListener("focusin", function () {
-          point(n);
-        });
-        mark.addEventListener("focusout", function () {
-          point(null);
-        });
-        if (mark.classList.contains("key")) {
-          mark.addEventListener("click", function () {
-            var img = salon.querySelector('.salon__item[data-salon="' + n + '"] img');
-            if (img && typeof img.__open === "function" && img.naturalWidth) img.__open();
-          });
+  // On a desk with a mouse, the certificate under the pointer is held up
+  // beside it at reading size
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var peek = null;
+  var peekImg = null;
+  var peekRaf = 0;
+  var peekAt = { x: 0, y: 0 };
+  function placePeek() {
+    peekRaf = 0;
+    if (!peek) return;
+    var w = peek.offsetWidth;
+    var hgt = peek.offsetHeight || w * 0.7;
+    var x = peekAt.x + 28;
+    if (x + w > window.innerWidth - 12) x = peekAt.x - w - 28;
+    var y = Math.max(68, Math.min(window.innerHeight - hgt - 12, peekAt.y - hgt / 2));
+    peek.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
+  }
+  function hidePeek() {
+    if (peek) peek.classList.remove("is-on");
+  }
+  var badges = document.querySelectorAll(".badge");
+  for (var bg = 0; bg < badges.length; bg++) {
+    (function (b) {
+      b.addEventListener("pointerenter", function (e) {
+        if (!fine.matches || e.pointerType !== "mouse" || b.disabled) return;
+        var img = b.querySelector("img");
+        if (!img) return;
+        if (!peek) {
+          peek = el("div", "peek", { "aria-hidden": "true" });
+          peekImg = el("img", null, { alt: "", decoding: "async" });
+          peek.appendChild(peekImg);
+          document.body.appendChild(peek);
         }
-      })(marks[m]);
-    }
+        peekImg.src = img.getAttribute("src");
+        peekAt.x = e.clientX;
+        peekAt.y = e.clientY;
+        placePeek();
+        peek.classList.add("is-on");
+      });
+      b.addEventListener("pointermove", function (e) {
+        if (!peek || !peek.classList.contains("is-on")) return;
+        peekAt.x = e.clientX;
+        peekAt.y = e.clientY;
+        if (!peekRaf) peekRaf = window.requestAnimationFrame(placePeek);
+      });
+      b.addEventListener("pointerleave", hidePeek);
+      b.addEventListener("click", hidePeek);
+    })(badges[bg]);
   }
+  window.addEventListener("scroll", hidePeek, { passive: true });
 
-  /* ------------------------------------------------------------------ lights */
-  // Two modes, lights down (dark) by default; the choice is kept under "theme".
+  /* ------------------------------------------------------- day and night */
+  // Night (dark) by default; the choice is kept under "theme".
   var toggles = document.querySelectorAll("[data-theme-toggle]");
+  var themeLabels = document.querySelectorAll("[data-theme-label]");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function currentTheme() {
@@ -634,8 +654,9 @@
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0c0c0f" : "#f0f0ed");
-    var label = theme === "dark" ? "Lights up: switch to the light theme" : "Lights down: switch to the dark theme";
+    var label = theme === "dark" ? "Switch to day mode" : "Switch to night mode";
     for (var i = 0; i < toggles.length; i++) toggles[i].setAttribute("aria-label", label);
+    for (var j = 0; j < themeLabels.length; j++) themeLabels[j].textContent = theme === "dark" ? "Day mode" : "Night mode";
   }
   function applyTheme(theme, animate) {
     if (!animate || reduceMotion.matches) return setTheme(theme);
@@ -644,18 +665,6 @@
       var tr = document.startViewTransition(function () {
         setTheme(theme);
       });
-      tr.ready
-        .then(function () {
-          // Lights up: the new wall arrives overexposed and settles.
-          // Lights down: it arrives dark and the track lights come up.
-          root.animate(
-            theme === "light"
-              ? { opacity: [0, 1], filter: ["brightness(1.6)", "brightness(1)"] }
-              : { opacity: [0, 1], filter: ["brightness(0.15)", "brightness(1)"] },
-            { duration: 560, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
-          );
-        })
-        .catch(function () {});
       tr.finished.finally(function () {
         window.__themeTransitioning = false;
       });
@@ -664,7 +673,7 @@
     root.classList.add("theme-transition");
     window.setTimeout(function () {
       root.classList.remove("theme-transition");
-    }, 520);
+    }, 460);
     setTheme(theme);
   }
   for (var tg = 0; tg < toggles.length; tg++) {
@@ -679,51 +688,73 @@
   }
   applyTheme(currentTheme(), false);
 
-  /* ----------------------------------------------------------- guide overlay */
+  /* ------------------------------------------------------------ pause menu */
   var menu = document.getElementById("menu");
-  var openBtn = document.querySelector("[data-menu-open]");
-  var closeBtn = document.querySelector("[data-menu-close]");
+  var openers = document.querySelectorAll("[data-menu-open]");
+  var closeBtn = menu && menu.querySelector("[data-menu-close]");
+  var resume = document.getElementById("resume");
   var lastFocus = null;
 
+  function menuOpen() {
+    return !!menu && menu.getAttribute("data-open") === "true";
+  }
   function setMenu(open) {
     if (!menu) return;
     menu.setAttribute("data-open", open ? "true" : "false");
-    if (openBtn) openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menu.inert = !open;
+    for (var i = 0; i < openers.length; i++) openers[i].setAttribute("aria-expanded", open ? "true" : "false");
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
       lastFocus = document.activeElement;
-      var first = menu.querySelector("[data-menu-close]");
-      if (first) first.focus();
+      var here = menu.querySelector(".menu__link[aria-current]") || menu.querySelector(".menu__link") || closeBtn;
+      if (here) here.focus({ preventScroll: true });
     } else if (lastFocus && typeof lastFocus.focus === "function") {
-      lastFocus.focus();
+      lastFocus.focus({ preventScroll: true });
       lastFocus = null;
     }
   }
-  if (menu && openBtn) {
-    openBtn.addEventListener("click", function () {
-      setMenu(true);
-    });
+  if (menu) {
+    menu.inert = true;
+    for (var op = 0; op < openers.length; op++) {
+      openers[op].addEventListener("click", function () {
+        setMenu(true);
+      });
+    }
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
         setMenu(false);
       });
     }
     menu.addEventListener("click", function (e) {
+      if (e.target === menu) return setMenu(false);
       var a = e.target.closest ? e.target.closest("a[href^='#'], a[href^='mailto:']") : null;
       if (a) setMenu(false);
     });
+    // Esc pauses and resumes, as in any game; it closes the viewer or the
+    // resume first when one of those is open
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.getAttribute("data-open") === "true") setMenu(false);
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (document.body.classList.contains("is-lightboxed")) return;
+      if (resume && resume.open) return;
+      var t = e.target;
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      e.preventDefault();
+      setMenu(!menuOpen());
     });
-    var wide = window.matchMedia("(min-width: 1000px)");
-    if (typeof wide.addEventListener === "function") {
-      wide.addEventListener("change", function (ev) {
-        if (ev.matches) setMenu(false);
-      });
-    }
     menu.addEventListener("keydown", function (e) {
-      if (e.key !== "Tab" || menu.getAttribute("data-open") !== "true") return;
-      var focusable = menu.querySelectorAll("a[href], button:not([disabled])");
+      if (!menuOpen()) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        var links = Array.prototype.slice.call(menu.querySelectorAll(".menu__link"));
+        var at = links.indexOf(document.activeElement);
+        if (at < 0) return;
+        e.preventDefault();
+        links[(at + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length].focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var focusable = Array.prototype.filter.call(menu.querySelectorAll("a[href], button:not([disabled])"), function (n) {
+        return n.offsetParent !== null;
+      });
       if (!focusable.length) return;
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
@@ -737,169 +768,17 @@
     });
   }
 
-  /* ------------------------------------------- floor plan: you are here */
-  // The room you are in: the list links, the plan's rooms, the header sign
-  // and the you-are-here marker all follow the scroll.
-  var planRooms = document.querySelectorAll(".plan__room[data-room]");
-  var heres = document.querySelectorAll("[data-plan-here]");
-  var listLinks = document.querySelectorAll("[data-nav] a[href^='#']");
-  var signNo = document.querySelector("[data-room-no]");
-  var signName = document.querySelector("[data-room-name]");
-  var tip = document.querySelector("[data-plan-tip]");
-
-  var centres = {};
-  var roomInfo = { top: { no: "00", name: "Entrance" } };
-  for (var pr = 0; pr < planRooms.length; pr++) {
-    var rect = planRooms[pr].querySelector("rect");
-    var id = planRooms[pr].getAttribute("data-room");
-    centres[id] = {
-      x: parseFloat(rect.getAttribute("x")) + parseFloat(rect.getAttribute("width")) / 2,
-      y: parseFloat(rect.getAttribute("y")) + parseFloat(rect.getAttribute("height")) / 2
-    };
-  }
-  for (var ll = 0; ll < listLinks.length; ll++) {
-    var no = listLinks[ll].querySelector(".nav-link__no");
-    var name = listLinks[ll].textContent.replace(no ? no.textContent : "", "").trim();
-    roomInfo[listLinks[ll].getAttribute("href").slice(1)] = { no: no ? no.textContent : "", name: name };
-  }
-  var order = ["top", "about", "education", "skills", "internships", "organizations", "projects", "achievements", "certificates", "contact"];
-  var rooms = [];
-  for (var o = 0; o < order.length; o++) {
-    var node = document.getElementById(order[o]);
-    if (node) rooms.push(node);
-  }
-
-  var activeRoom = null;
-  function setRoom(id) {
-    if (id === activeRoom) return;
-    activeRoom = id;
-    for (var i = 0; i < listLinks.length; i++) {
-      if (listLinks[i].getAttribute("href") === "#" + id) listLinks[i].setAttribute("aria-current", "true");
-      else listLinks[i].removeAttribute("aria-current");
-    }
-    for (var j = 0; j < planRooms.length; j++) {
-      if (planRooms[j].getAttribute("data-room") === id) planRooms[j].setAttribute("aria-current", "true");
-      else planRooms[j].removeAttribute("aria-current");
-    }
-    var c = centres[id];
-    if (c) {
-      for (var k = 0; k < heres.length; k++) {
-        // The first placement lands without gliding in from the corner
-        if (!heres[k].__placed) heres[k].style.transition = "none";
-        heres[k].style.transform = "translate(" + c.x + "px, " + c.y + "px)";
-        if (!heres[k].__placed) {
-          heres[k].getBoundingClientRect();
-          heres[k].style.transition = "";
-          heres[k].__placed = true;
-        }
-      }
-    }
-    var info = roomInfo[id];
-    if (info && signNo && signName) {
-      signNo.textContent = info.no;
-      signName.textContent = info.name;
-    }
-  }
-
-  if (rooms.length) {
-    var spyTicking = false;
-    var updateRoom = function () {
-      spyTicking = false;
-      var doc = document.documentElement;
-      var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
-      var line = window.scrollY + Math.min(window.innerHeight * 0.3, 220);
-      var current = rooms[0].id;
-      if (atBottom) {
-        current = rooms[rooms.length - 1].id;
-      } else {
-        for (var i = 0; i < rooms.length; i++) {
-          if (rooms[i].getBoundingClientRect().top + window.scrollY <= line) current = rooms[i].id;
-        }
-      }
-      setRoom(current);
-    };
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (!spyTicking) {
-          spyTicking = true;
-          window.requestAnimationFrame(updateRoom);
-        }
-      },
-      { passive: true }
-    );
-    window.addEventListener("resize", updateRoom);
-    window.addEventListener("load", updateRoom);
-    updateRoom();
-  }
-
-  // Name the room under the pointer (or keyboard focus) on the small plan
-  if (tip) {
-    var showTip = function (room) {
-      var info = roomInfo[room.getAttribute("data-room")];
-      tip.textContent = info ? (info.no === "00" ? "" : info.no + "  ") + info.name : "";
-      tip.classList.add("is-on");
-    };
-    var hideTip = function () {
-      tip.classList.remove("is-on");
-    };
-    for (var pt = 0; pt < planRooms.length; pt++) {
-      planRooms[pt].addEventListener("pointerenter", function () {
-        showTip(this);
-      });
-      planRooms[pt].addEventListener("focus", function () {
-        showTip(this);
-      });
-      planRooms[pt].addEventListener("pointerleave", hideTip);
-      planRooms[pt].addEventListener("blur", hideTip);
-    }
-  }
-
-  /* ------------------------------------------ plates settle onto the wall */
-  // Mats and frames hang as they arrive; each room's sign rule draws across.
-  // Content is visible without this; nothing moves under reduced motion.
-  var hangables = document.querySelectorAll(".room__head, .room .plate, .doc, .salon__item, .org__head");
-  if (hangables.length && !reduceMotion.matches && "IntersectionObserver" in window) {
-    var fold = window.innerHeight * 0.92;
-    var hangIO = new IntersectionObserver(
-      function (entries, obs) {
-        var k = 0;
-        for (var i = 0; i < entries.length; i++) {
-          if (!entries[i].isIntersecting) continue;
-          var target = entries[i].target;
-          target.style.setProperty("--hang-delay", Math.min(k * 90, 450) + "ms");
-          target.classList.add("is-hung");
-          obs.unobserve(target);
-          k += 1;
-          (function (t) {
-            window.setTimeout(function () {
-              t.classList.remove("is-hanging", "is-hung");
-              t.style.removeProperty("--hang-delay");
-            }, 1800);
-          })(target);
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 }
-    );
-    for (var hg = 0; hg < hangables.length; hg++) {
-      if (hangables[hg].getBoundingClientRect().top < fold) continue; // already on the wall
-      hangables[hg].classList.add("is-hanging");
-      hangIO.observe(hangables[hg]);
-    }
-  }
-
   /* ----------------------------------------------------------- resume viewer */
   // On screens with a pointer the PDF opens in a dialog; phones open the file.
-  var resume = document.getElementById("resume");
   var resumeFrame = resume && resume.querySelector(".resume__frame");
   var resumeInline = window.matchMedia("(min-width: 768px) and (hover: hover)");
   if (resume && typeof resume.showModal === "function") {
-    var openers = document.querySelectorAll("[data-resume-open]");
-    for (var ro = 0; ro < openers.length; ro++) {
-      openers[ro].addEventListener("click", function (e) {
+    var resumeOpeners = document.querySelectorAll("[data-resume-open]");
+    for (var ro = 0; ro < resumeOpeners.length; ro++) {
+      resumeOpeners[ro].addEventListener("click", function (e) {
         if (!resumeInline.matches) return;
         e.preventDefault();
-        if (menu && menu.getAttribute("data-open") === "true") setMenu(false);
+        if (menuOpen()) setMenu(false);
         if (!resumeFrame.src) resumeFrame.src = resumeFrame.getAttribute("data-src");
         resume.showModal();
         document.body.style.overflow = "hidden";
@@ -951,7 +830,7 @@
     });
   }
 
-  /* -------------------------------------------------------------- back to top */
+  /* ---------------------------------------------------------- back to start */
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {
     var topTicking = false;
