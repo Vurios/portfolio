@@ -49,6 +49,15 @@
         "value": "cat-wobble",
         "createdAt": "2026-09-15T12:23:56.765Z",
         "reason": "Agent: user asked for the cat to wobble side to side when shaken; the wobble is the subject"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T16:57:58.089Z",
+        "reason": "Agent: PRODUCT.md binds the bryl-minimal-design skill, which specifies small uppercase mono labels (11px pills, labels, meta across css/styles.css); flagged text is mono metadata, not body copy"
       }
     ]
   }
