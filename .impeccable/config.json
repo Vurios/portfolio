@@ -48,6 +48,15 @@
         ],
         "createdAt": "2026-11-28T16:57:58.089Z",
         "reason": "Agent: PRODUCT.md binds the bryl-minimal-design skill, which specifies small uppercase mono labels (11px pills, labels, meta across css/styles.css); flagged text is mono metadata, not body copy"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/styles.css"
+        ],
+        "createdAt": "2026-11-28T21:14:31.465Z",
+        "reason": "Agent: the only hit is the pause menu panel's 3px inset bottom lip, the Stage select key-cap lip (DESIGN.md, The Lip, Not the Lift Rule) in neutral gray matching its own 1px border; not a coloured side accent"
       }
     ]
   }
