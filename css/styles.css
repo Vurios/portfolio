@@ -107,7 +107,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Theme crossfade — toggled on <html> for ~300ms by main.js; skipped under
+/* Theme crossfade — toggled on <html> for ~600ms by main.js; skipped under
    prefers-reduced-motion (main.js never adds the class) */
 html.theme-transition,
 html.theme-transition body,
@@ -123,9 +123,9 @@ html.theme-transition .timeline,
 html.theme-transition .highlight,
 html.theme-transition .kuro-bubble {
   transition:
-    background-color 240ms ease,
-    color 240ms ease,
-    border-color 240ms ease !important;
+    background-color 520ms ease,
+    color 520ms ease,
+    border-color 520ms ease !important;
 }
 
 ::selection {

@@ -580,7 +580,7 @@
     root.classList.add("theme-transition");
     window.setTimeout(function () {
       root.classList.remove("theme-transition");
-    }, 320);
+    }, 600);
     setTheme(theme);
   }
 
