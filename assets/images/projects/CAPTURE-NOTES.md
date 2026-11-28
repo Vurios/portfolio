@@ -2,7 +2,7 @@
 
 ## November 29, 2026
 
-- Pieces of Home: frames taken from the team's raw gameplay captures in the game repo (`video/capture/*.mp4`, 1920x1080, recorded from the released game with the GPU). These are the un-subtitled source clips behind the submission videos, so no captions or debug overlay show. Scaled to 1600x900, WebP quality 90. The gallery is 16:9; the 16:10 frame letterboxes it slightly.
+- Pieces of Home: stills of the live build at piecesofhome.pages.dev, in Chrome with the GPU, 1440x900 at device scale 10/9 so each frame is exactly 1600x1000 and fills the 16:10 gallery frame. Tutorial tips are off in the seeded settings, so the WASD card never shows; the Tranquility Base chapter card is taken once its fade-in has finished. The workshop slide uses the game's fixed `?shot=workshop` camera after Remi's line has cleared. Saves and test hooks follow the team's `video/shots/demo.ts`. WebP quality 90.
 - DevTayo: captured from the local dev server against the local Supabase stack with the fictional `example.test` demo seed (signed in as the demo member Mara Santos, and the demo super admin for staff mode). No production data. Desktop at 1440x900, device scale 2, scaled to 1600x1000. The logo slide is the site's own header SVG redrawn on navy `#343b50` with the coral stop from the favicon. The mobile slide uses `scripts/make-phone-slide.mjs` with three 390x844 captures.
 - SafeTrack was removed from Projects; its two images moved to `assets/images/_unused/`.
 - NASA Space Apps Challenge 2026 award cards: originals in `assets/images/_originals/achievements/nasa-space-apps-2026/`, gallery copies at 1080x1350 WebP. The participant certificate original is `assets/images/_originals/certificates/nasa-space-apps-2026.jpeg`.

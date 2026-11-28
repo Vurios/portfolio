@@ -27,57 +27,57 @@ var IMAGES = {
         {
           src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
           w: 1600,
-          h: 900,
+          h: 1000,
           alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
           caption: "Title screen"
         },
         {
           src: "assets/images/projects/pieces-of-home/02-dads-workbench.webp",
           w: 1600,
-          h: 900,
-          alt: "Top-down view of Dad's workshop: the kids around the workbench, where Milo the robot sits beside glass domes holding the Tranquility Base, Hadley-Apennine, Meridiani Planum and Valinor Hills dioramas.",
-          caption: "Dad's workbench"
+          h: 1000,
+          alt: "Dad's workshop from above: Remi and three friends on the rug before the workbench, where Milo the robot sits beside glass domes holding the Tranquility Base, Hadley-Apennine, Meridiani Planum and Valinor Hills dioramas.",
+          caption: "Dad's workshop"
         },
         {
           src: "assets/images/projects/pieces-of-home/03-dads-journey.webp",
           w: 1600,
-          h: 900,
+          h: 1000,
           alt: "Dad's journey board: chapter cards pinned along a string on a corkboard, from Tranquility Base on the Moon to the Ocean of Storms, with the letters and Milo's part for the selected chapter.",
           caption: "Chapter select"
         },
         {
           src: "assets/images/projects/pieces-of-home/04-tranquility-base.webp",
           w: 1600,
-          h: 900,
-          alt: "Remi in a space helmet on the Tranquility Base diorama, under the Apollo 11 lunar module's descent stage, with a mission note to give a letter to the little mirrors.",
+          h: 1000,
+          alt: "Remi in a space helmet arriving on the Tranquility Base diorama beside the Apollo 11 lunar module, under the Chapter 1 card, with a mission note to give a letter to the little mirrors.",
           caption: "Tranquility Base · Apollo 11"
         },
         {
           src: "assets/images/projects/pieces-of-home/05-opportunity-on-mars.webp",
           w: 1600,
-          h: 900,
+          h: 1000,
           alt: "Remi beside a model of the Opportunity rover on the Meridiani Planum diorama as a dust devil passes, with the rover power meter reading “Awake”.",
           caption: "Opportunity on Mars"
         },
         {
           src: "assets/images/projects/pieces-of-home/06-ingenuity-true-story.webp",
           w: 1600,
-          h: 900,
+          h: 1000,
           alt: "The Ingenuity helicopter on the Valinor Hills diorama, with a True Story card showing a NASA/JPL-Caltech photo and the fact that it was planned for up to five test flights in 30 days.",
           caption: "True story card"
         },
         {
           src: "assets/images/projects/pieces-of-home/07-dads-notebook.webp",
           w: 1600,
-          h: 900,
+          h: 1000,
           alt: "Dad's notebook open to “The little mirrors”: a sketch of the Apollo 11 laser retroreflector, real NASA photos, and the sourced facts and letters for that machine.",
           caption: "Dad's notebook"
         },
         {
           src: "assets/images/projects/pieces-of-home/08-voyager-finale.webp",
           w: 1600,
-          h: 900,
-          alt: "Finale star map titled “Find Voyager 1 and say hello”, tracing Voyager 1 in the real night sky, with how long Dad's letter would take to reach it at the speed of light.",
+          h: 1000,
+          alt: "Finale star map titled “Find Voyager 1 and say hello”: Dad's letter sent toward Voyager 1 in the real night sky, with how long it would take to arrive at the speed of light.",
           caption: "Voyager 1 finale"
         }
       ]
