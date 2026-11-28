@@ -9,12 +9,19 @@
      alt      what the picture shows, for someone who cannot see it
      pos      optional object-position, when a centre crop would cut the
               part that matters (the placement line on an award card)
-     caption  optional chip on the slide, kept to a few words
+     caption  optional caption under the plate, kept to a few words
+
+   A film is an entry with type: "film": src is the .mp4, poster is the
+   still shown until play, duration is the running time as text, and tracks
+   is an optional list of { src, srclang, label, default } caption files.
+   chip: "top" moves the play control to the top corner when the poster
+   carries text along its bottom edge.
+   The poster is what the plate shows; the film loads only when played.
 
    Order is the display order: for a project, the logo, then the login screen,
    then the web hero, then features, with the phone slide last. An item with a
    single image renders as a plain image with no carousel controls; an empty
-   list falls back to the halftone placeholder.
+   list falls back to the "Not on view" placeholder.
 
    Portrait phone screenshots are not listed directly: they are composed into
    one landscape slide by scripts/make-phone-slide.mjs, because a portrait
@@ -24,6 +31,16 @@ var IMAGES = {
     "pieces-of-home": {
       title: "Pieces of Home",
       images: [
+        {
+          type: "film",
+          src: "assets/films/pieces-of-home-trailer.mp4",
+          poster: "assets/films/pieces-of-home-trailer-poster.webp",
+          w: 1280,
+          h: 720,
+          duration: "0:57",
+          alt: "Pieces of Home trailer: real gameplay from the prototype, from the rocket ride to the landing sites, scored with music written in code. No voice-over.",
+          caption: "Trailer · 0:57"
+        },
         {
           src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
           w: 1600,
@@ -85,6 +102,21 @@ var IMAGES = {
     devtayo: {
       title: "DevTayo",
       images: [
+        {
+          type: "film",
+          src: "assets/films/devtayo-launch-film.mp4",
+          poster: "assets/films/devtayo-launch-film-poster.webp",
+          w: 1280,
+          h: 720,
+          duration: "2:54",
+          chip: "top", // the poster carries credits along its bottom edge
+          tracks: [
+            { src: "assets/films/devtayo-launch-film.en.vtt", srclang: "en", label: "English", default: true },
+            { src: "assets/films/devtayo-launch-film.fil.vtt", srclang: "fil", label: "Taglish (as spoken)" }
+          ],
+          alt: "DevTayo launch film: Ysa and Kiko wake up inside an unfinished video and tour the real DevTayo site, from signing in to Spotlight Day. Taglish dialogue with English subtitles.",
+          caption: "Launch film · 2:54"
+        },
         {
           src: "assets/images/projects/devtayo/01-logo.webp",
           w: 1600,

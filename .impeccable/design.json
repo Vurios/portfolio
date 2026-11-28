@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29",
+  "title": "Design System: Adrian Kim P. De Guzman — The Collection",
+  "extensions": {
+    "colorMeta": {
+      "wall-down": { "role": "neutral", "displayName": "Gallery Wall, after hours", "canonical": "rgb(12 12 15)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "ink-down": { "role": "primary", "displayName": "Ink, after hours", "canonical": "rgb(244 244 245)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "mat-down": { "role": "neutral", "displayName": "Mat Board, after hours", "canonical": "rgb(26 26 30)", "tonalRamp": ["#0c0c0f", "#1a1a1e", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "frame-down": { "role": "neutral", "displayName": "Moulding, after hours", "canonical": "rgb(74 74 82)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#4a4a52", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "opening-down": { "role": "neutral", "displayName": "Opening, after hours", "canonical": "rgb(18 18 21)", "tonalRamp": ["#0c0c0f", "#121215", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "rule-down": { "role": "neutral", "displayName": "Wall Rule, after hours", "canonical": "rgb(42 42 48)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "hairline-down": { "role": "neutral", "displayName": "Hairline, after hours", "canonical": "rgb(58 58 66)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "muted-down": { "role": "neutral", "displayName": "Label Gray, after hours", "canonical": "rgb(160 160 168)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#a0a0a8", "#ccccd2", "#f4f4f5"] },
+      "body-down": { "role": "neutral", "displayName": "Text Gray, after hours", "canonical": "rgb(184 184 190)", "tonalRamp": ["#0c0c0f", "#1e1e22", "#2a2a30", "#3a3a42", "#8a8a92", "#b8b8be", "#ccccd2", "#f4f4f5"] },
+      "wall-up": { "role": "neutral", "displayName": "Gallery Wall, daylight", "canonical": "rgb(240 240 237)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] },
+      "ink-up": { "role": "primary", "displayName": "Ink, daylight", "canonical": "rgb(10 10 10)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] },
+      "mat-up": { "role": "neutral", "displayName": "Mat Board, daylight", "canonical": "rgb(250 250 248)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#fafaf8"] },
+      "frame-up": { "role": "neutral", "displayName": "Moulding, daylight", "canonical": "rgb(24 24 26)", "tonalRamp": ["#0a0a0a", "#18181a", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] },
+      "opening-up": { "role": "neutral", "displayName": "Opening, daylight", "canonical": "rgb(226 226 222)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e2e2de", "#f0f0ed"] },
+      "rule-up": { "role": "neutral", "displayName": "Wall Rule, daylight", "canonical": "rgb(215 215 211)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#d7d7d3", "#f0f0ed"] },
+      "hairline-up": { "role": "neutral", "displayName": "Hairline, daylight", "canonical": "rgb(196 196 192)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] },
+      "muted-up": { "role": "neutral", "displayName": "Label Gray, daylight", "canonical": "rgb(94 94 94)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] },
+      "body-up": { "role": "neutral", "displayName": "Text Gray, daylight", "canonical": "rgb(68 68 68)", "tonalRamp": ["#0a0a0a", "#222222", "#444444", "#5e5e5e", "#808080", "#c4c4c0", "#e4e4e0", "#f0f0ed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Exhibition Title", "purpose": "The name on the entrance wall only: Archivo 700 at 125% width, uppercase, never above 6rem." },
+      "room-title": { "displayName": "Room Sign", "purpose": "One per room at 118% width, uppercase, with the room number in weight 300 and a hairline to the wall's end." },
+      "object-title": { "displayName": "Object Title", "purpose": "Project and organization names on their tombstone labels." },
+      "wall-text": { "displayName": "Wall Text", "purpose": "The entrance statement, room introductions and About, 40 to 68ch." },
+      "body": { "displayName": "Label Text", "purpose": "Reading text on labels and bullets, max 62 to 68ch." },
+      "label": { "displayName": "Small Caps", "purpose": "Fact names, group names and notes: semibold capitals, 0.08em tracking, tabular figures." },
+      "caption": { "displayName": "Call-out", "purpose": "Plate call-out bars, paper captions and the colophon." },
+      "button": { "displayName": "Button", "purpose": "Every button and button-shaped link, sentence case." }
+    },
+    "shadows": [
+      { "name": "hang-daylight", "value": "0 1px 1px rgb(0 0 0 / 0.06), 0 14px 28px -14px rgb(0 0 0 / 0.28)", "purpose": "Every mat and frame at rest with the lights up: a contact line and a soft drop." },
+      { "name": "hang-after-hours", "value": "0 1px 1px rgb(0 0 0 / 0.5), 0 18px 36px -16px rgb(0 0 0 / 0.85)", "purpose": "Every mat and frame at rest with the lights down." },
+      { "name": "hang-lift-daylight", "value": "0 1px 1px rgb(0 0 0 / 0.06), 0 22px 40px -18px rgb(0 0 0 / 0.34)", "purpose": "A plate under the pointer, raised 2px, lights up." },
+      { "name": "hang-lift-after-hours", "value": "0 1px 1px rgb(0 0 0 / 0.5), 0 26px 48px -18px rgb(0 0 0 / 0.95)", "purpose": "A plate under the pointer, raised 2px, lights down." },
+      { "name": "bevel-cut", "value": "0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 2px rgb(0 0 0 / 0.4)", "purpose": "The light line where a mat opening was cut (0.55 and 0.06 alpha in daylight)." },
+      { "name": "track-light-pool", "value": "radial-gradient(closest-side, rgb(255 255 255 / 0.06), transparent)", "purpose": "The pool of light behind and above each plate after hours (0.07 on the entrance); off in daylight." },
+      { "name": "film-chip", "value": "0 14px 30px -14px rgb(0 0 0 / 0.7)", "purpose": "Lifts the film chip off its poster." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The one easing for arrivals, settling, the plan marker and the viewer." },
+      { "name": "state", "value": "200ms ease", "purpose": "Colour, border and background changes on buttons, links and controls." },
+      { "name": "entrance-title", "value": "1000ms ease-out, lines 110ms apart from 120ms", "purpose": "Each line of the name rises out of a clip on arrival." },
+      { "name": "portrait-hang", "value": "1200ms ease-out, 260ms delay", "purpose": "The portrait plate drops 14px into place as its light comes up." },
+      { "name": "plate-settle", "value": "opacity 700ms, transform 900ms ease-out", "purpose": "Plates and frames settle 18px onto the wall as they come into view." },
+      { "name": "sign-rule", "value": "1100ms ease-out, 150ms delay", "purpose": "A room sign's hairline draws across to the wall's end." },
+      { "name": "plan-marker", "value": "700ms ease-out", "purpose": "The you-are-here marker glides between rooms on the floor plan." },
+      { "name": "lights", "value": "560ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The theme switch: the new lighting fades in over the old through a view transition." },
+      { "name": "viewer-in", "value": "320ms ease-out", "purpose": "The viewer opens while the wall recedes to scale 0.985." }
+    ],
+    "breakpoints": [
+      { "name": "short-name", "value": "479px (max)" },
+      { "name": "sign", "value": "640px" },
+      { "name": "pairs", "value": "720px" },
+      { "name": "honours-pair", "value": "760px" },
+      { "name": "groups", "value": "860px" },
+      { "name": "plan", "value": "1000px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled ink, one per object at most, for its main action; a running time rides inside the label.",
+      "html": "<button class='ds-btn-primary' type='button'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z'/></svg>Watch the trailer <span class='ds-btn-primary__meta'>0:57</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.5rem; padding: 0.55rem 1rem; border: 1px solid rgb(var(--ink, 244 244 245)); border-radius: 2px; background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary svg { width: 1rem; height: 1rem; fill: currentColor; } .ds-btn-primary:hover { background: rgb(var(--gray-800, 222 222 226)); border-color: rgb(var(--gray-800, 222 222 226)); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-btn-primary__meta { font-weight: 400; font-variant-numeric: tabular-nums; opacity: 0.7; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: a hairline that firms to ink with a 5% wash on hover.",
+      "html": "<a class='ds-btn-outline' href='#'>Play the game<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17 17 7M8 7h9v9'/></svg></a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.5rem; padding: 0.55rem 1rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 2px; background: transparent; color: rgb(var(--ink, 244 244 245)); font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: border-color 200ms ease, background-color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-btn-outline:hover { border-color: rgb(var(--ink, 244 244 245)); background: rgb(var(--ink, 244 244 245) / 0.05); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Room Sign",
+      "kind": "custom",
+      "refersTo": "room-title",
+      "description": "Number, name and a hairline to the wall's end, all on one line; one per room.",
+      "html": "<h2 class='ds-room-title'><span class='ds-room-title__no'>06</span>Projects</h2>",
+      "css": ".ds-room-title { display: flex; align-items: center; gap: 0 clamp(0.75rem, 1.6vw, 1.25rem); margin: 0; font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: clamp(1.9rem, 4.6vw, 3.6rem); font-weight: 700; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.015em; text-transform: uppercase; color: rgb(var(--ink, 244 244 245)); } .ds-room-title::after { content: ''; flex: 1 1 2rem; min-width: 2rem; height: 1px; background: rgb(var(--gray-300, 58 58 66)); } .ds-room-title__no { flex: none; font-weight: 300; font-stretch: 100%; font-variant-numeric: tabular-nums; color: rgb(var(--gray-500, 160 160 168)); }"
+    },
+    {
+      "name": "Tombstone Label",
+      "kind": "card",
+      "refersTo": "object-title",
+      "description": "The one label anatomy for every object: name, subtitle, facts, text, catalogue line.",
+      "html": "<div class='ds-tomb'><h3 class='ds-tomb__name'>Pieces of Home</h3><p class='ds-tomb__sub'>A cozy 3D browser game about the machines left on the Moon and Mars</p><dl class='ds-tomb__facts'><div><dt>Made for</dt><dd>NASA Space Apps Challenge 2026</dd></div><div><dt>Team</dt><dd>Hackstreet Boys</dd></div><div><dt>Built with</dt><dd>Three.js, Svelte, TypeScript, Cloudflare Workers</dd></div></dl><p class='ds-tomb__cat'>Game development &amp; science storytelling · <span class='ds-tomb__no'>P-01</span></p></div>",
+      "css": ".ds-tomb { max-width: 34rem; font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); color: rgb(var(--ink, 244 244 245)); } .ds-tomb__name { margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; } .ds-tomb__sub { margin: 0.45rem 0 0; font-size: 1.05rem; line-height: 1.45; color: rgb(var(--gray-600, 184 184 190)); } .ds-tomb__facts { display: grid; gap: 0.55rem; margin: 1.4rem 0 0; } .ds-tomb__facts > div { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); gap: 1rem; align-items: baseline; } .ds-tomb__facts dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--gray-500, 160 160 168)); } .ds-tomb__facts dd { margin: 0; font-size: 15px; line-height: 1.5; } .ds-tomb__cat { margin: 1.5rem 0 0; padding-top: 0.85rem; border-top: 1px solid rgb(var(--gray-200, 42 42 48)); font-size: 13px; color: rgb(var(--gray-500, 160 160 168)); } .ds-tomb__no { white-space: nowrap; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: rgb(var(--ink, 244 244 245)); }"
+    },
+    {
+      "name": "Plate with Call-out",
+      "kind": "custom",
+      "refersTo": "plate-mat",
+      "description": "A matted opening under a track light, with the leader-line call-out bar: tally, caption, square arrows.",
+      "html": "<figure class='ds-plate'><div class='ds-plate__mat'><div class='ds-plate__opening'></div></div><figcaption class='ds-plate__bar'><span class='ds-plate__count'>03 / 08</span><span class='ds-plate__cap'>Apollo 11 diorama</span><span class='ds-plate__nav'><button class='ds-plate__btn' type='button' aria-label='Previous image'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button><button class='ds-plate__btn' type='button' aria-label='Next image'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></span></figcaption></figure>",
+      "css": ".ds-plate { position: relative; isolation: isolate; width: min(100%, 34rem); margin: 0; font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); } .ds-plate::before { content: ''; position: absolute; z-index: -1; left: -12%; right: -12%; top: -22%; height: 85%; background: radial-gradient(closest-side, rgb(255 255 255 / calc(0.06 * var(--pool, 1))), transparent); pointer-events: none; } .ds-plate__mat { padding: clamp(0.6rem, 2.2vw, 1.6rem); background: rgb(var(--mat, 26 26 30)); box-shadow: var(--hang, 0 1px 1px rgb(0 0 0 / 0.5), 0 18px 36px -16px rgb(0 0 0 / 0.85)); transition: box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-plate:hover .ds-plate__mat { box-shadow: var(--hang-lift, 0 1px 1px rgb(0 0 0 / 0.5), 0 26px 48px -18px rgb(0 0 0 / 0.95)); transform: translateY(-2px); } .ds-plate__opening { aspect-ratio: 16 / 10; background: rgb(var(--opening, 18 18 21)); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 2px rgb(0 0 0 / 0.4); } .ds-plate__bar { position: relative; display: flex; align-items: center; gap: 0.85rem; min-height: 2.75rem; margin-top: 0.9rem; padding-left: 1.6rem; font-size: 13.5px; color: rgb(var(--gray-600, 184 184 190)); } .ds-plate__bar::before { content: ''; position: absolute; left: 0.45rem; top: -0.9rem; width: 0.85rem; height: calc(0.9rem + 1.375rem); border-left: 1px solid rgb(var(--gray-400, 138 138 146)); border-bottom: 1px solid rgb(var(--gray-400, 138 138 146)); } .ds-plate__count { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; color: rgb(var(--ink, 244 244 245)); } .ds-plate__cap { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-plate__nav { flex: none; display: flex; gap: 0.35rem; margin-left: auto; } .ds-plate__btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 2px; background: transparent; color: rgb(var(--ink, 244 244 245)); cursor: pointer; transition: border-color 200ms ease, background-color 200ms ease; } .ds-plate__btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-plate__btn:hover { border-color: rgb(var(--ink, 244 244 245)); background: rgb(var(--ink, 244 244 245) / 0.05); } .ds-plate__btn:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Film Chip",
+      "kind": "chip",
+      "refersTo": "film-chip",
+      "description": "The play control on a film poster: a square white play block and the running time, the whole opening is the button.",
+      "html": "<div class='ds-film'><button class='ds-film__play' type='button' aria-label='Play trailer, 0:57'><span class='ds-film__chip'><span class='ds-film__mark'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.2v13.6a.6.6 0 0 0 .9.5l10.6-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z'/></svg></span><span>Play trailer · 0:57</span></span></button></div>",
+      "css": ".ds-film { position: relative; width: min(100%, 30rem); aspect-ratio: 16 / 9; background: #26262b; } .ds-film__play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; padding: clamp(0.6rem, 1.6vw, 1rem); border: 0; background: transparent; cursor: pointer; } .ds-film__chip { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.3rem 0.95rem 0.3rem 0.3rem; background: rgb(10 10 10 / 0.84); border: 1px solid rgb(255 255 255 / 0.28); color: #fff; font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.7); transition: background-color 200ms ease, border-color 200ms ease; } .ds-film__mark { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; background: #fff; color: #0a0a0a; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-film__mark svg { width: 44%; height: 44%; margin-left: 8%; fill: currentColor; } .ds-film__play:hover .ds-film__chip { background: rgb(10 10 10 / 0.95); border-color: rgb(255 255 255 / 0.6); } .ds-film__play:hover .ds-film__mark { transform: scale(1.06); } .ds-film__play:focus-visible { outline: none; } .ds-film__play:focus-visible .ds-film__chip { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Floor Plan",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Ten rooms drawn at 1px; the current room filled ink, a hollow you-are-here marker in it.",
+      "html": "<nav class='ds-plan' aria-label='Floor plan'><svg class='ds-plan__svg' viewBox='-2 -2 164 56' role='img' aria-label='Room 06, Projects'><g class='ds-plan__walls'><rect x='0' y='28' width='20' height='24'/><rect x='0' y='0' width='24' height='24'/><rect x='28' y='0' width='24' height='24'/><rect x='56' y='0' width='32' height='24'/><rect x='92' y='0' width='32' height='24'/><rect x='128' y='0' width='32' height='24'/><rect class='is-current' x='112' y='28' width='48' height='24'/><rect x='80' y='28' width='28' height='24'/><rect x='48' y='28' width='28' height='24'/><rect x='24' y='28' width='20' height='24'/></g><circle class='ds-plan__here' cx='136' cy='40' r='4.2'/></svg></nav>",
+      "css": ".ds-plan { display: inline-block; padding: 0.5rem; } .ds-plan__svg { display: block; width: 10rem; height: auto; overflow: visible; } .ds-plan__walls rect { fill: transparent; stroke: rgb(var(--gray-400, 138 138 146)); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 250ms ease, stroke 250ms ease; } .ds-plan__walls rect:hover { fill: rgb(var(--gray-300, 58 58 66)); stroke: rgb(var(--ink, 244 244 245)); } .ds-plan__walls rect.is-current { fill: rgb(var(--ink, 244 244 245)); stroke: rgb(var(--ink, 244 244 245)); } .ds-plan__here { fill: rgb(var(--bg, 12 12 15)); stroke: rgb(var(--ink, 244 244 245)); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }"
+    },
+    {
+      "name": "Lights Switch",
+      "kind": "button",
+      "refersTo": "header",
+      "description": "The theme toggle: a drawn wall switch whose rocker shows the current state.",
+      "html": "<button class='ds-lights' type='button' aria-label='Lights up: switch to the light theme'><svg class='ds-lights__icon' viewBox='0 0 24 24' aria-hidden='true'><rect x='5.5' y='2' width='13' height='20' rx='1.5'/><rect x='9' y='6' width='6' height='12' rx='1'/><path d='M9.6 12.5h4.8v4.9H9.6z' fill='currentColor' stroke='none'/><circle cx='12' cy='3.9' r='.5' fill='currentColor' stroke='none'/><circle cx='12' cy='20.1' r='.5' fill='currentColor' stroke='none'/></svg><span>Lights</span></button>",
+      "css": ".ds-lights { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.6rem; border: 0; background: transparent; color: rgb(var(--gray-600, 184 184 190)); font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: 13px; font-weight: 600; cursor: pointer; transition: color 200ms ease, background-color 200ms ease; } .ds-lights:hover { color: rgb(var(--ink, 244 244 245)); background: rgb(var(--ink, 244 244 245) / 0.05); } .ds-lights:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-lights__icon { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Paper Frame",
+      "kind": "custom",
+      "refersTo": "paper-frame",
+      "description": "A certificate or logo in a thin moulding with a mat; an unsupplied paper shows Not on view.",
+      "html": "<figure class='ds-frame'><span class='ds-frame__paper'>Not on view</span></figure>",
+      "css": ".ds-frame { margin: 0; width: 15rem; aspect-ratio: 1.38 / 1; padding: 7%; background: rgb(var(--mat, 26 26 30)); border: 3px solid rgb(var(--frame, 74 74 82)); box-shadow: var(--hang, 0 1px 1px rgb(0 0 0 / 0.5), 0 18px 36px -16px rgb(0 0 0 / 0.85)); } .ds-frame__paper { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: rgb(var(--opening, 18 18 21)); font-family: var(--font, 'Archivo', 'Helvetica Neue', Arial, sans-serif); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--gray-500, 160 160 168)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Collection",
+    "overview": "The site is Kim's work hung as a catalogued collection. A visitor arrives at an entrance wall where Kim's name is set as an exhibition title, walks a numbered sequence of rooms with a floor-plan guide that marks where they are, and meets every project, honour and certificate as an object on the wall: a matted plate, a plain-spoken tombstone label beside it, a catalogue number at its foot. It refuses the developer-portfolio card grid and the sidebar-rail template the site used to wear.\n\nThe palette is the gallery itself. Dark is the default and reads as the wall after hours, lights down, each plate under a faint track-light pool. Light is the same room with the lights up, where mats turn white and cast soft shadows. Nothing on the interface carries colour; colour appears only inside photographs, films and official marks.\n\nOne family, Archivo, does every job. Its expanded widths in heavy capitals are the signage voice (the name, room titles, placings); its normal width carries labels and reading text. There is no monospace and no pixel face anywhere.",
+    "keyCharacteristics": [
+      "Exhibition-title entrance: the name in expanded capitals, a portrait matted and labelled like an artist plate.",
+      "A floor plan of ten spaces in the header, with a you-are-here marker that glides as you scroll.",
+      "Matted plates with a call-out bar (leader line, tally, caption, arrows) for every gallery and film.",
+      "Tombstone labels with one anatomy everywhere: name, subtitle, facts, text, catalogue line.",
+      "A salon-hung certificate wall with a numbered key, linked both ways.",
+      "Square cuts: 0 to 2px corners on every button, mat and frame."
+    ],
+    "rules": [
+      { "name": "The Colour-in-the-Work Rule", "body": "The interface never carries colour. Photographs, films, the portrait and official brand marks (the skill logos keep their own colours) are the only colour on the page.", "section": "colors" },
+      { "name": "The Lights Rule", "body": "Dark is lights down and is the default; light is lights up. Both states use the same ramp positions; only the lighting effects differ: track-light pools (white at 6 to 7% alpha) after hours, cast shadows in daylight.", "section": "colors" },
+      { "name": "The Small-Caps Voice Rule", "body": "Labels are Archivo semibold capitals at 12px with 0.08em tracking. Never monospace, never under 11px, never longer than a short phrase.", "section": "typography" },
+      { "name": "The Signage Rule", "body": "A room title is its number (light weight), its name (expanded heavy capitals) and a hairline running to the wall's end, all on one line. Nothing small sits above a heading.", "section": "typography" },
+      { "name": "The One Wall Rule", "body": "Objects hang on the ground itself. No card shells, no boxed containers, no border-plus-wide-shadow panels; a mat or a frame is the only container.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do hang any new project as a plate with a call-out bar and a tombstone label, with the next catalogue number.",
+      "Do keep colour inside photographs, films and official marks.",
+      "Do set room titles as number, name and rule on one line.",
+      "Do keep the entrance name at 6rem or less and in expanded capitals.",
+      "Do honour reduced motion: the entrance, plate settling and theme transition all fall back to a static page."
+    ],
+    "donts": [
+      "Don't bring back the sidebar rail, the pixel display face, monospace micro-labels, halftone dots or soft rounded cards: that was the borrowed look this world replaced.",
+      "Don't add an accent colour to the interface.",
+      "Don't put a small label or kicker above a heading.",
+      "Don't wrap objects in cards or pills; a mat or a frame is the only container.",
+      "Don't theme the site on Kim's hometown or region; place names appear only as facts."
+    ]
+  }
+}

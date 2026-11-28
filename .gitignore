@@ -23,6 +23,8 @@ yarn-error.log*
 .claude/settings.local.json
 .claude/skills/impeccable/scripts/bin/
 .impeccable/review/
+.impeccable/questions/
+.impeccable/hook.cache.json
 
 # Source photo (the web-ready cut-out lives in assets/profile/)
 DeGuzman_Photo.jpg

@@ -44,7 +44,11 @@ Undecided: whether a downloadable resume PDF will be added later (not in this pa
 
 ## Brand Commitments
 
-- Visual language is bound to the `bryl-minimal-design` skill installed at `.claude/skills/bryl-minimal-design/SKILL.md`: monochrome black/white palette with light/dark theming, Geist / Geist Mono typography, small uppercase mono labels, numbered section headers ("01 — about"), halftone dot motif, soft shadows, fade-up entrance motion. Only the design language is borrowed; none of bryllim.com's content, structure, or extra features.
+- Visual world: "The Collection", recorded in DESIGN.md. The work is hung as a catalogued collection: gallery wall ground, matted plates, framed papers, tombstone labels, catalogue numbers, a floor-plan guide, a light switch for the theme. Type is Archivo only.
+- Colorway pinned by Kim: monochrome, the same gray ramp in both themes, dark (lights down) as the default and a light theme (lights up). Colour appears only inside photographs, films and official marks.
+- Anti-reference: the bryllim.com look the site used to wear (sidebar rail, pixel display font, monospace micro-labels, halftone dots, soft rounded cards). The site must not read as a copy of it.
+- Not themed on Kim's hometown or region (Kim's ruling, 2026-11-29). Place names appear only as facts: the contact location and project descriptions.
+- Kuro the cat stays unchanged in sprite and behaviour; only the speech bubble follows the site's type.
 - Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".
 
 ## Evidence on Hand
