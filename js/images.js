@@ -1,4 +1,4 @@
-/* Kim De Guzman — portfolio
+/* Adrian Kim P. De Guzman — portfolio
    Gallery data. One entry per item; the key matches a data-carousel="group:key"
    attribute in index.html, and main.js renders the carousel and lightbox from
    what it finds here. Nothing else in the codebase hard-codes an image path.
@@ -21,6 +21,128 @@
    screenshot in a landscape frame shrinks to an unreadable sliver. */
 var IMAGES = {
   projects: {
+    "pieces-of-home": {
+      title: "Pieces of Home",
+      images: [
+        {
+          src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
+          w: 1600,
+          h: 900,
+          alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
+          caption: "Title screen"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/02-dads-workbench.webp",
+          w: 1600,
+          h: 900,
+          alt: "Top-down view of Dad's workshop: the kids around the workbench, where Milo the robot sits beside glass domes holding the Tranquility Base, Hadley-Apennine, Meridiani Planum and Valinor Hills dioramas.",
+          caption: "Dad's workbench"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/03-dads-journey.webp",
+          w: 1600,
+          h: 900,
+          alt: "Dad's journey board: chapter cards pinned along a string on a corkboard, from Tranquility Base on the Moon to the Ocean of Storms, with the letters and Milo's part for the selected chapter.",
+          caption: "Chapter select"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/04-tranquility-base.webp",
+          w: 1600,
+          h: 900,
+          alt: "Remi in a space helmet on the Tranquility Base diorama, under the Apollo 11 lunar module's descent stage, with a mission note to give a letter to the little mirrors.",
+          caption: "Tranquility Base · Apollo 11"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/05-opportunity-on-mars.webp",
+          w: 1600,
+          h: 900,
+          alt: "Remi beside a model of the Opportunity rover on the Meridiani Planum diorama as a dust devil passes, with the rover power meter reading “Awake”.",
+          caption: "Opportunity on Mars"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/06-ingenuity-true-story.webp",
+          w: 1600,
+          h: 900,
+          alt: "The Ingenuity helicopter on the Valinor Hills diorama, with a True Story card showing a NASA/JPL-Caltech photo and the fact that it was planned for up to five test flights in 30 days.",
+          caption: "True story card"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/07-dads-notebook.webp",
+          w: 1600,
+          h: 900,
+          alt: "Dad's notebook open to “The little mirrors”: a sketch of the Apollo 11 laser retroreflector, real NASA photos, and the sourced facts and letters for that machine.",
+          caption: "Dad's notebook"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/08-voyager-finale.webp",
+          w: 1600,
+          h: 900,
+          alt: "Finale star map titled “Find Voyager 1 and say hello”, tracing Voyager 1 in the real night sky, with how long Dad's letter would take to reach it at the speed of light.",
+          caption: "Voyager 1 finale"
+        }
+      ]
+    },
+    devtayo: {
+      title: "DevTayo",
+      images: [
+        {
+          src: "assets/images/projects/devtayo/01-logo.webp",
+          w: 1600,
+          h: 666,
+          alt: "DevTayo logo: a rounded D-shaped route mark ending in a coral stop, beside the DevTayo wordmark, on deep navy.",
+          caption: "DevTayo"
+        },
+        {
+          src: "assets/images/projects/devtayo/02-landing.webp",
+          w: 1600,
+          h: 1000,
+          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every BU campus listed below.",
+          caption: "Landing page"
+        },
+        {
+          src: "assets/images/projects/devtayo/03-community-feed.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Member home with a post composer, For You, Following, Questions and Help Requests tabs, a project in the spotlight, and a right rail of trending posts and the week's top projects. Shown with fictional demo members.",
+          caption: "Community feed"
+        },
+        {
+          src: "assets/images/projects/devtayo/04-find-teammates.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Find Teammates results for “UI designer for a hackathon, any campus”: ten matches shown as DevTayo ID cards with course, year, campus, skills and the reason each one matches. Shown with fictional demo members.",
+          caption: "Find Teammates"
+        },
+        {
+          src: "assets/images/projects/devtayo/05-projects-leaderboard.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Projects showcase with the project of the day and a top-this-week podium of student projects ranked by upvotes. Shown with fictional demo projects.",
+          caption: "Projects leaderboard"
+        },
+        {
+          src: "assets/images/projects/devtayo/06-project-page.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Project page for a demo commute app: its story, category, stage, campus and start date, a maker card, and a “See it in action” gallery.",
+          caption: "Project page"
+        },
+        {
+          src: "assets/images/projects/devtayo/07-staff-today.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Staff mode Today view for a super admin: queues waiting for review with their longest wait, and an up-next list of reported and new events ordered by waiting time. Shown with fictional demo data.",
+          caption: "Staff mode"
+        },
+        {
+          src: "assets/images/projects/devtayo/08-mobile-app.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Three phones showing DevTayo on mobile: the community feed, Find Teammates with a DevTayo ID card, and upcoming opportunities.",
+          caption: "Mobile app"
+        }
+      ]
+    },
     saro: {
       title: "SARO",
       images: [
@@ -115,25 +237,6 @@ var IMAGES = {
         }
       ]
     },
-    safetrack: {
-      title: "SafeTrack",
-      images: [
-        {
-          src: "assets/images/projects/safetrack/01-title-slide-hazard-map.webp",
-          w: 968,
-          h: 501,
-          alt: "SafeTrack title card: the name, the tagline “a geo-reporting ecosystem for rural development”, and a map of Polangui pinned with colour-coded hazard markers.",
-          caption: "Polangui hazard map"
-        },
-        {
-          src: "assets/images/projects/safetrack/02-team-building-at-competition.webp",
-          w: 1280,
-          h: 854,
-          alt: "Four teammates building SafeTrack on their laptops at a long desk during the AI4AI Fair competition.",
-          caption: "Competition day · AI4AI Fair"
-        }
-      ]
-    },
     "library-assistant": {
       title: "AI-Integrated Book Collection System With Data Analytics",
       images: [
@@ -190,6 +293,67 @@ var IMAGES = {
     }
   },
   achievements: {
+    "nasa-space-apps-2026": {
+      title: "NASA Space Apps Challenge 2026 · Legazpi City",
+      images: [
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/01-grand-champion.webp",
+          w: 1080,
+          h: 1350,
+          alt: "NASA Space Apps Challenge Legazpi City 2026 announcement card: Grand Champion, team Hackstreet Boys, for Pieces of Home in the Abandoned but not Forgotten challenge.",
+          caption: "Grand Champion"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/02-global-nominee.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Global Nominee card: Hackstreet Boys, representing Legazpi City and the Bicol Region in the NASA Space Apps 2026 global judging, with the team logo.",
+          caption: "Global Nominee"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/03-local-challenge-winners.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Local challenge winners list for NASA Space Apps Legazpi City, November 14 to 15, 2026, with Hackstreet Boys winning Abandoned but not Forgotten.",
+          caption: "Challenge winner"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/04-best-space-heritage-storytelling.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Best Space Heritage Storytelling award card for Hackstreet Boys, showing the Pieces of Home title screen.",
+          caption: "Best Space Heritage Storytelling"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/05-most-creative.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Most Creative award card for Hackstreet Boys, showing the Pieces of Home title screen.",
+          caption: "Most Creative"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/06-highest-impact.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Highest Impact award card for Hackstreet Boys, showing the Pieces of Home title screen.",
+          caption: "Highest Impact"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/07-highest-validity.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Highest Validity award card for Hackstreet Boys, showing the Pieces of Home title screen.",
+          caption: "Highest Validity"
+        },
+        {
+          src: "assets/images/achievements/nasa-space-apps-2026/08-most-relevant.webp",
+          w: 1080,
+          h: 1350,
+          alt: "Most Relevant award card for Hackstreet Boys, showing the Pieces of Home title screen.",
+          caption: "Most Relevant"
+        }
+      ]
+    },
     "ibalong-2026": {
       title: "Ibalong Festival Hackathon 2026",
       images: [

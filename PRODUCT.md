@@ -45,7 +45,7 @@ Undecided: whether a downloadable resume PDF will be added later (not in this pa
 ## Brand Commitments
 
 - Visual language is bound to the `bryl-minimal-design` skill installed at `.claude/skills/bryl-minimal-design/SKILL.md`: monochrome black/white palette with light/dark theming, Geist / Geist Mono typography, small uppercase mono labels, numbered section headers ("01 — about"), halftone dot motif, soft shadows, fade-up entrance motion. Only the design language is borrowed; none of bryllim.com's content, structure, or extra features.
-- Voice: first-person, friendly but professional. Display name "Kim De Guzman".
+- Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".
 
 ## Evidence on Hand
 

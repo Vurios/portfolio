@@ -1,4 +1,4 @@
-# Kim De Guzman — Portfolio
+# Adrian Kim P. De Guzman — Portfolio
 
 Personal portfolio of Adrian Kim P. De Guzman, Information Technology student and full-stack developer based in Ligao City, Albay, Philippines.
 
@@ -75,18 +75,21 @@ frame opens the lightbox on click, with arrow keys, swipe and Esc.
 
 | Card | Config key | Folder |
 |---|---|---|
+| Pieces of Home | `projects["pieces-of-home"]` | `assets/images/projects/pieces-of-home/` |
+| DevTayo | `projects.devtayo` | `assets/images/projects/devtayo/` |
 | SARO | `projects.saro` | `assets/images/projects/saro/` |
-| ARGUSPH | `projects.argusph` | `assets/images/projects/argusph/` (empty) |
-| SafeTrack | `projects.safetrack` | `assets/images/projects/safetrack/` |
+| ARGUSPH | `projects.argusph` | `assets/images/projects/argusph/` |
 | AI-Integrated Book Collection System With Data Analytics | `projects["library-assistant"]` | `assets/images/projects/library-assistant/` |
+| NASA Space Apps Challenge 2026 | `achievements["nasa-space-apps-2026"]` | `assets/images/achievements/nasa-space-apps-2026/` |
 | Ibalong Hackathon 2026 | `achievements["ibalong-2026"]` | `assets/images/achievements/ibalong-2026/` |
 | AI4AI Fair 2026 | `achievements["ai4ai-2026"]` | `assets/images/achievements/ai4ai-2026/` |
 
-**Award certificates** (first two rows of the Certificates section) are single
+**Award certificates** (first three rows of the Certificates section) are single
 images referenced directly in `index.html`:
 
 | Card | Path |
 |---|---|
+| Galactic Problem Solver, NASA Space Apps Challenge 2026 | `assets/images/certificates/nasa-space-apps-2026-galactic-problem-solver.jpg` |
 | 3rd Place Certificate, Ibalong Hackathon | `assets/images/achievements/ibalong-cert.jpg` |
 | 1st Runner-Up Certificate, AI4AI Fair | `assets/images/achievements/ai4ai-cert.jpg` |
 

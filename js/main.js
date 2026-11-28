@@ -1,4 +1,4 @@
-/* Kim De Guzman — portfolio
+/* Adrian Kim P. De Guzman — portfolio
    Carousels and lightbox, theme toggle, overlay menu, active nav, scroll
    reveal, typed name, copy button, back-to-top.
    Image lists live in js/images.js (loaded first).

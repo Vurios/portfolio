@@ -1,4 +1,4 @@
-/* Kim De Guzman — portfolio
+/* Adrian Kim P. De Guzman — portfolio
    Kuro: a black cat who lives on the page. He sits on the page itself, so
    he scrolls with it and stays where he was left. Three modes, one click
    (or tap) each: wander (strolls to quiet spots on his own, never onto

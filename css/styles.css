@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kim De Guzman — portfolio
+   Adrian Kim P. De Guzman — portfolio
    Monochrome, typography-first. Tokens are raw RGB channels so alpha can be
    applied at point of use: rgb(var(--ink) / 0.5).
    ========================================================================== */
@@ -1806,6 +1806,9 @@ body.is-lightboxed {
   line-height: 1.45;
   padding: 4px 10px;
 }
+.project__links {
+  margin-top: 0.35rem;
+}
 @media (min-width: 900px) {
   .project {
     display: grid;
@@ -1860,6 +1863,23 @@ body.is-lightboxed {
   .achievements {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* The headline win takes the full row, photo beside the text, so the two
+     cards under it still pair up. */
+  .achievement--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .achievement--featured .carousel {
+    border-right: 1px solid rgb(var(--gray-200));
+  }
+  .achievement--featured .achievement__body {
+    padding: 1.75rem;
+  }
+}
+.achievement__awards {
+  margin-top: 0.6rem;
 }
 .achievement__body {
   padding: 1.25rem;
