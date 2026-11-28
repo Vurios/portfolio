@@ -424,19 +424,6 @@ a.ext:hover::after {
   letter-spacing: 0;
   font-size: 12px;
 }
-/* The one loud element: inverted chip for awards */
-.pill--inverted {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 12px;
-  background: rgb(var(--ink));
-  color: rgb(var(--bg));
-  border-color: rgb(var(--ink));
-}
-.pill--inverted:hover {
-  color: rgb(var(--bg));
-  border-color: rgb(var(--ink));
-}
 
 /* Halftone texture. The dot radius is a registered property so the portrait
    can grow its dots in from nothing (see "Portrait" below). */
@@ -1798,13 +1785,49 @@ body.is-lightboxed {
   font-size: 14px;
   color: rgb(var(--gray-600));
 }
-.project__badge {
-  margin-top: 0.15rem;
+/* Awards: a quiet tinted chip with a medal, the placing in the body face and
+   the event in mono, so a win reads first without a block of solid colour. */
+.awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
 }
-.project__badge .pill {
-  border-radius: 10px;
-  line-height: 1.45;
-  padding: 4px 10px;
+.award {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.45rem;
+  border: 1px solid rgb(var(--gray-300));
+  border-radius: 12px;
+  background: rgb(var(--gray-100));
+  line-height: 1.35;
+}
+.award__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgb(var(--gray-200));
+  color: rgb(var(--ink));
+}
+.award__icon .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.award__place {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: rgb(var(--ink));
+}
+.award__event {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgb(var(--gray-500));
 }
 .project__links {
   margin-top: 0.35rem;

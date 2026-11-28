@@ -195,9 +195,9 @@ var IMAGES = {
       images: [
         {
           src: "assets/images/projects/argusph/01-logo.webp",
-          w: 1400,
-          h: 1400,
-          alt: "ARGUSPH logo: a gold shield with a lightning bolt cut out of it, on deep navy.",
+          w: 1600,
+          h: 666,
+          alt: "ARGUSPH logo: a gold shield with a lightning bolt cut out of it, beside the ARGUSPH wordmark in white, on deep navy.",
           caption: "ARGUSPH"
         },
         {

@@ -79,6 +79,10 @@
       <symbol id="i-file" viewBox="0 0 24 24">
         <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />
       </symbol>
+      <symbol id="i-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="6" />
+        <path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1" />
+      </symbol>
       <symbol id="i-external" viewBox="0 0 24 24">
         <path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" />
       </symbol>
@@ -602,10 +606,18 @@
                     <li class="pill">Durable Objects</li>
                     <li class="pill">NASA Open Data</li>
                   </ul>
-                  <p class="project__badge pills">
-                    <span class="pill pill--inverted">Grand Champion · NASA Space Apps Legazpi 2026</span>
-                    <span class="pill pill--inverted">Global Nominee · NASA Space Apps 2026</span>
-                  </p>
+                  <ul class="awards" aria-label="Awards">
+                    <li class="award">
+                      <span class="award__icon" aria-hidden="true"><svg class="icon"><use href="#i-award" /></svg></span>
+                      <span class="award__place">Grand Champion</span>
+                      <span class="award__event">NASA Space Apps Legazpi 2026</span>
+                    </li>
+                    <li class="award">
+                      <span class="award__icon" aria-hidden="true"><svg class="icon"><use href="#i-award" /></svg></span>
+                      <span class="award__place">Global Nominee</span>
+                      <span class="award__event">NASA Space Apps 2026</span>
+                    </li>
+                  </ul>
                   <p class="project__links">
                     <a class="btn btn--sm" href="https://piecesofhome.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Play Pieces of Home (opens in a new tab)">
                       <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
@@ -654,7 +666,13 @@
                     <li class="pill">Leaflet</li>
                     <li class="pill">AI Chatbot</li>
                   </ul>
-                  <p class="project__badge"><span class="pill pill--inverted">3rd Place · Ibalong Festival Hackathon 2026</span></p>
+                  <ul class="awards" aria-label="Awards">
+                    <li class="award">
+                      <span class="award__icon" aria-hidden="true"><svg class="icon"><use href="#i-award" /></svg></span>
+                      <span class="award__place">3rd Place</span>
+                      <span class="award__event">Ibalong Festival Hackathon 2026</span>
+                    </li>
+                  </ul>
                 </div>
               </li>
 
