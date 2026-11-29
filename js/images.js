@@ -9,7 +9,7 @@
      alt      what the picture shows, for someone who cannot see it
      pos      optional object-position, when a centre crop would cut the
               part that matters (the placement line on an award card)
-     caption  optional caption under the plate, kept to a few words
+     caption  optional chip on the slide, kept to a few words
 
    A film is an entry with type: "film": src is the .mp4, poster is the
    still shown until play, duration is the running time as text, and tracks
@@ -21,7 +21,7 @@
    Order is the display order: for a project, the logo, then the login screen,
    then the web hero, then features, with the phone slide last. An item with a
    single image renders as a plain image with no carousel controls; an empty
-   list falls back to the "No image yet" placeholder.
+   list falls back to the halftone placeholder.
 
    Portrait phone screenshots are not listed directly: they are composed into
    one landscape slide by scripts/make-phone-slide.mjs, because a portrait

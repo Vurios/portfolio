@@ -44,22 +44,14 @@ Undecided: whether a downloadable resume PDF will be added later (not in this pa
 
 ## Brand Commitments
 
-- Visual world: "KIM, No. 01", recorded in DESIGN.md. The portfolio is one issue of a magazine with Kim as its cover star: a cover whose masthead sits behind his portrait, cover lines with page numbers, a cover that swings open on its spine onto a contents page and an editor's letter, departments, five feature spreads, the honours and a back cover. It replaced "Stage select" (a 3D level-select board), which Kim found too simple and boring on 2026-11-29, asking for his picture to be shown more than a 3D board; that board had replaced "The Collection" (a gallery wall in heavy Archivo capitals).
-- Portrait first (Kim's ruling, 2026-11-29): his picture leads the first screen, large, rather than a gadget or a board.
-- Type: Bodoni Moda (masthead, headings, numerals), Big Shoulders (cover lines, folios, banners) and Libre Franklin (text). Three rulings on 2026-11-29 shaped it: heavy expanded display capitals were "too much"; the minimal Geist pass that followed was "too much white space or small fonts" and then "too simple and boring". So the faces have character, the one loud moment is the masthead, and capitals stay on short labels.
-- Layout: projects alternate sides rather than repeating one layout; the trailer and launch film share one play control in the poster's bottom-left corner (Kim's ruling, 2026-11-29).
-- Play: fun and interactive 2D/3D work is welcome, but it never stands between a visitor and the facts (Kim's ruling, 2026-11-29). Everything playful is optional; scrolling alone reads the whole page.
-- Colorway pinned by Kim: monochrome, the same gray ramp in both themes, dark (night) as the default and a light theme (day). Colour appears only inside photographs, films and official marks.
-- Anti-reference: bryllim.com's structure and signature devices (the sidebar rail, the pixel display font, halftone dots). Bryl's minimal type scale is an allowed influence; a copy of the site is not.
-- Not themed on Kim's hometown or region (Kim's ruling, 2026-11-29). Place names appear only as facts: the contact location and project descriptions.
-- Kuro the cat stays unchanged in sprite and behaviour; only the speech bubble follows the site's type.
+- Visual language is bound to the `bryl-minimal-design` skill installed at `.claude/skills/bryl-minimal-design/SKILL.md`: monochrome black/white palette with light/dark theming, Geist / Geist Mono typography, small uppercase mono labels, numbered section headers ("01 — about"), halftone dot motif, soft shadows, fade-up entrance motion. Only the design language is borrowed; none of bryllim.com's content, structure, or extra features.
 - Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".
 
 ## Evidence on Hand
 
 All content is real and supplied in TASK.md: education, skills, three internship/training experiences, three named projects with tech stacks, five certifications/achievements, and contact/social links.
 
-Supplied since: the portrait (`assets/profile/kim.png`, a 500 px transparent cutout, the only one on hand), project screenshots, award photos, certificates and two films. Anything still missing must not be fabricated: placeholders only until Kim drops files in.
+Absent, must not be fabricated: project screenshots (`assets/images/projects/`), certificate and event images (`assets/images/certifications/`), profile photo (`assets/profile/`). Placeholders only until Kim drops files in.
 
 ## Product Principles
 

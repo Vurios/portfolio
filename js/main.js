@@ -1,10 +1,8 @@
 /* Adrian Kim P. De Guzman — portfolio
-   KIM, Nº 01. Media (carousels and films), the viewer, certificates, the
-   day and night editions, the contents overlay, the resume viewer, the copy
-   button, back to the cover, the cover's hinge and drifting layers, and the
-   running head's folio readout. Image and film lists live in js/images.js
-   (loaded first).
-   No dependencies. The page reads fine without this file. */
+   Carousels (with the two films) and lightbox, theme toggle, overlay menu, active nav, scroll
+   reveal, typed name, copy button, back-to-top.
+   Image lists live in js/images.js (loaded first).
+   No dependencies. The page is usable without this file. */
 
 (function () {
   "use strict";
@@ -23,9 +21,9 @@
     return node;
   }
 
-  function iconSvg(id, extra) {
+  function iconSvg(id) {
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "icon" + (extra ? " " + extra : ""));
+    svg.setAttribute("class", "icon");
     svg.setAttribute("aria-hidden", "true");
     var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
     use.setAttribute("href", "#" + id);
@@ -33,13 +31,9 @@
     return svg;
   }
 
-  function pad2(n) {
-    return (n < 10 ? "0" : "") + n;
-  }
-
   /* A film element with its caption tracks. Loads nothing until it plays. */
-  function makeVideo(it, cls) {
-    var v = el("video", cls || null, { controls: "", playsinline: "", preload: "none" });
+  function makeVideo(it) {
+    var v = el("video", "carousel__video", { controls: "", playsinline: "", preload: "auto" });
     if (it.poster) v.setAttribute("poster", it.poster);
     v.setAttribute("aria-label", it.alt || "Film");
     (it.tracks || []).forEach(function (t) {
@@ -51,20 +45,26 @@
     return v;
   }
 
-  /* ---------------------------------------------------------------- viewer */
-  var box = buildViewer();
+  /* -------------------------------------------------------------- lightbox
+  /* Built eagerly on load so DOM nodes, styles, and the backdrop-filter
+     pipeline are fully primed with zero click latency. */
+  var box = buildLightbox();
 
-  function buildViewer() {
-    var node = el("div", "lightbox", { role: "dialog", "aria-modal": "true", "aria-label": "Viewer", hidden: "hidden" });
+  function buildLightbox() {
+    var node = el("div", "lightbox", {
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-label": "Image viewer",
+      hidden: "hidden"
+    });
     var backdrop = el("div", "lightbox__backdrop");
     var stage = el("div", "lightbox__stage");
-    var fig = el("figure", "lightbox__figure");
     var img = el("img", "lightbox__img", { alt: "", decoding: "async" });
+    var fig = el("figure", "lightbox__figure");
     var cap = el("figcaption", "lightbox__cap");
     var title = el("span", "lightbox__title");
     var text = el("span", "lightbox__text");
     var count = el("span", "lightbox__count");
-    var video = null;
     cap.appendChild(title);
     cap.appendChild(text);
     cap.appendChild(count);
@@ -75,11 +75,11 @@
     var rail = el("div", "lightbox__thumbs", { role: "tablist", "aria-label": "Choose image" });
     stage.appendChild(rail);
 
-    var close = el("button", "btn btn--icon lightbox__close", { type: "button", "aria-label": "Close viewer" });
+    var close = el("button", "lightbox__close", { type: "button", "aria-label": "Close image viewer" });
     close.appendChild(iconSvg("i-close"));
-    var prev = el("button", "btn btn--icon lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous image" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "btn btn--icon lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next" });
+    var next = el("button", "lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next image" });
     next.appendChild(iconSvg("i-arrow-right"));
 
     node.appendChild(backdrop);
@@ -92,28 +92,21 @@
     var state = { items: [], index: 0, opener: null, title: "", onClose: null };
     var thumbEls = [];
 
-    function dropVideo() {
-      if (!video) return;
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      video.remove();
-      video = null;
-    }
-
     function buildThumbs() {
       rail.textContent = "";
       thumbEls = [];
+      // A rail only earns its space once there are three or more images.
       var wanted = state.items.length >= 3;
       rail.hidden = !wanted;
       if (!wanted) return;
       state.items.forEach(function (it, i) {
-        var b = el("button", "lightbox__thumb" + (it.type === "film" ? " lightbox__thumb--film" : ""), {
+        var b = el("button", "lightbox__thumb", {
           type: "button",
           role: "tab",
-          "aria-label": (it.type === "film" ? "Film, " : "Image ") + (i + 1) + " of " + state.items.length
+          "aria-label": "Image " + (i + 1) + " of " + state.items.length
         });
-        b.appendChild(el("img", null, { src: it.poster || it.src, alt: "", loading: "lazy", decoding: "async" }));
+        var t = el("img", null, { src: it.src, alt: "", loading: "lazy", decoding: "async" });
+        b.appendChild(t);
         b.addEventListener("click", function () {
           show(i);
         });
@@ -123,44 +116,36 @@
     }
 
     function focusables() {
-      var list = [close, prev, next];
-      if (video) list.push(video);
-      return list.concat(thumbEls).filter(function (b) {
-        return !b.hidden && b.offsetParent !== null;
-      });
+      return [close, prev, next]
+        .concat(thumbEls)
+        .filter(function (b) {
+          return !b.hidden && b.offsetParent !== null;
+        });
     }
 
     function show(n) {
       var total = state.items.length;
       state.index = ((n % total) + total) % total;
       var it = state.items[state.index];
-      dropVideo();
-      if (it.type === "film") {
-        img.hidden = true;
-        img.removeAttribute("src");
-        video = makeVideo(it, "lightbox__video");
-        fig.insertBefore(video, cap);
+      img.setAttribute("src", it.src);
+      img.setAttribute("alt", it.alt);
+      if (it.w && it.h) {
+        img.setAttribute("width", it.w);
+        img.setAttribute("height", it.h);
       } else {
-        img.hidden = false;
-        img.setAttribute("src", it.src);
-        img.setAttribute("alt", it.alt);
-        if (it.w && it.h) {
-          img.setAttribute("width", it.w);
-          img.setAttribute("height", it.h);
-        } else {
-          img.removeAttribute("width");
-          img.removeAttribute("height");
-        }
+        img.removeAttribute("width");
+        img.removeAttribute("height");
       }
       title.textContent = state.title || "";
-      // A caption that only repeats the title says nothing new
-      text.textContent = it.caption && it.caption !== state.title ? it.caption : "";
-      count.textContent = total > 1 ? pad2(state.index + 1) + " / " + pad2(total) : "";
+      text.textContent = it.caption || "";
+      count.textContent = total > 1 ? state.index + 1 + " / " + total : "";
       title.hidden = !title.textContent;
       text.hidden = !text.textContent;
       count.hidden = !count.textContent;
       cap.hidden = title.hidden && text.hidden && count.hidden;
-      prev.hidden = next.hidden = total < 2;
+      var many = total > 1;
+      prev.hidden = !many;
+      next.hidden = !many;
       for (var i = 0; i < thumbEls.length; i++) {
         if (i === state.index) thumbEls[i].setAttribute("aria-current", "true");
         else thumbEls[i].removeAttribute("aria-current");
@@ -178,16 +163,23 @@
       state.onClose = (opts && opts.onClose) || null;
       buildThumbs();
       node.hidden = false;
+      var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0 && typeof CSS !== "undefined" && CSS.supports && !CSS.supports("scrollbar-gutter", "stable")) {
+        document.body.style.paddingRight = scrollbarWidth + "px";
+      }
       document.body.classList.add("is-lightboxed");
       show(index || 0);
       close.focus();
     }
 
     function shut() {
-      dropVideo();
       node.hidden = true;
       document.body.classList.remove("is-lightboxed");
+      if (document.body.style.paddingRight) {
+        document.body.style.paddingRight = "";
+      }
       img.removeAttribute("src");
+      // Hand the card the slide the visitor ended on, so the two agree.
       if (state.onClose) state.onClose(state.index);
       if (state.opener && document.contains(state.opener)) state.opener.focus();
       state.opener = null;
@@ -203,7 +195,7 @@
       if (e.detail > 1) e.preventDefault();
     });
     node.addEventListener("dblclick", function (e) {
-      if (e.target !== video) e.preventDefault();
+      e.preventDefault();
     });
     prev.addEventListener("click", function () {
       show(state.index - 1);
@@ -213,17 +205,17 @@
     });
     document.addEventListener("keydown", function (e) {
       if (node.hidden) return;
-      var inVideo = video && document.activeElement === video;
       if (e.key === "Escape") {
         e.preventDefault();
         shut();
-      } else if (e.key === "ArrowLeft" && !inVideo) {
+      } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         show(state.index - 1);
-      } else if (e.key === "ArrowRight" && !inVideo) {
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
         show(state.index + 1);
       } else if (e.key === "Tab") {
+        // Keep focus inside the dialog: a short, known set of controls.
         var list = focusables();
         if (!list.length) return;
         var at = list.indexOf(document.activeElement);
@@ -241,6 +233,10 @@
     return { open: open };
   }
 
+  function enlarge(items, index, opener, opts) {
+    box.open(items, index, opener, opts);
+  }
+
   /* Horizontal swipe on a node; calls back with +1 (next) or -1 (prev). */
   function swipe(node, onSwipe) {
     var startX = null;
@@ -249,7 +245,7 @@
       "pointerdown",
       function (e) {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (e.target && e.target.tagName === "VIDEO") return;
+        if (e.target && e.target.tagName === "VIDEO") return; // scrubbing a film is not a swipe
         startX = e.clientX;
         startY = e.clientY;
       },
@@ -272,20 +268,22 @@
     node.style.touchAction = "pan-y";
   }
 
-  /* ----------------------------------------------------------------- media */
-  function placeholder() {
-    return el("span", "thumb__ph", { "aria-hidden": "true" });
+  /* --------------------------------------------------------------- carousel */
+  function placeholder(initials) {
+    var ph = el("span", "thumb__ph halftone", { "aria-hidden": "true" });
+    ph.setAttribute("data-initials", initials);
+    return ph;
   }
 
-  /* Accepts a path string or the full record js/images.js writes. */
+  /* Accepts a path string, a { src, caption } pair, or the full
+     { src, w, h, alt, pos, caption } record that js/images.js writes. */
   function normalize(entry, i, altBase) {
     var e = typeof entry === "string" ? { src: entry } : entry;
     return {
       type: e.type === "film" ? "film" : "image",
-      src: e.src,
       poster: e.poster || "",
-      tracks: e.tracks || [],
-      duration: e.duration || "",
+      tracks: e.tracks || null,
+      src: e.src,
       w: e.w || 0,
       h: e.h || 0,
       alt: e.alt || altBase + " " + (i + 1),
@@ -294,9 +292,10 @@
     };
   }
 
-  function buildPlate(host, item) {
+  function buildCarousel(host, item) {
+    var initials = host.getAttribute("data-initials") || "";
     var altBase = host.getAttribute("data-alt") || "Image";
-    var list = (item && item.images) || [];
+    var list = (item && item.images) || (item && item.length ? item : []);
     var title = (item && item.title) || altBase;
     var track = el("div", "carousel__track");
     host.appendChild(track);
@@ -304,11 +303,12 @@
     var sources = [];
     for (var s = 0; s < list.length; s++) sources.push(normalize(list[s], s, altBase));
 
-    // Probe every file (a film by its poster); keep what actually loads, so
-    // a project can be listed before its pictures exist.
+    // Probe every configured file; keep the ones that actually load, so a
+    // gallery can be listed before its screenshots exist.
     var loaded = [];
     var pending = sources.length;
     if (!pending) return finish();
+
     sources.forEach(function (entry, i) {
       var probe = new Image();
       probe.onload = function () {
@@ -317,8 +317,9 @@
         done();
       };
       probe.onerror = done;
-      probe.src = entry.type === "film" ? entry.poster : entry.src;
+      probe.src = entry.type === "film" ? entry.poster : entry.src; // a film by its poster
     });
+
     function done() {
       pending -= 1;
       if (pending === 0) finish();
@@ -330,44 +331,51 @@
       });
       if (!loaded.length) {
         var only = el("div", "carousel__slide");
-        only.appendChild(placeholder());
+        only.appendChild(placeholder(initials));
         track.appendChild(only);
-        host.setAttribute("role", "img");
-        host.setAttribute("aria-label", altBase + ": no images yet");
+        host.setAttribute("aria-label", altBase + " (no images yet)");
         return;
       }
-
       var slides = [];
-      var index = 0;
-      var goTo = null;
-
       loaded.forEach(function (it, n) {
         var slide = el("div", "carousel__slide", { role: "group", "aria-roledescription": "slide" });
         slide.setAttribute("aria-label", n + 1 + " of " + loaded.length);
         var still = it.type === "film" ? it.poster : it.src;
-        var attrs = { src: still, alt: it.alt, loading: n === 0 ? "eager" : "lazy", decoding: "async" };
+        var attrs = {
+          src: still,
+          alt: it.alt,
+          loading: n === 0 ? "eager" : "lazy",
+          decoding: "async"
+        };
         if (it.w && it.h) {
           attrs.width = it.w;
           attrs.height = it.h;
         }
         var img = el("img", null, attrs);
-        if (it.pos) img.style.objectPosition = it.pos;
-        slide.appendChild(placeholder());
+        if (it.pos) img.style.objectPosition = it.pos; // keep the key line inside the crop
+        // The slide fills the space around a contained image with the image
+        // itself, blurred (see .carousel__slide::before). Same URL, so the
+        // browser reuses the one it already has: no second download. It must
+        // be absolute: a relative url() inside a custom property resolves
+        // against the stylesheet's folder (/css/), not the page.
+        slide.style.setProperty("--shot", 'url("' + new URL(still, document.baseURI).href + '")');
+        slide.appendChild(placeholder(initials));
         slide.appendChild(img);
         if (it.type === "film") {
+          // One play key per film, always in the poster's bottom-left corner
           var play = el("button", "film__play", { type: "button", "aria-label": "Play " + (it.caption || "film") + ": " + title });
-          var chip = el("span", "film__chip", { "aria-hidden": "true" });
-          var mark = el("span", "film__play-mark");
-          mark.appendChild(iconSvg("i-play", "icon--fill"));
+          play.appendChild(iconSvg("i-play"));
           var txt = el("span", "film__play-text");
-          txt.textContent = "Play " + (it.caption ? it.caption.charAt(0).toLowerCase() + it.caption.slice(1) : "film");
-          chip.appendChild(mark);
-          chip.appendChild(txt);
-          play.appendChild(chip);
-          slide.appendChild(play);
+          txt.textContent = "play " + (it.caption ? it.caption.toLowerCase() : "film");
+          play.appendChild(txt);
           play.addEventListener("click", function () {
             startFilm(slide, it);
           });
+          slide.appendChild(play);
+        } else if (it.caption) {
+          var cap = el("p", "carousel__caption");
+          cap.textContent = it.caption;
+          slide.appendChild(cap);
         }
         track.appendChild(slide);
         slides.push(slide);
@@ -377,13 +385,13 @@
         var v = slide.querySelector("video");
         if (!v) {
           v = makeVideo(it);
-          v.setAttribute("preload", "auto");
-          var still = slide.querySelector("img");
-          if (still) still.replaceWith(v);
+          var img = slide.querySelector("img");
+          if (img) img.replaceWith(v);
           else slide.appendChild(v);
           var play = slide.querySelector(".film__play");
           if (play) play.remove();
           slide.classList.add("is-playing");
+          host.classList.add("is-playing");
         }
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
@@ -397,36 +405,28 @@
         }
       }
 
-      // The bar under the media: slide count, caption, arrows
-      var plate = host.closest(".plate");
-      var bar = null;
-      var countEl = null;
-      var capEl = null;
-      if (plate) {
-        bar = el("div", "plate__bar");
-        countEl = el("span", "plate__count");
-        capEl = el("span", "plate__cap");
-        bar.appendChild(countEl);
-        bar.appendChild(capEl);
-        plate.appendChild(bar);
-      }
-
-      function label(n) {
-        if (countEl) countEl.textContent = loaded.length > 1 ? pad2(n + 1) + "/" + pad2(loaded.length) : "";
-        if (capEl) capEl.textContent = loaded[n].caption || "";
-        if (bar) bar.hidden = !countEl.textContent && !capEl.textContent;
-      }
-      label(0);
-
-      // Image slides enlarge into the viewer; films play where they are
-      var zoom = el("button", "carousel__zoom", { type: "button" });
+      // The viewer shows pictures only; films play where they are.
+      var pics = loaded.filter(function (it) {
+        return it.type !== "film";
+      });
+      var index = 0;
+      var goTo = null; // set below when there is more than one slide
+      var zoom = el("button", "carousel__zoom", {
+        type: "button",
+        "aria-label": "Enlarge " + title + (pics.length > 1 ? ", " + pics.length + " images" : "")
+      });
       host.appendChild(zoom);
-      function syncZoom() {
-        var film = loaded[index].type === "film";
+      function syncSlide(n) {
+        index = n;
+        var film = loaded[n].type === "film";
         zoom.hidden = film;
-        zoom.setAttribute("aria-label", "Enlarge " + title + (loaded.length > 1 ? ", image " + (index + 1) + " of " + loaded.length : ""));
+        host.classList.toggle("is-playing", film && slides[n].classList.contains("is-playing"));
       }
-      syncZoom();
+      syncSlide(0);
+      // Track how the button was reached. Chromium keeps :focus-visible on a
+      // clicked button, so after the popup closed the controls stayed up until
+      // the next click elsewhere. On a pointer click we hand focus back to the
+      // frame instead of the button, and the controls fade with the pointer.
       var viaPointer = false;
       zoom.addEventListener("pointerdown", function () {
         viaPointer = true;
@@ -436,24 +436,22 @@
       });
       zoom.addEventListener("click", function () {
         var byMouse = viaPointer;
-        pauseFilms();
-        box.open(loaded, index, byMouse ? null : zoom, {
+        var at = pics.indexOf(loaded[index]);
+        if (at < 0) return;
+        enlarge(pics, at, byMouse ? null : zoom, {
           title: title,
           onClose: function (n) {
-            if (goTo) goTo(n);
+            // The card follows the viewer, so closing lands on what was seen.
+            if (goTo) goTo(loaded.indexOf(pics[n]));
           }
         });
       });
 
-      function onChange(n) {
-        index = n;
-        pauseFilms();
-        label(n);
-        syncZoom();
-      }
-
       if (loaded.length > 1) {
-        goTo = enableControls(host, track, bar, loaded.length, altBase, onChange);
+        goTo = enableControls(host, track, loaded.length, altBase, function (n) {
+          pauseFilms();
+          syncSlide(n);
+        });
       }
 
       host.__playFilm = function () {
@@ -469,29 +467,42 @@
     }
   }
 
-  function enableControls(host, track, bar, count, altBase, onChange) {
+  function enableControls(host, track, count, altBase, onChange) {
     var index = 0;
     host.setAttribute("tabindex", "0");
     host.setAttribute("role", "region");
     host.setAttribute("aria-roledescription", "carousel");
-    host.setAttribute("aria-label", altBase + ", " + count + " images and films");
+    host.setAttribute("aria-label", altBase + "s");
 
-    var prev = el("button", "btn btn--icon btn--sm plate__btn", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "carousel__btn carousel__btn--prev", { type: "button", "aria-label": "Previous image" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "btn btn--icon btn--sm plate__btn", { type: "button", "aria-label": "Next" });
+    var next = el("button", "carousel__btn carousel__btn--next", { type: "button", "aria-label": "Next image" });
     next.appendChild(iconSvg("i-arrow-right"));
-    if (bar) {
-      var nav = el("span", "plate__nav");
-      nav.appendChild(prev);
-      nav.appendChild(next);
-      bar.appendChild(nav);
+    var dots = el("div", "carousel__dots", { role: "tablist", "aria-label": "Choose image" });
+    var dotEls = [];
+    for (var i = 0; i < count; i++) {
+      var d = el("button", "carousel__dot", { type: "button", role: "tab", "aria-label": "Image " + (i + 1) + " of " + count });
+      d.setAttribute("data-index", String(i));
+      dots.appendChild(d);
+      dotEls.push(d);
     }
+    var tally = el("p", "carousel__count");
+    host.appendChild(prev);
+    host.appendChild(next);
+    host.appendChild(dots);
+    host.appendChild(tally);
 
     function go(n) {
-      index = ((n % count) + count) % count;
+      index = ((n % count) + count) % count; // wrap both ends
       track.style.transform = "translateX(-" + index * 100 + "%)";
+      tally.textContent = index + 1 + " / " + count;
+      for (var k = 0; k < dotEls.length; k++) {
+        if (k === index) dotEls[k].setAttribute("aria-current", "true");
+        else dotEls[k].removeAttribute("aria-current");
+      }
       onChange(index);
     }
+    go(0);
 
     prev.addEventListener("click", function () {
       go(index - 1);
@@ -499,8 +510,12 @@
     next.addEventListener("click", function () {
       go(index + 1);
     });
+    dots.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-index]") : null;
+      if (b) go(parseInt(b.getAttribute("data-index"), 10));
+    });
     host.addEventListener("keydown", function (e) {
-      if (e.target && e.target.tagName === "VIDEO") return;
+      if (e.target && e.target.tagName === "VIDEO") return; // arrows seek inside a film
       if (e.key === "ArrowLeft") {
         e.preventDefault();
         go(index - 1);
@@ -515,9 +530,11 @@
         go(count - 1);
       }
     });
+
     swipe(host, function (dir) {
       go(index + dir);
     });
+
     return go;
   }
 
@@ -525,95 +542,143 @@
   for (var h = 0; h < hosts.length; h++) {
     var key = hosts[h].getAttribute("data-carousel").split(":");
     var group = (typeof IMAGES === "object" && IMAGES[key[0]]) || {};
-    buildPlate(hosts[h], group[key[1]]);
+    buildCarousel(hosts[h], group[key[1]]);
   }
 
-  /* "Watch the trailer" and "Watch the launch film" play the film in place */
+  /* One film at a time: starting one pauses any other */
+  document.addEventListener(
+    "play",
+    function (e) {
+      var vids = document.querySelectorAll("video");
+      for (var i = 0; i < vids.length; i++) if (vids[i] !== e.target && !vids[i].paused) vids[i].pause();
+    },
+    true
+  );
+
+  /* "watch the trailer" and "watch the launch film" play the film in place */
   var players = document.querySelectorAll("[data-play]");
   for (var pl = 0; pl < players.length; pl++) {
     players[pl].addEventListener("click", function () {
       var host = document.querySelector('[data-carousel="' + this.getAttribute("data-play") + '"]');
       if (!host || typeof host.__playFilm !== "function") return;
       var r = host.getBoundingClientRect();
-      var fits = r.top >= 0 && r.bottom <= window.innerHeight;
-      if (!fits) host.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+      if (r.top < 0 || r.bottom > window.innerHeight) {
+        host.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "center" });
+      }
       host.__playFilm();
     });
   }
 
-  /* ---------------------------------------------------------- certificates */
-  // Every certificate (and internship certificate) is a button that opens it
-  // in the viewer. A file that is not supplied yet leaves its button inert.
-  var papers = document.querySelectorAll("[data-paper]");
-  for (var pa = 0; pa < papers.length; pa++) {
-    (function (btn) {
-      var img = btn.querySelector("img");
-      if (!img) return;
-      var byPointer = false;
-      var named = btn.querySelector(".cert__title");
-      var issuer = btn.querySelector(".cert__issuer");
-      var cap = btn.querySelector(".paper__cap");
-      function missing() {
-        return !!btn.querySelector(".thumb--missing") || (img.complete && img.naturalWidth === 0);
-      }
-      function sync() {
-        btn.disabled = missing();
-      }
-      img.addEventListener("error", sync);
-      img.addEventListener("load", sync);
-      if (img.complete) sync();
-      btn.setAttribute("aria-label", "Read: " + (named ? named.textContent + ", " + (issuer ? issuer.textContent : "") : img.getAttribute("alt")));
-      btn.addEventListener("pointerdown", function () {
-        byPointer = true;
-      });
-      btn.addEventListener("blur", function () {
-        byPointer = false;
-      });
-      btn.addEventListener("click", function () {
-        if (missing()) return;
-        box.open(
+  /* Certificate and internship thumbnails: same viewer, no visible controls,
+     so a visitor can actually read the certificate. */
+  var thumbs = document.querySelectorAll(".thumb--cert img, .thumb--cert-lg img");
+  for (var t = 0; t < thumbs.length; t++) {
+    (function (img) {
+      var figure = img.parentNode;
+      function openThis() {
+        var cap = figure.querySelector("figcaption");
+        enlarge(
           [
             {
-              type: "image",
               src: img.getAttribute("src"),
               alt: img.getAttribute("alt") || "",
-              caption: issuer ? issuer.textContent : cap ? cap.textContent.trim() : "",
-              w: img.naturalWidth || parseInt(img.getAttribute("width"), 10) || 0,
-              h: img.naturalHeight || parseInt(img.getAttribute("height"), 10) || 0
+              caption: cap ? cap.textContent.trim() : "",
+              w: img.naturalWidth,
+              h: img.naturalHeight
             }
           ],
           0,
-          byPointer ? null : btn,
-          { title: named ? named.textContent : img.getAttribute("alt") || "" }
+          byPointer ? null : img,
+          { title: img.getAttribute("alt") || "" }
         );
-      });
-    })(papers[pa]);
+      }
+      // Only a thumbnail that actually loaded becomes a control; the ones
+      // still waiting on a file keep their halftone placeholder, inert.
+      // The control is the image, not the whole figure: the figure also holds
+      // the caption, and making that clickable put a button around the text.
+      var byPointer = false;
+      function activate() {
+        if (!img.naturalWidth) return;
+        img.classList.add("thumb--zoomable");
+        img.setAttribute("tabindex", "0");
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "Enlarge: " + (img.getAttribute("alt") || "certificate"));
+        img.addEventListener("pointerdown", function () {
+          byPointer = true;
+        });
+        img.addEventListener("blur", function () {
+          byPointer = false;
+        });
+        img.addEventListener("mousedown", function (e) {
+          if (e.detail > 1) e.preventDefault();
+        });
+        img.addEventListener("dblclick", function (e) {
+          e.preventDefault();
+        });
+        img.addEventListener("click", openThis);
+        img.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openThis();
+          }
+        });
+      }
+      if (img.complete) activate();
+      else img.addEventListener("load", activate);
+    })(thumbs[t]);
   }
 
-  /* ------------------------------------------------ the day and night editions */
-  // The night edition (dark) by default; the choice is kept under "theme".
+  /* ------------------------------------------------------------------ theme */
+  // Two modes only, dark by default; the choice is stored under "theme".
   var toggles = document.querySelectorAll("[data-theme-toggle]");
-  var themeLabels = document.querySelectorAll("[data-theme-label]");
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
 
   function currentTheme() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
+
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0c0c0f" : "#f0f0ed");
-    var label = theme === "dark" ? "Switch to the day edition" : "Switch to the night edition";
-    for (var i = 0; i < toggles.length; i++) toggles[i].setAttribute("aria-label", label);
-    for (var j = 0; j < themeLabels.length; j++) themeLabels[j].textContent = theme === "dark" ? "Day edition" : "Night edition";
+    var next = theme === "dark" ? "light" : "dark";
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");
+    }
   }
-  function applyTheme(theme, animate) {
+
+  function applyTheme(theme, animate, origin) {
     if (!animate || reduceMotion.matches) return setTheme(theme);
-    if (typeof document.startViewTransition === "function") {
+    if (typeof document.startViewTransition === "function" && origin) {
+      // Circular reveal expanding from the toggle
+      var r = origin.getBoundingClientRect();
+      var x = Math.round(r.left + r.width / 2);
+      var y = Math.round(r.top + r.height / 2);
+      var radius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
+
       window.__themeTransitioning = true;
-      var tr = document.startViewTransition(function () {
+      var transition = document.startViewTransition(function () {
         setTheme(theme);
       });
-      tr.finished.finally(function () {
+
+      transition.ready.then(function () {
+        var anim = document.documentElement.animate(
+          {
+            clipPath: [
+              "circle(0px at " + x + "px " + y + "px)",
+              "circle(" + radius + "px at " + x + "px " + y + "px)"
+            ]
+          },
+          {
+            duration: 360,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)"
+          }
+        );
+        anim.finished.finally(function () {
+          window.__themeTransitioning = false;
+        });
+      }).catch(function () {
+        window.__themeTransitioning = false;
+      });
+      transition.finished.finally(function () {
         window.__themeTransitioning = false;
       });
       return;
@@ -621,83 +686,68 @@
     root.classList.add("theme-transition");
     window.setTimeout(function () {
       root.classList.remove("theme-transition");
-    }, 460);
+    }, 600);
     setTheme(theme);
   }
-  for (var tg = 0; tg < toggles.length; tg++) {
-    toggles[tg].addEventListener("click", function () {
+
+  for (var t = 0; t < toggles.length; t++) {
+    toggles[t].addEventListener("click", function (e) {
       if (window.__themeTransitioning) return;
       var next = currentTheme() === "dark" ? "light" : "dark";
       try {
         localStorage.setItem("theme", next);
-      } catch (e) {}
-      applyTheme(next, true);
+      } catch (e2) {}
+      applyTheme(next, true, e.currentTarget);
     });
   }
   applyTheme(currentTheme(), false);
 
-  /* ------------------------------------------------------ contents overlay */
+  /* ------------------------------------------------------------- overlay menu */
   var menu = document.getElementById("menu");
-  var openers = document.querySelectorAll("[data-menu-open]");
-  var closeBtn = menu && menu.querySelector("[data-menu-close]");
-  var resume = document.getElementById("resume");
+  var openBtn = document.querySelector("[data-menu-open]");
+  var closeBtn = document.querySelector("[data-menu-close]");
   var lastFocus = null;
 
-  function menuOpen() {
-    return !!menu && menu.getAttribute("data-open") === "true";
-  }
   function setMenu(open) {
     if (!menu) return;
     menu.setAttribute("data-open", open ? "true" : "false");
-    menu.inert = !open;
-    for (var i = 0; i < openers.length; i++) openers[i].setAttribute("aria-expanded", open ? "true" : "false");
+    if (openBtn) openBtn.setAttribute("aria-expanded", open ? "true" : "false");
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
       lastFocus = document.activeElement;
-      var here = menu.querySelector(".toc__link[aria-current]") || menu.querySelector(".toc__link") || closeBtn;
-      if (here) here.focus({ preventScroll: true });
+      var first = menu.querySelector("a, button");
+      if (first) first.focus();
     } else if (lastFocus && typeof lastFocus.focus === "function") {
-      lastFocus.focus({ preventScroll: true });
+      lastFocus.focus();
       lastFocus = null;
     }
   }
-  if (menu) {
-    menu.inert = true;
-    for (var op = 0; op < openers.length; op++) {
-      openers[op].addEventListener("click", function () {
-        setMenu(true);
-      });
-    }
+
+  if (menu && openBtn) {
+    openBtn.addEventListener("click", function () {
+      setMenu(true);
+    });
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
         setMenu(false);
       });
     }
     menu.addEventListener("click", function (e) {
-      if (e.target === menu) return setMenu(false);
-      var a = e.target.closest ? e.target.closest("a[href^='#'], a[href^='mailto:']") : null;
+      var a = e.target.closest ? e.target.closest("a[href^='#']") : null;
       if (a) setMenu(false);
     });
-    // Esc closes the contents; the viewer and the resume handle their own
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || e.defaultPrevented || !menuOpen()) return;
-      e.preventDefault();
-      setMenu(false);
+      if (e.key === "Escape" && menu.getAttribute("data-open") === "true") setMenu(false);
     });
-    menu.addEventListener("keydown", function (e) {
-      if (!menuOpen()) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        var links = Array.prototype.slice.call(menu.querySelectorAll(".toc__link"));
-        var at = links.indexOf(document.activeElement);
-        if (at < 0) return;
-        e.preventDefault();
-        links[(at + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length].focus();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      var focusable = Array.prototype.filter.call(menu.querySelectorAll("a[href], button:not([disabled])"), function (n) {
-        return n.offsetParent !== null;
+    var desktop = window.matchMedia("(min-width: 1024px)");
+    if (typeof desktop.addEventListener === "function") {
+      desktop.addEventListener("change", function (ev) {
+        if (ev.matches) setMenu(false);
       });
+    }
+    menu.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || menu.getAttribute("data-open") !== "true") return;
+      var focusable = menu.querySelectorAll("a[href], button:not([disabled])");
       if (!focusable.length) return;
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
@@ -711,34 +761,167 @@
     });
   }
 
+  /* -------------------------------------------- active section + progress */
+  var navLinks = document.querySelectorAll("[data-nav] a[href^='#']");
+  var sections = [];
+  for (var n = 0; n < navLinks.length; n++) {
+    var id = navLinks[n].getAttribute("href").slice(1);
+    var node = document.getElementById(id);
+    if (node && sections.indexOf(node) === -1) sections.push(node);
+  }
+
+  function setActive(id) {
+    for (var i = 0; i < navLinks.length; i++) {
+      if (navLinks[i].getAttribute("href") === "#" + id) navLinks[i].setAttribute("aria-current", "true");
+      else navLinks[i].removeAttribute("aria-current");
+    }
+  }
+
+  // Position-based spy: the active section is the last one whose top has
+  // passed a line near the top of the viewport (25%, at most 160px). At the very bottom of the page the
+  // last section wins even if it is shorter than the viewport.
+  if (sections.length) {
+    var spyTicking = false;
+    function updateActive() {
+      spyTicking = false;
+      var doc = document.documentElement;
+      var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+      var line = window.scrollY + Math.min(window.innerHeight * 0.25, 160);
+      var current = "";
+      if (atBottom) {
+        current = sections[sections.length - 1].id;
+      } else {
+        for (var i = 0; i < sections.length; i++) {
+          var top = sections[i].getBoundingClientRect().top + window.scrollY;
+          if (top <= line) current = sections[i].id;
+        }
+      }
+      setActive(current);
+    }
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!spyTicking) {
+          spyTicking = true;
+          window.requestAnimationFrame(updateActive);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateActive);
+    window.addEventListener("load", updateActive);
+    updateActive();
+  }
+
+  /* ------------------------------------------------------------ scroll reveal */
+  // Section content fades up as it enters; items that arrive together are
+  // staggered a little. Nothing moves under prefers-reduced-motion.
+  var revealSelector =
+    ".section__head, .prose, .highlight, .tl, .skill-group, .card, .cert, .contact > *, .footer";
+  var revealItems = document.querySelectorAll(revealSelector);
+  if (revealItems.length && !reduceMotion.matches && "IntersectionObserver" in window) {
+    for (var ri = 0; ri < revealItems.length; ri++) revealItems[ri].classList.add("reveal");
+    var revealIO = new IntersectionObserver(
+      function (entries, obs) {
+        var k = 0;
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          entries[i].target.style.transitionDelay = Math.min(k * 70, 420) + "ms";
+          entries[i].target.classList.add("is-visible");
+          obs.unobserve(entries[i].target);
+          k += 1;
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    for (var rj = 0; rj < revealItems.length; rj++) revealIO.observe(revealItems[rj]);
+    // Anything already on screen shows at once
+    window.requestAnimationFrame(function () {
+      for (var rk = 0; rk < revealItems.length; rk++) {
+        if (revealItems[rk].getBoundingClientRect().top < window.innerHeight * 0.9) {
+          revealItems[rk].classList.add("is-visible");
+        }
+      }
+    });
+  }
+
   /* ----------------------------------------------------------- resume viewer */
-  // On screens with a pointer the PDF opens in a dialog; phones open the file.
+  // "view resume" opens the PDF in a dialog on screens with a pointer; on
+  // phones (no room, and mobile browsers seldom render PDFs in frames) the
+  // link opens the file itself in a new tab, as it does without JS.
+  var resume = document.getElementById("resume");
   var resumeFrame = resume && resume.querySelector(".resume__frame");
   var resumeInline = window.matchMedia("(min-width: 768px) and (hover: hover)");
   if (resume && typeof resume.showModal === "function") {
-    var resumeOpeners = document.querySelectorAll("[data-resume-open]");
-    for (var ro = 0; ro < resumeOpeners.length; ro++) {
-      resumeOpeners[ro].addEventListener("click", function (e) {
-        if (!resumeInline.matches) return;
-        e.preventDefault();
-        if (menuOpen()) setMenu(false);
-        if (!resumeFrame.src) resumeFrame.src = resumeFrame.getAttribute("data-src");
-        resume.showModal();
-        document.body.style.overflow = "hidden";
-      });
-    }
+    var openResume = function (e) {
+      if (!resumeInline.matches) return;
+      e.preventDefault();
+      if (!resumeFrame.src) resumeFrame.src = resumeFrame.getAttribute("data-src");
+      resume.showModal();
+      document.body.style.overflow = "hidden";
+    };
+    var closeResume = function () {
+      document.body.style.overflow = "";
+    };
+    var openers = document.querySelectorAll("[data-resume-open]");
+    for (var ro = 0; ro < openers.length; ro++) openers[ro].addEventListener("click", openResume);
     var closers = resume.querySelectorAll("[data-resume-close]");
     for (var rc = 0; rc < closers.length; rc++) {
       closers[rc].addEventListener("click", function () {
         resume.close();
       });
     }
-    resume.addEventListener("close", function () {
-      document.body.style.overflow = "";
-    });
+    resume.addEventListener("close", closeResume);
+    // a click on the backdrop closes it too
     resume.addEventListener("click", function (e) {
       if (e.target === resume) resume.close();
     });
+  }
+
+  /* ------------------------------------------------------- portrait develops */
+  // The halftone field behind the photo resolves in once, the first time the
+  // hero is on screen (styles.css, "Developing"). A timer guarantees the
+  // photo shows even if the observer never fires.
+  var portrait = document.querySelector(".portrait");
+  if (portrait) {
+    var develop = function () {
+      portrait.classList.add("is-developed");
+    };
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      develop();
+    } else {
+      var portraitIO = new IntersectionObserver(
+        function (entries, obs) {
+          if (!entries[0].isIntersecting) return;
+          obs.disconnect();
+          window.setTimeout(develop, 120);
+        },
+        { threshold: 0.3 }
+      );
+      portraitIO.observe(portrait);
+      window.setTimeout(develop, 2500);
+    }
+  }
+
+  /* -------------------------------------------------------------- typed name */
+  var typed = document.querySelector("[data-type]");
+  if (typed && !reduceMotion.matches) {
+    var full = typed.getAttribute("data-type");
+    typed.textContent = "";
+    typed.classList.add("is-typing");
+    var n = 0;
+    var tick = function () {
+      n += 1;
+      typed.textContent = full.slice(0, n);
+      if (n < full.length) {
+        window.setTimeout(tick, 32 + Math.random() * 28);
+      } else {
+        window.setTimeout(function () {
+          typed.classList.remove("is-typing");
+        }, 1100);
+      }
+    };
+    window.setTimeout(tick, 250);
   }
 
   /* ------------------------------------------------------------- copy button */
@@ -747,14 +930,13 @@
     copyBtns[cb].addEventListener("click", function () {
       var btn = this;
       var text = btn.getAttribute("data-copy");
-      var labelEl = btn.querySelector("[data-copy-label]");
-      var original = labelEl ? labelEl.textContent : "";
+      var label = btn.querySelector("[data-copy-label]");
       var done = function () {
         btn.classList.add("is-copied");
-        if (labelEl) labelEl.textContent = "Copied";
+        if (label) label.textContent = "copied";
         window.setTimeout(function () {
           btn.classList.remove("is-copied");
-          if (labelEl) labelEl.textContent = original;
+          if (label) label.textContent = "copy";
         }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -773,13 +955,13 @@
     });
   }
 
-  /* ------------------------------------------------------- back to the cover */
+  /* -------------------------------------------------------------- back to top */
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {
     var topTicking = false;
     var updateTop = function () {
       topTicking = false;
-      toTop.classList.toggle("is-shown", window.scrollY > 900);
+      toTop.classList.toggle("is-shown", window.scrollY > 700);
     };
     window.addEventListener(
       "scroll",
@@ -796,214 +978,6 @@
     });
     updateTop();
   }
-
-  /* ------------------------------------------------------------ the tallies */
-  // Every count on the page is recounted from the page itself, so adding a
-  // project or a certificate keeps the cover lines and the contents true.
-  var counted = {
-    projects: document.querySelectorAll("#projects .feature").length,
-    podiums: document.querySelectorAll("#achievements .honour").length,
-    internships: document.querySelectorAll("#internships .job").length,
-    organizations: document.querySelectorAll("#organizations .club").length,
-    certificates: document.querySelectorAll("#certificates .cert").length,
-    skills: document.querySelectorAll("#skills .kit__item").length
-  };
-  var countEls = document.querySelectorAll("[data-count]");
-  for (var ce = 0; ce < countEls.length; ce++) {
-    var n = counted[countEls[ce].getAttribute("data-count")];
-    if (n) countEls[ce].textContent = String(n);
-  }
-  var bagCounts = document.querySelectorAll("[data-bag-count]");
-  for (var bc = 0; bc < bagCounts.length; bc++) {
-    var bag = bagCounts[bc].closest(".kit__group");
-    var items = bag ? bag.querySelectorAll(".kit__item").length : 0;
-    if (items) bagCounts[bc].textContent = pad2(items);
-  }
-
-  /* ------------------------------------------------------- education track */
-  // The pin sits at today, between August 2021 and mid-2027
-  var track = document.querySelector(".track");
-  if (track) {
-    var t0 = new Date(2021, 7, 1).getTime();
-    var t1 = new Date(2027, 5, 30).getTime();
-    var at = Math.max(0, Math.min(1, (Date.now() - t0) / (t1 - t0)));
-    track.style.setProperty("--now", at.toFixed(4));
-    track.classList.add("is-live");
-  }
-
-  /* ------------------------------------------------------------- the hinge */
-  // The cover is pinned while the first stretch of scroll swings it open on
-  // its left spine, and the contents page rises underneath. Only when the
-  // whole cover fits the screen, and never under reduced motion: otherwise
-  // the pages simply follow one another.
-  var opening = document.querySelector("[data-opening]");
-  var cover = document.querySelector(".cover");
-  var topbar = document.querySelector("[data-topbar]");
-  var svhProbe = el("div", null, { "aria-hidden": "true" });
-  svhProbe.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
-  document.body.appendChild(svhProbe);
-
-  var hinge = { on: false, dist: 1, shown: -1 };
-  function headH() {
-    return topbar ? topbar.offsetHeight : 56;
-  }
-  function hingeWanted() {
-    if (!opening || !cover || reduceMotion.matches) return false;
-    if (window.innerWidth < 340 || window.innerHeight < 520) return false;
-    var was = root.classList.contains("has-hinge");
-    if (was) root.classList.remove("has-hinge");
-    var natural = cover.offsetHeight;
-    if (was) root.classList.add("has-hinge");
-    return natural <= Math.min(window.innerHeight, svhProbe.offsetHeight) + 2;
-  }
-  function setHinge(on) {
-    hinge.on = on;
-    root.classList.toggle("has-hinge", on);
-    hinge.shown = -1;
-    if (!on) {
-      opening && opening.style.removeProperty("--open");
-      opening && opening.classList.remove("is-open");
-      return;
-    }
-    // The cover opens over 72svh of scroll, the page's rise in the CSS
-    hinge.dist = Math.max(1, svhProbe.offsetHeight * 0.72 - headH() - 8);
-    tickHinge();
-  }
-  function tickHinge() {
-    if (!hinge.on) return;
-    var o = Math.max(0, Math.min(1, window.scrollY / hinge.dist));
-    // The open state follows the scroll itself, not the eased angle: near
-    // the end the easing moves too little per frame to be trusted with it
-    opening.classList.toggle("is-open", o >= 1);
-    var e = o * o * (3 - 2 * o); // a page turns slowly, then falls open
-    // Skip changes too small to see, but always land both ends exactly
-    if (e === hinge.shown || (e > 0 && e < 1 && Math.abs(e - hinge.shown) < 0.0004)) return;
-    hinge.shown = e;
-    opening.style.setProperty("--open", e.toFixed(4));
-  }
-  if (opening && cover) {
-    setHinge(hingeWanted());
-    var hingeResize = 0;
-    window.addEventListener("resize", function () {
-      window.clearTimeout(hingeResize);
-      hingeResize = window.setTimeout(function () {
-        setHinge(hingeWanted());
-      }, 160);
-    });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        setHinge(hingeWanted());
-      });
-    }
-    var onMotionPref = function () {
-      setHinge(hingeWanted());
-    };
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionPref);
-  }
-
-  /* ---------------------------------------------- the cover's layers drift */
-  // With a mouse, the masthead, the portrait and the flash sit at three
-  // depths and drift apart a little as the pointer moves across the cover.
-  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-  if (cover) {
-    var drift = { x: 0, y: 0, raf: 0 };
-    var applyDrift = function () {
-      drift.raf = 0;
-      cover.style.setProperty("--l1x", (drift.x * -10).toFixed(1) + "px");
-      cover.style.setProperty("--l1y", (drift.y * -6).toFixed(1) + "px");
-      cover.style.setProperty("--l2x", (drift.x * 14).toFixed(1) + "px");
-      cover.style.setProperty("--l2y", (drift.y * 7).toFixed(1) + "px");
-      cover.style.setProperty("--l3x", (drift.x * 16).toFixed(1) + "px");
-      cover.style.setProperty("--l3y", (drift.y * 10).toFixed(1) + "px");
-    };
-    cover.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || !fineHover.matches || reduceMotion.matches) return;
-      var r = cover.getBoundingClientRect();
-      drift.x = (e.clientX - r.left) / r.width - 0.5;
-      drift.y = (e.clientY - r.top) / r.height - 0.5;
-      if (!drift.raf) drift.raf = window.requestAnimationFrame(applyDrift);
-    });
-    cover.addEventListener("pointerleave", function () {
-      drift.x = drift.y = 0;
-      if (!drift.raf) drift.raf = window.requestAnimationFrame(applyDrift);
-    });
-  }
-
-  /* ------------------------------------------------------ the running head */
-  // The head reads out the department and folio of the page you are on,
-  // marks it in the contents, and steps back while the cover is showing.
-  var marks = Array.prototype.slice.call(document.querySelectorAll("main [data-dept]"));
-  var deptOut = topbar && topbar.querySelector("[data-dept]");
-  var folioOut = topbar && topbar.querySelector("[data-folio]");
-  var sectionLinks = document.querySelectorAll("#menu [data-section-link]");
-  var spied = null;
-  function spy() {
-    if (!marks.length) return;
-    var line = window.scrollY + headH() + window.innerHeight * 0.25;
-    var cur = marks[0];
-    var doc = document.documentElement;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
-      cur = marks[marks.length - 1];
-    } else {
-      // Two pages side by side share a top: the left-hand one names the spread
-      var prevTop = null;
-      for (var i = 1; i < marks.length; i++) {
-        var t = marks[i].getBoundingClientRect().top + window.scrollY;
-        var beside = prevTop !== null && Math.abs(t - prevTop) <= 2;
-        prevTop = t;
-        if (t <= line && !beside) cur = marks[i];
-      }
-    }
-    if (topbar) topbar.classList.toggle("is-cover", cur === marks[0]);
-    if (cur === spied) return;
-    spied = cur;
-    if (deptOut) deptOut.textContent = cur.getAttribute("data-dept") || "";
-    if (folioOut) folioOut.textContent = cur.getAttribute("data-folio") || "";
-    var host = cur.closest("section[id], article[id]");
-    var id = host ? host.id : "";
-    for (var j = 0; j < sectionLinks.length; j++) {
-      if (sectionLinks[j].getAttribute("data-section-link") === id) sectionLinks[j].setAttribute("aria-current", "true");
-      else sectionLinks[j].removeAttribute("aria-current");
-    }
-  }
-
-  /* ------------------------------------------------------------ the gutters */
-  // On wide screens each department folds down the middle; the fold starts
-  // under the department's heading rule.
-  var depts = document.querySelectorAll(".dept");
-  function measureGutters() {
-    for (var i = 0; i < depts.length; i++) {
-      var head = depts[i].querySelector(".dept__head");
-      if (!head) continue;
-      var mb = parseFloat(window.getComputedStyle(head).marginBottom) || 0;
-      depts[i].style.setProperty("--head-end", Math.round(head.offsetTop + head.offsetHeight + mb * 0.6) + "px");
-    }
-  }
-  measureGutters();
-  window.addEventListener("resize", measureGutters);
-  window.addEventListener("load", measureGutters);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureGutters);
-
-  var scrollTick = false;
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (scrollTick) return;
-      scrollTick = true;
-      window.requestAnimationFrame(function () {
-        scrollTick = false;
-        tickHinge();
-        spy();
-      });
-    },
-    { passive: true }
-  );
-  window.addEventListener("resize", function () {
-    spied = null;
-    spy();
-  });
-  window.addEventListener("load", spy);
-  spy();
 
   /* -------------------------------------------------------------- footer year */
   var year = document.querySelector("[data-year]");
