@@ -636,8 +636,10 @@
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0c0c0f" : "#f2f3f5");
     var next = theme === "dark" ? "light" : "dark";
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");
@@ -667,8 +669,9 @@
             ]
           },
           {
-            duration: 360,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            // Slow and even: the new edition washes across the page
+            duration: 1100,
+            easing: "cubic-bezier(0.45, 0, 0.25, 1)",
             pseudoElement: "::view-transition-new(root)"
           }
         );
@@ -686,7 +689,7 @@
     root.classList.add("theme-transition");
     window.setTimeout(function () {
       root.classList.remove("theme-transition");
-    }, 600);
+    }, 1000);
     setTheme(theme);
   }
 

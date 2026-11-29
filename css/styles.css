@@ -23,25 +23,33 @@
 :root {
   color-scheme: dark;
 
-  --bg: 240 240 237; /* soft off-white: easier on the eyes than pure white */
-  --ink: 10 10 10;
-  --gray-50: 234 234 231;
-  --gray-100: 228 228 224;
-  --gray-200: 215 215 211;
-  --gray-300: 196 196 192;
-  --gray-400: 128 128 128; /* decorative only, 3.9:1 */
-  --gray-500: 94 94 94; /* labels, captions, dates: 6.4:1 on white */
-  --gray-600: 68 68 68; /* muted body: 9.2:1 */
-  --gray-700: 52 52 52;
-  --gray-800: 34 34 34;
-  --gray-900: 20 20 20;
+  /* Light: a cool, clean paper for the page, with white surfaces (cards,
+     sidebar, panels) lifting off it, and text grays dark enough to read
+     at a glance */
+  --bg: 242 243 245;
+  --surface: 255 255 255; /* cards, sidebar, panels */
+  --surface-top: 255 255 255; /* top of a card's gradient */
+  --ink: 17 17 20;
+  --gray-50: 236 237 240;
+  --gray-100: 229 231 235;
+  --gray-200: 218 220 226; /* hairlines, visible on white and on the page */
+  --gray-300: 194 197 205; /* pill and button borders */
+  --gray-400: 128 131 138; /* decorative only */
+  --gray-500: 82 85 92; /* labels, captions, dates: 6.9:1 on the page */
+  --gray-600: 60 63 70; /* muted body: 10:1 */
+  --gray-700: 44 46 52;
+  --gray-800: 30 31 35;
+  --gray-900: 20 21 24;
 
-  --dot-alpha: 0.9;
-  --ph-dot-alpha: 0.42;
-  --portrait-fine: 0.8;
-  --portrait-coarse: 0.5;
-  --shadow-rest: 0 8px 22px -14px rgb(0 0 0 / 0.18);
-  --shadow-hover: 0 18px 36px -20px rgb(0 0 0 / 0.28);
+  --dot-alpha: 0.5;
+  --ph-dot-alpha: 0.28;
+  --portrait-fine: 0.42;
+  --portrait-coarse: 0.24;
+  --shadow-rest: 0 1px 2px rgb(15 18 25 / 0.05), 0 10px 26px -16px rgb(15 18 25 / 0.16);
+  --shadow-hover: 0 2px 4px rgb(15 18 25 / 0.06), 0 22px 40px -22px rgb(15 18 25 / 0.26);
+  /* Around a contained image: a pale wash of the picture, not a dark smudge */
+  --shot-filter: blur(30px) saturate(0.85) brightness(1.1);
+  --shot-opacity: 0.42;
 
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -57,6 +65,8 @@
   color-scheme: dark;
 
   --bg: 12 12 15;
+  --surface: 12 12 15;
+  --surface-top: 24 24 27;
   --ink: 244 244 245;
   --gray-50: 24 24 27;
   --gray-100: 30 30 34;
@@ -75,10 +85,33 @@
   --portrait-coarse: 0.18;
   --shadow-rest: 0 8px 22px -14px rgb(0 0 0 / 0.5);
   --shadow-hover: 0 18px 36px -20px rgb(0 0 0 / 0.6);
+  --shot-filter: blur(28px) brightness(0.45) saturate(1.1);
+  --shot-opacity: 1;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+}
+/* Dark text on a light page renders thin with grayscale smoothing */
+:root[data-theme="light"] body {
+  -webkit-font-smoothing: auto;
+}
+/* The small mono type is the first thing to fade on a light page: give it
+   the 500 cut, and the section titles one step darker */
+:root[data-theme="light"] .label,
+:root[data-theme="light"] .meta,
+:root[data-theme="light"] .meta-line,
+:root[data-theme="light"] .nav-link,
+:root[data-theme="light"] .pill,
+:root[data-theme="light"] .btn,
+:root[data-theme="light"] .award__event,
+:root[data-theme="light"] .carousel__caption,
+:root[data-theme="light"] .carousel__count,
+:root[data-theme="light"] .film__play {
+  font-weight: 500;
+}
+:root[data-theme="light"] .section__title {
+  color: rgb(var(--gray-600));
 }
 
 /* --------------------------------------------------------------------------
@@ -107,7 +140,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Theme crossfade — toggled on <html> for ~600ms by main.js; skipped under
+/* Theme crossfade — toggled on <html> for ~1s by main.js; skipped under
    prefers-reduced-motion (main.js never adds the class) */
 html.theme-transition,
 html.theme-transition body,
@@ -123,9 +156,9 @@ html.theme-transition .timeline,
 html.theme-transition .highlight,
 html.theme-transition .kuro-bubble {
   transition:
-    background-color 520ms ease,
-    color 520ms ease,
-    border-color 520ms ease !important;
+    background-color 900ms ease,
+    color 900ms ease,
+    border-color 900ms ease !important;
 }
 
 ::selection {
@@ -466,7 +499,7 @@ a.ext:hover::after {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0 1rem;
-  background: rgb(var(--bg) / 0.9);
+  background: rgb(var(--surface) / 0.9);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgb(var(--gray-200));
@@ -485,7 +518,7 @@ a.ext:hover::after {
   display: flex;
   flex-direction: column;
   padding: 0 1rem 1.5rem;
-  background: rgb(var(--bg) / 0.96);
+  background: rgb(var(--surface) / 0.97);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   opacity: 0;
@@ -613,7 +646,7 @@ a.ext:hover::after {
     flex-direction: column;
     padding: 1.75rem 1.75rem 1.5rem;
     border-right: 1px solid rgb(var(--gray-200));
-    background: rgb(var(--bg));
+    background: rgb(var(--surface));
     overflow-y: auto;
   }
   .sidebar__group:first-child {
@@ -875,7 +908,7 @@ a.ext:hover::after {
   position: relative;
   aspect-ratio: 1 / 1;
   border-radius: 16px;
-  background: rgb(var(--gray-50));
+  background: rgb(var(--surface-top));
   border: 1px solid rgb(var(--gray-200));
   box-shadow: var(--shadow-rest);
   overflow: hidden;
@@ -996,6 +1029,8 @@ a.ext:hover::after {
   display: grid;
   border: 1px solid rgb(var(--gray-200));
   border-radius: 12px;
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow-rest);
   overflow: hidden;
 }
 .highlight {
@@ -1276,7 +1311,7 @@ a.ext:hover::after {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, rgb(var(--gray-50)) 0%, rgb(var(--bg)) 100%);
+  background: linear-gradient(180deg, rgb(var(--surface-top)) 0%, rgb(var(--surface)) 100%);
   border: 1px solid rgb(var(--gray-200));
   border-radius: 16px;
   box-shadow: var(--shadow-rest);
@@ -1396,7 +1431,8 @@ a.ext:hover::after {
   background-image: var(--shot);
   background-size: cover;
   background-position: center;
-  filter: blur(28px) brightness(0.45) saturate(1.1);
+  filter: var(--shot-filter);
+  opacity: var(--shot-opacity);
   transform: scale(1.18);
 }
 .carousel__slide--plain::before {
@@ -2434,7 +2470,8 @@ html.js .fade-up {
   padding: 1.5rem;
   border: 1px solid rgb(var(--gray-200));
   border-radius: 16px;
-  background: rgb(var(--bg));
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow-rest);
 }
 .organization__head {
   display: flex;
