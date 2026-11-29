@@ -14,14 +14,14 @@
    A film is an entry with type: "film": src is the .mp4, poster is the
    still shown until play, duration is the running time as text, and tracks
    is an optional list of { src, srclang, label, default } caption files.
-   chip: "top" moves the play control to the top corner when the poster
-   carries text along its bottom edge.
+   Every film's play key sits in the poster's bottom-left corner, so pick a
+   poster frame that leaves that corner clear.
    The poster is what the plate shows; the film loads only when played.
 
    Order is the display order: for a project, the logo, then the login screen,
    then the web hero, then features, with the phone slide last. An item with a
    single image renders as a plain image with no carousel controls; an empty
-   list falls back to the "Not on view" placeholder.
+   list falls back to the "No image yet" placeholder.
 
    Portrait phone screenshots are not listed directly: they are composed into
    one landscape slide by scripts/make-phone-slide.mjs, because a portrait
@@ -109,7 +109,6 @@ var IMAGES = {
           w: 1280,
           h: 720,
           duration: "2:54",
-          chip: "top", // the poster carries credits along its bottom edge
           tracks: [
             { src: "assets/films/devtayo-launch-film.en.vtt", srclang: "en", label: "English", default: true },
             { src: "assets/films/devtayo-launch-film.fil.vtt", srclang: "fil", label: "Taglish (as spoken)" }

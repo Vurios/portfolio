@@ -458,23 +458,27 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Kim's name in the hero, beside the avatar. The largest type on the page, 2.25rem at most."
+        "purpose": "Kim's name in the hero, on two lines from 560px. The largest type on the page, 4.4rem at most."
       },
       "stage-title": {
         "displayName": "Stage Title",
-        "purpose": "One per stage, after the block tile and the mono stage number."
+        "purpose": "One per stage, after the stage's glyph; the stage number shares the line at the same size in Geist Mono and decor gray."
       },
       "level-title": {
         "displayName": "Level Title",
-        "purpose": "Project names and honour placings."
+        "purpose": "Project names with their level badge; honour placings a step smaller."
       },
       "entry-title": {
         "displayName": "Entry Title",
-        "purpose": "Education, internship and organization entries."
+        "purpose": "Schools, internships and organizations."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The hero introduction, stage intros, the contact line and project one-liners."
       },
       "reading": {
         "displayName": "Reading",
-        "purpose": "About and project subtitles, 64ch at most."
+        "purpose": "About, 62ch at most; the first paragraph in ink."
       },
       "body": {
         "displayName": "Body",
@@ -482,11 +486,15 @@
       },
       "button": {
         "displayName": "Key Label",
-        "purpose": "Every key-cap label."
+        "purpose": "Every key-cap label and class chip."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fact labels, categories, captions, issuers and the words of counts."
       },
       "readout": {
         "displayName": "Readout",
-        "purpose": "Mono for numbers, counters, dates, fact labels, level codes and tallies, with tabular figures."
+        "purpose": "Mono for years, dates, level codes, places, counts and tallies, with tabular figures."
       },
       "legend": {
         "displayName": "Key Legend",
@@ -497,7 +505,12 @@
       {
         "name": "key-lip",
         "value": "inset 0 -2px 0 rgb(var(--gray-300))",
-        "purpose": "The pressed lip at the foot of every key-cap and skill slot; -1.5px on caps and badges, -3px on the pause menu panel. Removed while pressed."
+        "purpose": "The pressed lip at the foot of every key-cap, class chip, count, podium row and track segment; -1.5px on caps and badges, -3px on collection panels and the pause menu, -4px on the contact plate. Removed while a key is pressed."
+      },
+      {
+        "name": "paper",
+        "value": "drop-shadow(0 8px 10px rgb(0 0 0 / 0.22))",
+        "purpose": "A certificate image standing off its frame on a certificate card."
       },
       {
         "name": "overlay-toast",
@@ -512,14 +525,14 @@
       {
         "name": "film-chip",
         "value": "0 14px 30px -14px rgb(0 0 0 / 0.7)",
-        "purpose": "The play chip over a film poster."
+        "purpose": "The play chip in the bottom-left corner of every film poster."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Every entrance and settle: readouts, menu, minimap, tile pop."
+        "purpose": "Every entrance and settle: readouts, menu, minimap, glyph pop, podium lift, tilt release."
       },
       {
         "name": "stage-in",
@@ -529,12 +542,32 @@
       {
         "name": "tile-pop",
         "value": "700ms, up 6px and back",
-        "purpose": "A stage head's tile the moment its stage is first explored."
+        "purpose": "A stage head's glyph the moment its stage is first explored."
       },
       {
         "name": "marker-hop",
         "value": "0.13s to 0.34s per hop, arc with squash on landing",
-        "purpose": "The board marker travelling stage to stage."
+        "purpose": "The board marker travelling stage to stage (the authored moment)."
+      },
+      {
+        "name": "marker-bob",
+        "value": "2.4s to 2.6s, up 3 to 7px and back, infinite",
+        "purpose": "The small markers over the podium's first place and the year track's now pin."
+      },
+      {
+        "name": "trail-fill",
+        "value": "380ms fill, as dots pass 62% of the viewport",
+        "purpose": "The dotted trail between projects lighting up as you scroll."
+      },
+      {
+        "name": "plate-tilt",
+        "value": "up to 3 degrees, 140ms while moving, 600ms back",
+        "purpose": "A project plate leaning toward a fine pointer."
+      },
+      {
+        "name": "podium-lift",
+        "value": "420ms, up 7px, top filled with ink",
+        "purpose": "A podium step answering its legend row."
       },
       {
         "name": "menu-open",
@@ -554,7 +587,7 @@
     ],
     "breakpoints": [
       {
-        "name": "brand-short",
+        "name": "phone",
         "value": "560px"
       },
       {
@@ -562,7 +595,7 @@
         "value": "700px"
       },
       {
-        "name": "log-columns",
+        "name": "two-column-entries",
         "value": "760px"
       },
       {
@@ -570,16 +603,20 @@
         "value": "860px"
       },
       {
-        "name": "hud",
+        "name": "hud-shelves-podium",
         "value": "900px"
       },
       {
-        "name": "split",
+        "name": "split-levels-trail",
         "value": "960px"
       },
       {
         "name": "minimap",
         "value": "1000px"
+      },
+      {
+        "name": "tally-row",
+        "value": "1100px"
       }
     ]
   },
@@ -612,17 +649,25 @@
       "name": "Stage head",
       "kind": "custom",
       "refersTo": "stage-title",
-      "description": "Block tile (top in ink once explored), mono stage number and Geist title on one line.",
-      "html": "<h2 class=\"ds-stage\"><svg class=\"ds-tile\" viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path d=\"M2 8.2 12 14v9.8L2 18z\" fill=\"#19191e\"/><path d=\"M12 14 22 8.2V18l-10 5.8z\" fill=\"#111115\"/><path d=\"M12 2.4 22 8.2 12 14 2 8.2z\" fill=\"#f4f4f5\"/></svg><span class=\"ds-stage__no\">06</span>Projects</h2>",
-      "css": ".ds-stage { display: flex; align-items: center; gap: 0.65rem; margin: 0; font: 500 1.75rem/1.2 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.025em; color: rgb(var(--ink, 244 244 245)); } .ds-tile { width: 24px; height: 26px; stroke: rgb(244 244 245 / 0.5); stroke-width: 1; stroke-linejoin: round; } .ds-stage__no { font: 400 13px 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0; color: rgb(var(--gray-500, 160 160 168)); }"
+      "description": "The stage's block glyph (top in ink once explored), the mono number at title size in decor gray, the Geist title, a one-line intro and a key-face count recounted from the page.",
+      "html": "<header class=\"ds-stage\"><svg class=\"ds-tile\" viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path d=\"M2 8.2 12 14v9.8L2 18z\" fill=\"#19191e\"/><path d=\"M12 14 22 8.2V18l-10 5.8z\" fill=\"#111115\"/><path d=\"M12 2.4 22 8.2 12 14 2 8.2z\" fill=\"#f4f4f5\"/></svg><div><h2 class=\"ds-stage__title\"><span class=\"ds-stage__no\">06</span>Projects</h2><p class=\"ds-stage__intro\">Five systems shipped end to end.</p></div><p class=\"ds-count\"><span>5</span> shipped</p></header>",
+      "css": ".ds-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: 1rem; width: 40rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgb(var(--gray-200, 42 42 48)); color: rgb(var(--ink, 244 244 245)); } .ds-tile { align-self: start; width: 44px; height: 48px; stroke: rgb(244 244 245 / 0.5); stroke-width: 1; stroke-linejoin: round; } .ds-stage__title { display: flex; gap: 0.45em; align-items: baseline; margin: 0; font: 600 3rem/1.02 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.04em; } .ds-stage__no { font: 400 3rem/1.02 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: -0.04em; color: rgb(var(--gray-400, 138 138 146)); } .ds-stage__intro { margin: 0.8rem 0 0; font: 400 1.125rem/1.55 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-600, 184 184 190)); } .ds-count { margin: 0 0 0.3rem; padding: 0.32rem 0.65rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 8px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); font: 400 13.5px/1.3 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-600, 184 184 190)); white-space: nowrap; } .ds-count span { font: 500 13.5px 'Geist Mono', ui-monospace, Menlo, monospace; color: rgb(var(--ink, 244 244 245)); }"
     },
     {
-      "name": "Level badge",
+      "name": "Level title",
       "kind": "chip",
       "refersTo": "level-badge",
-      "description": "The level code beside a project's or honour's category, in mono.",
-      "html": "<p class=\"ds-meta\"><span class=\"ds-level\">6-1</span>Game development &amp; science storytelling</p>",
-      "css": ".ds-meta { display: flex; align-items: center; gap: 0.6rem; margin: 0; font: 400 12.5px/1.4 'Geist Mono', ui-monospace, Menlo, monospace; color: rgb(var(--gray-500, 160 160 168)); } .ds-level { padding: 0.12rem 0.4rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 5px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -1.5px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--ink, 244 244 245)); font-variant-numeric: tabular-nums; }"
+      "description": "A project's name with its level code as a badge on the same line, its category under it in label gray.",
+      "html": "<div><h3 class=\"ds-lvl\"><span class=\"ds-level\">6-1</span>Pieces of Home</h3><p class=\"ds-kind\">Game development &amp; science storytelling</p></div>",
+      "css": ".ds-lvl { display: flex; align-items: center; gap: 0.75rem; margin: 0; font: 600 2.125rem/1.1 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.035em; color: rgb(var(--ink, 244 244 245)); } .ds-level { padding: 0.2rem 0.45rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 6px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -1.5px 0 rgb(var(--gray-300, 58 58 66)); font: 500 13px/1.3 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0; color: rgb(var(--ink, 244 244 245)); font-variant-numeric: tabular-nums; } .ds-kind { margin: 0.65rem 0 0; font: 400 14.5px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); }"
+    },
+    {
+      "name": "Class chips",
+      "kind": "chip",
+      "refersTo": "class-chip",
+      "description": "The roles under the name, worn like a character's classes.",
+      "html": "<ul class=\"ds-classes\"><li>Full-stack developer</li><li>Mobile developer</li><li>QA tester</li></ul>",
+      "css": ".ds-classes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; } .ds-classes li { padding: 0.3rem 0.7rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 8px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); font: 500 14px/1.35 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); }"
     },
     {
       "name": "Pause menu rows",
@@ -636,9 +681,25 @@
       "name": "Skill slot",
       "kind": "chip",
       "refersTo": "skill-slot",
-      "description": "An inventory slot: a small key-cap with a grayscale logo that takes its own colour on hover.",
-      "html": "<span class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"#61dafb\"/><g fill=\"none\" stroke=\"#61dafb\" stroke-width=\"1.2\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></g></svg>React.js</span>",
-      "css": ".ds-slot { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.7rem; border: 1px solid rgb(var(--gray-200, 42 42 48)); border-radius: 10px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-200, 42 42 48)); font: 500 13.5px/1.3 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); transition: border-color 200ms ease; } .ds-slot svg { filter: grayscale(1); opacity: 0.8; transition: filter 200ms ease, opacity 200ms ease; } .ds-slot:hover { border-color: rgb(var(--gray-400, 138 138 146)); } .ds-slot:hover svg { filter: none; opacity: 1; }"
+      "description": "An inventory slot: a well in ground colour with a grayscale logo above its name; the logo takes its own colour on hover and the slot rises.",
+      "html": "<div class=\"ds-shelf\"><span class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"#61dafb\"/><g fill=\"none\" stroke=\"#61dafb\" stroke-width=\"1.2\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></g></svg>React.js</span><span class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"#61dafb\"/><g fill=\"none\" stroke=\"#61dafb\" stroke-width=\"1.2\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></g></svg>React Native</span></div>",
+      "css": ".ds-shelf { display: flex; gap: 0.5rem; padding: 1rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 16px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -3px 0 rgb(var(--gray-300, 58 58 66)); } .ds-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem; width: 6rem; min-height: 5.6rem; border: 1px solid rgb(var(--gray-200, 42 42 48)); border-radius: 12px; background: rgb(var(--bg, 12 12 15)); font: 500 13.5px/1.25 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); transition: border-color 200ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slot svg { width: 26px; height: 26px; filter: grayscale(1); opacity: 0.72; transition: filter 250ms ease, opacity 250ms ease; } .ds-slot:hover { border-color: rgb(var(--gray-400, 138 138 146)); transform: translateY(-2px); } .ds-slot:hover svg { filter: none; opacity: 1; }"
+    },
+    {
+      "name": "Podium row",
+      "kind": "custom",
+      "refersTo": "pod-row",
+      "description": "A placing in the podium legend: the mono place in a ground well, the award and the event. Hover or focus lifts it and lifts its step.",
+      "html": "<a class=\"ds-pod\" href=\"#\"><span class=\"ds-pod__place\">1st</span><span class=\"ds-pod__name\">Grand Champion</span><span class=\"ds-pod__event\">NASA Space Apps Challenge Legazpi 2026</span></a>",
+      "css": ".ds-pod { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; column-gap: 0.9rem; width: 26rem; padding: 0.85rem 1rem 0.85rem 0.85rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 14px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--ink, 244 244 245)); text-decoration: none; transition: border-color 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pod__place { grid-row: 1 / span 2; display: grid; place-items: center; height: 3.4rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--bg, 12 12 15)); font: 500 1.05rem 'Geist Mono', ui-monospace, Menlo, monospace; } .ds-pod__name { font: 600 16.5px/1.3 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-pod__event { grid-column: 2; font: 400 14px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); } .ds-pod:hover, .ds-pod:focus-visible { border-color: rgb(var(--gray-400, 138 138 146)); transform: translateY(-2px); outline: none; } .ds-pod:hover .ds-pod__place, .ds-pod:focus-visible .ds-pod__place { border-color: rgb(var(--ink, 244 244 245)); background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); }"
+    },
+    {
+      "name": "Highlight row",
+      "kind": "custom",
+      "refersTo": "menu-panel",
+      "description": "A highlight held like an unlocked achievement: an icon in a ground well, the highlight and its context.",
+      "html": "<a class=\"ds-unlock\" href=\"#\"><span class=\"ds-unlock__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6\"/></svg></span><span class=\"ds-unlock__main\">President&#39;s &amp; Dean&#39;s Lister</span><span class=\"ds-unlock__meta\">Academics · A.Y. 2023 to present</span></a>",
+      "css": ".ds-unlock { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; column-gap: 0.85rem; width: 24rem; padding: 0.7rem; border-radius: 11px; color: rgb(var(--ink, 244 244 245)); text-decoration: none; transition: background-color 160ms ease; } .ds-unlock__icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--bg, 12 12 15)); } .ds-unlock__main { font: 500 16px/1.35 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-unlock__meta { grid-column: 2; font: 400 13.5px/1.45 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); } .ds-unlock:hover { background: rgb(244 244 245 / 0.05); }"
     },
     {
       "name": "Toast",
@@ -651,13 +712,14 @@
   ],
   "narrative": {
     "northStar": "Stage Select",
-    "overview": "The portfolio plays like the level-select screen of a quiet monochrome game. Ten stages run from 00 Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a base plate, joined by a dotted trail, and a small octahedron marker hops to whichever stage you are in. Stages you have seen stay explored: their blocks turn from dashed outline to solid, the explored meter counts up, and both persist between visits. Every control is a key-cap that depresses, the menu is a pause screen on Esc, and keyboard legends are printed as small caps. The game layer invites play but never blocks reading; scrolling alone walks every stage.\n\nType is minimal by Kim's ruling of 2026-11-29: the gallery's heavy expanded capitals were \"too much\". Geist carries every heading and reading line at modest sizes; the largest type on the page is the name, at 2.25rem at most. Geist Mono speaks only for numbers, counters, dates, key legends and fact labels. Nothing on the interface carries colour.\n\nThe world refuses the static developer-portfolio scroll and the gallery wall it replaced. It also keeps clear of bryllim.com's signature devices: the sidebar rail, the pixel display face and halftone dots.",
+    "overview": "The portfolio plays like the level-select screen of a monochrome game. Ten stages run from 00 Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a base plate, joined by a dotted trail, and a small octahedron marker hops to whichever stage you are in. Every block carries a prop that says what its stage holds: a landing ring, a small figure, a mortarboard, cubes, a briefcase, a gate, a stack of plates, a podium, a certificate frame and the finish flag. Each stage opens with its own block lifted off the board. Stages you have seen stay explored: their blocks turn from dashed outline to solid, their heads fill in, the meter counts up, and all of it persists between visits. Every control is a key-cap that depresses, Esc pauses, and keyboard legends are printed caps.\n\nThe world is generous on the page by Kim's ruling of 2026-11-29, which came in two parts. The gallery's heavy expanded capitals were \"too much\", so the type is Geist in sentence case and never shouts. The quiet first pass that followed left \"too much white space\" and type that was too small, so the name, stage titles and project names now carry real weight and size, sections sit closer together, and every stage fills its width with its own picture of the content: a podium for the three placings, a year track for school, an inventory for the skills, alternating levels on a trail for the projects. The game layer invites play but never stands between a recruiter and the facts; scrolling alone walks every stage, and every count on the page is recounted from the page.\n\nThe world refuses the static developer-portfolio scroll and the gallery wall it replaced. It also keeps clear of bryllim.com's signature devices: the sidebar rail, the pixel display face and halftone dots.",
     "keyCharacteristics": [
-      "A turnable isometric board (SVG, orthographic, painter-sorted) as the hero's right column, with one block per stage.",
+      "A turnable isometric board (SVG, orthographic, painter-sorted) as the hero's right column, one block and one prop per stage, on a faint floor grid drawn along the board's own axes.",
+      "Stage heads built from that stage's block (a glyph cut from the same projection), a mono stage number at title size, the Geist title, a one-line intro and a key-face count (\"34 skills\").",
       "A HUD header: stage readout between previous and next keys, ten explored pips, Resume, day/night and Menu (Esc).",
-      "Key-caps with a pressed lip on every button; printed key legends for keyboard hints.",
-      "Stage heads made of a small block tile, a mono stage number and a Geist title. The tile fills once the stage is explored.",
-      "Level codes (6-1 to 6-5, 7-1 to 7-3) on projects and honours, with mono-labelled fact rows.",
+      "Key-caps with a pressed lip on every button; panels that hold collections (inventory, highlights, podium rows, certificates, the contact plate) use the same lip.",
+      "Projects as levels that alternate sides, joined by a dotted trail that fills in ink as you scroll.",
+      "A 3D podium for the three placings, a year track with a \"now\" pin for school, an inventory of skill slots, certificates held in frames.",
       "A pause menu, a minimap that flashes in on each new stage, and a completion toast."
     ],
     "rules": [
@@ -672,30 +734,38 @@
         "section": "colors"
       },
       {
-        "name": "The Small Voice Rule",
-        "body": "Type stays small and quiet: the display tops out at 2.25rem, titles step down by small ratios, and no heading is set in capitals or expanded widths.",
+        "name": "The Clear Voice Rule",
+        "body": "Type is big enough to read at a glance and never shouts: the name tops out at 4.4rem, stage titles at 3rem, project names at 2.125rem, and reading text never drops below 15.5px. Weight steps (600 for titles, 500 for names in rows, 400 for reading) do the emphasis; nothing is set in capitals, expanded widths or a display face.",
         "section": "typography"
       },
       {
         "name": "The Mono Means Measure Rule",
-        "body": "Geist Mono is for numbers, counters, dates, key legends and the labels of fact rows, the things a HUD would show. Roles, sentences, names and buttons are Geist.",
+        "body": "Geist Mono is for numbers, counters, dates, places, key legends and level codes, the things a HUD would show. Labels, roles, categories, sentences, names and buttons are Geist.",
         "section": "typography"
       },
       {
+        "name": "The Alternating Levels Rule",
+        "body": "Projects never repeat one layout down the page: each level flips the side its media sits on, and the trail between them makes the order a path, not a list.",
+        "section": "layout"
+      },
+      {
         "name": "The Lip, Not the Lift Rule",
-        "body": "Controls show depth by a pressed lip, never by a drop shadow. A panel with a thin border and a wide soft shadow is not part of this world.",
+        "body": "Controls and panels show depth by a pressed lip, never by a drop shadow. A panel with a thin border and a wide soft shadow is not part of this world.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do give any new section a stage: a block on the board, a number, a tile in its head and a row in the pause menu.",
+      "Do give any new section a stage: a block with a prop on the board, its glyph and number in the head, a row in the pause menu, and a count if it holds a collection.",
+      "Do alternate sides for anything that repeats as a long list of media and text, and join the items when order matters.",
       "Do make every new button a key-cap from the existing sizes, with at most one primary per view.",
-      "Do keep mono to numbers, counters, dates, legends and fact labels.",
+      "Do let the page count itself: every number in the tally and the stage counts comes from the entries on the page.",
+      "Do keep mono to numbers, counters, dates, places, legends and level codes.",
       "Do keep colour inside photographs, films and official marks.",
-      "Do honour reduced motion: the board, the marker, the readouts and the theme crossfade all fall back to a still page."
+      "Do honour reduced motion: the board, the markers, the tilt, the trail, the readouts and the theme crossfade all fall back to a still page."
     ],
     "donts": [
-      "Don't set any type larger than the 2.25rem name, in capitals, or in an expanded width.",
+      "Don't set any type larger than the 4.4rem name, in capitals, in an expanded width or in a display face.",
+      "Don't leave a stage as a narrow column of small type in an empty width; give it its own picture of the content.",
       "Don't bring in bryllim.com's sidebar rail, pixel display face or halftone dots.",
       "Don't add an accent colour to the interface.",
       "Don't put a small label or kicker above a heading.",

@@ -128,6 +128,167 @@
         <rect x="8.75" y="6" width="6.5" height="15" style="fill: var(--podium-1, none)" />
         <rect x="15.5" y="14" width="6.5" height="7" style="fill: var(--podium-3, none)" />
       </symbol>
+      <symbol id="i-medal" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="5.5" />
+        <path d="M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6" />
+      </symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24">
+        <path d="M12 3.5 3 8l9 4.5L21 8z" />
+        <path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5" />
+      </symbol>
+      <symbol id="i-case" viewBox="0 0 24 24">
+        <rect x="3" y="7.5" width="18" height="12.5" rx="1.5" />
+        <path d="M8.5 7.5v-2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M3 13h18" />
+      </symbol>
+      <symbol id="i-scroll" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="1.5" />
+        <path d="M7 8.5h7M7 12h4" />
+        <circle cx="16.5" cy="15" r="2.5" />
+        <path d="m15.3 17.2-.8 3.8 2-1.1 2 1.1-.8-3.8" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path d="M14.5 3.5a5 5 0 0 0-4.3 7.2l-6.7 6.7a2.1 2.1 0 0 0 3 3l6.7-6.7a5 5 0 0 0 7.2-4.3l-3.1 3.1-3-.6-.6-3z" />
+      </symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24">
+        <path d="M3 12h4l2.5-6 5 12 2.5-6H21" />
+      </symbol>
+      <symbol id="i-window" viewBox="0 0 24 24">
+        <rect x="3" y="4.5" width="18" height="15" rx="1.5" />
+        <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" />
+      </symbol>
+      <symbol id="i-server" viewBox="0 0 24 24">
+        <rect x="3.5" y="4" width="17" height="7" rx="1.5" />
+        <rect x="3.5" y="13" width="17" height="7" rx="1.5" />
+        <path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" />
+      </symbol>
+      <!-- Each stage's block from the board, with the thing standing on it,
+           drawn from the same projection by scripts/draw-iso.py. Its top face
+           fills in once the stage has been explored (css: .tile). -->
+      <symbol id="blk-top" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <path d="M19.39 15.56 L18.71 15.16 L17.91 14.83 L17.02 14.6 L16.06 14.48 L15.08 14.47 L14.11 14.56 L13.2 14.77 L12.37 15.07 L11.66 15.46 L11.1 15.92 L10.7 16.43 L10.49 16.98 L10.46 17.54 L10.63 18.09 L10.99 18.62 L11.51 19.09 L12.19 19.5 L12.99 19.82 L13.88 20.05 L14.84 20.17 L15.82 20.19 L16.79 20.09 L17.7 19.89 L18.53 19.59 L19.24 19.2 L19.8 18.74 L20.2 18.23 L20.41 17.68 L20.44 17.12 L20.27 16.56 L19.92 16.04 L19.39 15.56Z" style="fill: none; stroke-dasharray: 2 2.5" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-about" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.42,17.37 16.43,16.92 16.43,14.79 15.42,15.24" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.43,16.65 15.42,17.37 15.42,15.24 14.43,14.52" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.42,15.24 16.43,14.79 15.44,14.07 14.43,14.52" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.69,18.15 14.69,17.7 14.69,15.57 13.69,16.02" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.7,17.43 13.69,18.15 13.69,16.02 12.7,15.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.69,16.02 14.69,15.57 13.71,14.85 12.7,15.3" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.82,16.18 16.66,14.91 16.66,12.45 13.82,13.72" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.47,15.18 13.82,16.18 13.82,13.72 12.47,12.73" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.82,13.72 16.66,12.45 15.31,11.46 12.47,12.73" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.36,13.55 16.25,12.71 16.25,10.9 14.36,11.75" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.88,12.47 14.36,13.55 14.36,11.75 12.88,10.67" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.36,11.75 16.25,10.9 14.77,9.82 12.88,10.67" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-education" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.54,18.93 17.7,17.52 17.7,15.72 14.54,17.13" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.08,17.12 14.54,18.93 14.54,17.13 12.08,15.32" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.54,17.13 17.7,15.72 15.23,13.91 12.08,15.32" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.17,18.9 20.78,15.93 20.78,15.48 14.17,18.44" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="8.99,15.1 14.17,18.9 14.17,18.44 8.99,14.64" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.17,18.44 20.78,15.48 15.61,11.68 8.99,14.64" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.79,15.54 15.73,15.12 15.73,14.79 14.79,15.22" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.05,15 14.79,15.54 14.79,15.22 14.05,14.67" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.79,15.22 15.73,14.79 14.99,14.25 14.05,14.67" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-skills" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.21,18.49 18.99,16.79 18.99,13.19 15.21,14.88" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.25,16.32 15.21,18.49 15.21,14.88 12.25,12.71" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.21,14.88 18.99,13.19 16.04,11.02 12.25,12.71" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.69,19.64 13.52,18.37 13.52,16.4 10.69,17.67" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="8.47,18.01 10.69,19.64 10.69,17.67 8.47,16.05" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.69,17.67 13.52,16.4 11.31,14.78 8.47,16.05" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="19.32,20.58 22.47,19.16 22.47,16.71 19.32,18.12" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="16.86,18.77 19.32,20.58 19.32,18.12 16.86,16.31" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="19.32,18.12 22.47,16.71 20.01,14.9 16.86,16.31" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-internships" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.73,19.09 19.03,16.26 19.03,12.99 12.73,15.81" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.88,17.73 12.73,19.09 12.73,15.81 10.88,14.46" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="12.73,15.81 19.03,12.99 17.19,11.63 10.88,14.46" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.13,14.42 16.33,13.43 16.33,12.61 14.13,13.6" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.58,14.02 14.13,14.42 14.13,13.6 13.58,13.2" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.13,13.6 16.33,12.61 15.79,12.21 13.58,13.2" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-organizations" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="16.85,16.15 18.11,15.59 18.11,10.34 16.85,10.91" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.86,15.43 16.85,16.15 16.85,10.91 15.86,10.19" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="16.85,10.91 18.11,10.34 17.12,9.62 15.86,10.19" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.81,18.41 13.07,17.85 13.07,12.6 11.81,13.17" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.82,17.69 11.81,18.41 11.81,13.17 10.82,12.45" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.81,13.17 13.07,12.6 12.08,11.88 10.82,12.45" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.68,13.45 18.61,10.34 18.61,9.36 11.68,12.46" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.32,12.45 11.68,13.45 11.68,12.46 10.32,11.47" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.68,12.46 18.61,9.36 17.26,8.36 10.32,11.47" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-projects" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.17,20.7 22.05,17.17 22.05,16.43 14.17,19.97" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="9.49,17.27 14.17,20.7 14.17,19.97 9.49,16.53" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.17,19.97 22.05,16.43 17.37,13 9.49,16.53" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.73,19.48 22.61,15.95 22.61,15.21 14.73,18.74" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.05,16.05 14.73,19.48 14.73,18.74 10.05,15.31" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.73,18.74 22.61,15.21 17.93,11.78 10.05,15.31" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.3,18.26 23.18,14.73 23.18,13.99 15.3,17.52" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.62,14.82 15.3,18.26 15.3,17.52 10.62,14.09" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.3,17.52 23.18,13.99 18.5,10.56 10.62,14.09" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.87,17.04 23.75,13.51 23.75,12.77 15.87,16.3" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.19,13.6 15.87,17.04 15.87,16.3 11.19,12.87" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="15.87,16.3 23.75,12.77 19.07,9.33 11.19,12.87" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="16.44,15.82 24.32,12.29 24.32,11.55 16.44,15.08" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="11.76,12.38 16.44,15.82 16.44,15.08 11.76,11.64" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="16.44,15.08 24.32,11.55 19.64,8.11 11.76,11.64" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-achievements" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="17.01,17.39 20.16,15.98 20.16,14.01 17.01,15.42" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="14.3,15.4 17.01,17.39 17.01,15.42 14.3,13.43" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="17.01,15.42 20.16,14.01 17.45,12.02 14.3,13.43" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.54,18.94 16.7,17.53 16.7,12.62 13.54,14.03" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.84,16.95 13.54,18.94 13.54,14.03 10.84,12.04" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.54,14.03 16.7,12.62 13.99,10.63 10.84,12.04" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.08,20.5 13.23,19.08 13.23,16.13 10.08,17.55" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="7.37,18.51 10.08,20.5 10.08,17.55 7.37,15.56" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="10.08,17.55 13.23,16.13 10.52,14.15 7.37,15.56" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-certificates" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="8.96,18.74 17.47,14.93 17.47,9.03 8.96,12.84" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="8.09,18.11 8.96,18.74 8.96,12.84 8.09,12.21" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="8.96,12.84 17.47,9.03 16.61,8.4 8.09,12.21" style="fill: var(--tile-pt-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
+      <symbol id="blk-contact" viewBox="0 0 30.07 36.54">
+        <polygon points="13.31,35.54 29.07,28.47 29.07,20.28 13.31,27.34" style="fill: var(--tile-r-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="1,26.5 13.31,35.54 13.31,27.34 1,18.3" style="fill: var(--tile-l-fill)" vector-effect="non-scaling-stroke" />
+        <polygon points="13.31,27.34 29.07,20.28 16.76,11.24 1,18.3" style="fill: var(--tile-t-fill)" vector-effect="non-scaling-stroke" />
+        <line x1="15.73" y1="16.07" x2="15.73" y2="1" vector-effect="non-scaling-stroke" />
+        <polygon points="15.73,1 9.11,6.1 15.73,5.42" style="fill: var(--tile-flag-fill)" vector-effect="non-scaling-stroke" />
+      </symbol>
     </svg>
 
     <div class="site">
@@ -237,11 +398,14 @@
               <figure class="player__avatar">
                 <img src="assets/profile/kim.png" alt="Portrait of Adrian Kim P. De Guzman" width="500" height="500" decoding="async" fetchpriority="high" />
               </figure>
-              <div class="player__id">
-                <h1 class="hero__title" id="hero-title">Adrian Kim P. De Guzman</h1>
-                <p class="hero__roles">Full-stack developer <span aria-hidden="true">·</span> Mobile developer <span aria-hidden="true">·</span> QA tester</p>
-              </div>
+              <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to internships, freelance work and collaborations</p>
             </div>
+            <h1 class="hero__title" id="hero-title">Adrian Kim P. <span class="hero__title-end">De Guzman</span></h1>
+            <ul class="classes" aria-label="Roles">
+              <li class="class">Full-stack developer</li>
+              <li class="class">Mobile developer</li>
+              <li class="class">QA tester</li>
+            </ul>
             <p class="hero__lead">
               I'm Kim, a BSIT student at Bicol University Polangui. I build full-stack, AI-integrated platforms end to end,
               from the database to the interface, across web, mobile and civic tech.
@@ -255,9 +419,6 @@
                 <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
                 View resume
               </a>
-            </div>
-            <div class="hero__foot">
-              <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to internships, freelance work and collaborations</p>
               <ul class="socials" aria-label="Elsewhere">
                 <li>
                   <a class="key key--icon" href="https://github.com/Vurios" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
@@ -276,6 +437,38 @@
                 </li>
               </ul>
             </div>
+            <!-- What has been collected so far. main.js recounts each number
+                 from the page, so they stay true as entries are added. -->
+            <ul class="tally" aria-label="Collected so far">
+              <li>
+                <a class="tally__item" href="#projects">
+                  <svg class="icon" aria-hidden="true"><use href="#i-stack" /></svg>
+                  <span class="tally__n" data-count="projects">5</span>
+                  <span class="tally__label">Projects shipped</span>
+                </a>
+              </li>
+              <li>
+                <a class="tally__item" href="#achievements">
+                  <svg class="icon" aria-hidden="true"><use href="#i-medal" /></svg>
+                  <span class="tally__n" data-count="podiums">3</span>
+                  <span class="tally__label">Podium finishes</span>
+                </a>
+              </li>
+              <li>
+                <a class="tally__item" href="#internships">
+                  <svg class="icon" aria-hidden="true"><use href="#i-case" /></svg>
+                  <span class="tally__n" data-count="internships">3</span>
+                  <span class="tally__label">Internships &amp; trainings</span>
+                </a>
+              </li>
+              <li>
+                <a class="tally__item" href="#certificates">
+                  <svg class="icon" aria-hidden="true"><use href="#i-scroll" /></svg>
+                  <span class="tally__n" data-count="certificates">6</span>
+                  <span class="tally__label">Certificates</span>
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div class="hero__board">
@@ -301,8 +494,10 @@
         <!-- ============================================================ 01 About -->
         <section class="stage wrap" id="about" aria-labelledby="about-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="about" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="about-title"><span class="stage__no">01</span>About</h2>
+            <svg class="tile glyph" data-tile="about" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-about" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="about-title"><span class="stage__no">01</span>About</h2>
+            </div>
           </header>
           <div class="about">
             <div class="prose">
@@ -322,25 +517,28 @@
                 for the next idea that can make a real, lasting difference in someone's community.
               </p>
             </div>
-            <aside class="highlights-wrap" aria-labelledby="highlights-title">
-              <h3 class="minor-title" id="highlights-title">Highlights</h3>
-              <ul class="highlights picks">
-                <li class="highlight">
-                  <a class="pick" href="#education">
-                    <span class="pick__main">President's &amp; Dean's Lister</span>
-                    <span class="pick__meta">Academics · A.Y. 2023 to present</span>
+            <aside class="unlocks" aria-labelledby="highlights-title">
+              <h3 class="unlocks__title" id="highlights-title">Highlights</h3>
+              <ul class="unlocks__list">
+                <li>
+                  <a class="unlock" href="#trophy-nasa">
+                    <svg class="podium podium--1" aria-hidden="true"><use href="#podium" /></svg>
+                    <span class="unlock__main">Grand Champion &amp; Global Nominee</span>
+                    <span class="unlock__meta">Hackathon · NASA Space Apps Challenge Legazpi 2026</span>
                   </a>
                 </li>
-                <li class="highlight">
-                  <a class="pick" href="#achievements">
-                    <span class="pick__main">Grand Champion &amp; Global Nominee</span>
-                    <span class="pick__meta">Hackathon · NASA Space Apps Challenge Legazpi 2026</span>
+                <li>
+                  <a class="unlock" href="#trophy-ai4ai">
+                    <svg class="podium podium--2" aria-hidden="true"><use href="#podium" /></svg>
+                    <span class="unlock__main">1st Runner-Up</span>
+                    <span class="unlock__meta">Competition · AI4AI Fair Vibe Coding Competition 2026</span>
                   </a>
                 </li>
-                <li class="highlight">
-                  <a class="pick" href="#achievements">
-                    <span class="pick__main">1st Runner-Up</span>
-                    <span class="pick__meta">Competition · AI4AI Fair Vibe Coding Competition 2026</span>
+                <li>
+                  <a class="unlock" href="#education">
+                    <svg class="icon" aria-hidden="true"><use href="#i-medal" /></svg>
+                    <span class="unlock__main">President's &amp; Dean's Lister</span>
+                    <span class="unlock__meta">Academics · A.Y. 2023 to present</span>
                   </a>
                 </li>
               </ul>
@@ -351,25 +549,49 @@
         <!-- ============================================================ 02 Education -->
         <section class="stage wrap" id="education" aria-labelledby="education-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="education" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="education-title"><span class="stage__no">02</span>Education</h2>
+            <svg class="tile glyph" data-tile="education" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-education" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="education-title"><span class="stage__no">02</span>Education</h2>
+            </div>
           </header>
-          <ol class="log">
-            <li class="log__entry">
-              <p class="log__when"><span class="log__years">2023–2027</span><span>Expected graduation 2027</span></p>
-              <div class="log__body">
-                <h3 class="log__title">Bicol University Polangui Campus</h3>
-                <p class="log__sub">Bachelor of Science in Information Technology</p>
-                <p class="log__text">Consistent President's and Dean's List awardee, A.Y. 2023 to present.</p>
-              </div>
+          <!-- The years as a level track, August 2021 to mid-2027. The entries
+               below carry the same facts; main.js places the "now" pin. -->
+          <div class="track" aria-hidden="true">
+            <div class="track__rail">
+              <span class="track__seg" style="--a: 0; --b: 0.343"><span class="track__name">Senior high</span></span>
+              <span class="track__seg" style="--a: 0.343; --b: 1"><span class="track__name">BSIT</span></span>
+              <span class="track__pin" data-track-pin>
+                <svg class="track__marker" viewBox="0 0 16 22">
+                  <polygon class="mk-f m0" points="8,0.5 1,10.5 9.4,10.5" />
+                  <polygon class="mk-f m1" points="8,0.5 9.4,10.5 15,10.5" />
+                  <polygon class="mk-f m2" points="1,10.5 8,21.5 9.4,10.5" />
+                  <polygon class="mk-f m3" points="9.4,10.5 8,21.5 15,10.5" />
+                </svg>
+                <span class="track__now">Now</span>
+              </span>
+            </div>
+            <ol class="track__years">
+              <li style="--at: 0">2021</li>
+              <li style="--at: 0.171">2022</li>
+              <li style="--at: 0.343">2023</li>
+              <li style="--at: 0.514">2024</li>
+              <li style="--at: 0.686">2025</li>
+              <li style="--at: 0.857">2026</li>
+              <li style="--at: 1">2027</li>
+            </ol>
+          </div>
+          <ol class="schools">
+            <li class="school school--bsit">
+              <p class="school__when"><span class="school__years">2023–2027</span>Expected graduation 2027</p>
+              <h3 class="school__title">Bicol University Polangui Campus</h3>
+              <p class="school__sub">Bachelor of Science in Information Technology</p>
+              <p class="school__note"><svg class="icon" aria-hidden="true"><use href="#i-medal" /></svg>Consistent President's and Dean's List awardee, A.Y. 2023 to present.</p>
             </li>
-            <li class="log__entry">
-              <p class="log__when"><span class="log__years">2021–2023</span></p>
-              <div class="log__body">
-                <h3 class="log__title">Ligao National High School</h3>
-                <p class="log__sub">Senior High School, STEM strand</p>
-                <p class="log__text">Graduated with honors.</p>
-              </div>
+            <li class="school school--shs">
+              <p class="school__when"><span class="school__years">2021–2023</span></p>
+              <h3 class="school__title">Ligao National High School</h3>
+              <p class="school__sub">Senior High School, STEM strand</p>
+              <p class="school__note"><svg class="icon" aria-hidden="true"><use href="#i-medal" /></svg>Graduated with honors.</p>
             </li>
           </ol>
         </section>
@@ -377,12 +599,16 @@
         <!-- ============================================================ 03 Skills -->
         <section class="stage wrap" id="skills" aria-labelledby="skills-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="skills" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="skills-title"><span class="stage__no">03</span>Skills</h2>
+            <svg class="tile glyph" data-tile="skills" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-skills" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="skills-title"><span class="stage__no">03</span>Skills</h2>
+              <p class="stage__intro">Languages, frameworks, databases and the tools I build and ship with.</p>
+            </div>
+            <p class="stage__count"><span data-count="skills">34</span> skills</p>
           </header>
           <div class="inventory">
             <div class="bag">
-              <h3 class="bag__label">Programming Languages</h3>
+              <h3 class="bag__label">Programming Languages<span class="bag__count" data-bag-count></span></h3>
               <ul class="slots">
                 <li class="slot"><svg class="slot__logo" style="color:#F89820" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h13v4.5A5.5 5.5 0 0 1 10.5 20h-2A5.5 5.5 0 0 1 3 14.5zm13 1h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2zM2 21h16v1.6H2z"/><path d="M7.5 2.5c0 1.6-1.6 2-1.6 3.6S7.5 8 7.5 8M11.5 2.5c0 1.6-1.6 2-1.6 3.6s1.6 1.9 1.6 1.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Java</li>
                 <li class="slot"><svg class="slot__logo" style="color:#F7DF1E" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</li>
@@ -395,7 +621,7 @@
               </ul>
             </div>
             <div class="bag">
-              <h3 class="bag__label">Frameworks &amp; Libraries</h3>
+              <h3 class="bag__label">Frameworks &amp; Libraries<span class="bag__count" data-bag-count></span></h3>
               <ul class="slots">
                 <li class="slot"><svg class="slot__logo" style="color:#61DAFB" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>React.js</li>
                 <li class="slot"><svg class="slot__logo" style="color:#5FA04E" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg>Node.js</li>
@@ -408,7 +634,7 @@
               </ul>
             </div>
             <div class="bag">
-              <h3 class="bag__label">Databases &amp; Backend</h3>
+              <h3 class="bag__label">Databases &amp; Backend<span class="bag__count" data-bag-count></span></h3>
               <ul class="slots">
                 <li class="slot"><svg class="slot__logo" style="color:#4479A1" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></svg>MySQL</li>
                 <li class="slot"><svg class="slot__logo" style="color:#DD2C00" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg>Firebase</li>
@@ -418,16 +644,16 @@
               </ul>
             </div>
             <div class="bag">
-              <h3 class="bag__label">Systems &amp; Networking</h3>
+              <h3 class="bag__label">Systems &amp; Networking<span class="bag__count" data-bag-count></span></h3>
               <ul class="slots">
-                <li class="slot slot--text">Computer Hardware/Software Troubleshooting</li>
-                <li class="slot slot--text">System Diagnostics</li>
-                <li class="slot slot--text">Windows/OS Maintenance</li>
-                <li class="slot slot--text">IT Infrastructure Support</li>
+                <li class="slot slot--wide"><svg class="slot__logo slot__logo--line" aria-hidden="true"><use href="#i-wrench" /></svg>Computer Hardware/Software Troubleshooting</li>
+                <li class="slot slot--wide"><svg class="slot__logo slot__logo--line" aria-hidden="true"><use href="#i-pulse" /></svg>System Diagnostics</li>
+                <li class="slot slot--wide"><svg class="slot__logo slot__logo--line" aria-hidden="true"><use href="#i-window" /></svg>Windows/OS Maintenance</li>
+                <li class="slot slot--wide"><svg class="slot__logo slot__logo--line" aria-hidden="true"><use href="#i-server" /></svg>IT Infrastructure Support</li>
               </ul>
             </div>
             <div class="bag bag--wide">
-              <h3 class="bag__label">Tools &amp; Platforms</h3>
+              <h3 class="bag__label">Tools &amp; Platforms<span class="bag__count" data-bag-count></span></h3>
               <ul class="slots">
                 <li class="slot"><svg class="slot__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li>
                 <li class="slot"><svg class="slot__logo" style="color:#F24E1E" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg>Figma</li>
@@ -446,8 +672,12 @@
         <!-- ============================================================ 04 Internships -->
         <section class="stage wrap" id="internships" aria-labelledby="internships-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="internships" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="internships-title"><span class="stage__no">04</span>Internships &amp; trainings</h2>
+            <svg class="tile glyph" data-tile="internships" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-internships" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="internships-title"><span class="stage__no">04</span>Internships &amp; trainings</h2>
+              <p class="stage__intro">Two remote internships, one as team leader, and a TESDA scholarship program in Java.</p>
+            </div>
+            <p class="stage__count"><span data-count="internships">3</span> programs</p>
           </header>
           <ol class="log log--wide">
             <li class="log__entry">
@@ -504,8 +734,12 @@
         <!-- ============================================================ 05 Leadership & Organizations -->
         <section class="stage wrap" id="organizations" aria-labelledby="organizations-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="organizations" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="organizations-title"><span class="stage__no">05</span>Leadership &amp; organizations</h2>
+            <svg class="tile glyph" data-tile="organizations" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-organizations" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="organizations-title"><span class="stage__no">05</span>Leadership &amp; organizations</h2>
+              <p class="stage__intro">Two student organizations at Bicol University, including TechSystems Association, where I lead DevTayo.</p>
+            </div>
+            <p class="stage__count"><span data-count="organizations">2</span> organizations</p>
           </header>
           <ul class="orgs">
             <li class="org">
@@ -552,12 +786,15 @@
         <!-- ============================================================ 06 Projects -->
         <section class="stage wrap" id="projects" aria-labelledby="projects-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="projects" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="projects-title"><span class="stage__no">06</span>Projects</h2>
-            <p class="stage__intro">
-              Five systems shipped end to end: a NASA-winning browser game, a student builder community, an emergency
-              dispatch platform, a police incident platform and an AI library system.
-            </p>
+            <svg class="tile glyph" data-tile="projects" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-projects" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="projects-title"><span class="stage__no">06</span>Projects</h2>
+              <p class="stage__intro">
+                Five systems shipped end to end: a NASA-winning browser game, a student builder community, an emergency
+                dispatch platform, a police incident platform and an AI library system.
+              </p>
+            </div>
+            <p class="stage__count"><span data-count="projects">5</span> shipped</p>
           </header>
           <!-- Image and film lists live in js/images.js (IMAGES.projects); each
                carousel builds itself from data-carousel -->
@@ -567,13 +804,13 @@
                 <div class="carousel" data-carousel="projects:pieces-of-home" data-alt="Pieces of Home"></div>
               </div>
               <div class="level__body">
-                <h3 class="level__name">Pieces of Home</h3>
-                <p class="level__meta"><span class="level__no">6-1</span>Game development &amp; science storytelling</p>
+                <h3 class="level__name"><span class="level__no">6-1</span>Pieces of Home</h3>
+                <p class="level__kind">Game development &amp; science storytelling</p>
                 <p class="level__sub">A cozy 3D browser game about the machines left on the Moon and Mars</p>
                 <dl class="facts">
                   <div><dt>Made for</dt><dd>NASA Space Apps Challenge 2026, Abandoned but not Forgotten challenge</dd></div>
                   <div><dt>Team</dt><dd>Hackstreet Boys</dd></div>
-                  <div><dt>Built with</dt><dd>Three.js, Svelte, TypeScript, Cloudflare Workers, Durable Objects, NASA Open Data</dd></div>
+                  <div><dt>Built with</dt><dd><ul class="stack"><li>Three.js</li><li>Svelte</li><li>TypeScript</li><li>Cloudflare Workers</li><li>Durable Objects</li><li>NASA Open Data</li></ul></dd></div>
                   <div class="facts__honours"><dt>Honours</dt><dd><a href="#achievements">Grand Champion, NASA Space Apps Legazpi 2026</a><br />Global Nominee, NASA Space Apps 2026</dd></div>
                 </dl>
                 <p class="level__text">
@@ -601,13 +838,13 @@
                 <div class="carousel" data-carousel="projects:devtayo" data-alt="DevTayo"></div>
               </div>
               <div class="level__body">
-                <h3 class="level__name">DevTayo</h3>
-                <p class="level__meta"><span class="level__no">6-2</span>Community platform</p>
+                <h3 class="level__name"><span class="level__no">6-2</span>DevTayo</h3>
+                <p class="level__kind">Community platform</p>
                 <p class="level__sub">Verified builder community and teammate matchmaker for Bicol University students</p>
                 <dl class="facts">
                   <div><dt>Made for</dt><dd>Bicol University students, with the TechSystems Association, BU Polangui</dd></div>
                   <div><dt>Role</dt><dd>Project lead and super administrator</dd></div>
-                  <div><dt>Built with</dt><dd>React, TypeScript, Supabase, PostgreSQL, Cloudflare, PWA</dd></div>
+                  <div><dt>Built with</dt><dd><ul class="stack"><li>React</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare</li><li>PWA</li></ul></dd></div>
                 </dl>
                 <p class="level__text">
                   Mobile-first community where verified BU students show their projects, find teammates through
@@ -632,12 +869,12 @@
                 <div class="carousel" data-carousel="projects:saro" data-alt="SARO"></div>
               </div>
               <div class="level__body">
-                <h3 class="level__name">SARO</h3>
-                <p class="level__meta"><span class="level__no">6-3</span>Web development &amp; civic tech</p>
+                <h3 class="level__name"><span class="level__no">6-3</span>SARO</h3>
+                <p class="level__kind">Web development &amp; civic tech</p>
                 <p class="level__sub">Unified geo-reporting and municipal emergency dispatch ecosystem</p>
                 <dl class="facts">
                   <div><dt>Made for</dt><dd>Legazpi City</dd></div>
-                  <div><dt>Built with</dt><dd>React (web), React Native (mobile), Supabase, Leaflet, AI chatbot</dd></div>
+                  <div><dt>Built with</dt><dd><ul class="stack"><li>React (web)</li><li>React Native (mobile)</li><li>Supabase</li><li>Leaflet</li><li>AI chatbot</li></ul></dd></div>
                   <div class="facts__honours"><dt>Honours</dt><dd><a href="#achievements">3rd Place, Ibalong Festival Hackathon 2026</a></dd></div>
                 </dl>
                 <p class="level__text">
@@ -653,13 +890,13 @@
                 <div class="carousel" data-carousel="projects:argusph" data-alt="ARGUSPH"></div>
               </div>
               <div class="level__body">
-                <h3 class="level__name">ARGUSPH</h3>
-                <p class="level__meta"><span class="level__no">6-4</span>Civic tech &amp; public safety</p>
+                <h3 class="level__name"><span class="level__no">6-4</span>ARGUSPH</h3>
+                <p class="level__kind">Civic tech &amp; public safety</p>
                 <p class="level__sub">Crime and incident reporting platform for PNP Polangui</p>
                 <dl class="facts">
                   <div><dt>Made for</dt><dd>PNP Polangui Municipal Police Station</dd></div>
                   <div><dt>Context</dt><dd>Independent development</dd></div>
-                  <div><dt>Built with</dt><dd>HTML/CSS/JS (web), React Native (mobile), Firebase/Firestore, Python, Google Cloud Run, AI chatbot</dd></div>
+                  <div><dt>Built with</dt><dd><ul class="stack"><li>HTML/CSS/JS (web)</li><li>React Native (mobile)</li><li>Firebase/Firestore</li><li>Python</li><li>Google Cloud Run</li><li>AI chatbot</li></ul></dd></div>
                 </dl>
                 <p class="level__text">
                   Admin dashboard and React Native responder app with an AI chatbot and a Python facial-recognition
@@ -674,12 +911,12 @@
                 <div class="carousel" data-carousel="projects:library-assistant" data-alt="AI-Integrated Book Collection System with Data Analytics"></div>
               </div>
               <div class="level__body">
-                <h3 class="level__name">AI-Integrated Book Collection System with Data Analytics</h3>
-                <p class="level__meta"><span class="level__no">6-5</span>Capstone project</p>
+                <h3 class="level__name"><span class="level__no">6-5</span>AI-Integrated Book Collection System with Data Analytics</h3>
+                <p class="level__kind">Capstone project</p>
                 <p class="level__sub">AI metadata extraction and chatbot search for the BU Polangui library</p>
                 <dl class="facts">
                   <div><dt>Made for</dt><dd>Capstone project, Bicol University Polangui</dd></div>
-                  <div><dt>Built with</dt><dd>PHP, JavaScript, Firebase, Gemini Vision API</dd></div>
+                  <div><dt>Built with</dt><dd><ul class="stack"><li>PHP</li><li>JavaScript</li><li>Firebase</li><li>Gemini Vision API</li></ul></dd></div>
                 </dl>
                 <p class="level__text">
                   AI platform for automated metadata extraction and natural-language chatbot queries over a library
@@ -694,16 +931,83 @@
         <!-- ============================================================ 07 Achievements -->
         <section class="stage wrap" id="achievements" aria-labelledby="achievements-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="achievements" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="achievements-title"><span class="stage__no">07</span>Achievements</h2>
+            <svg class="tile glyph" data-tile="achievements" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-achievements" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="achievements-title"><span class="stage__no">07</span>Achievements</h2>
+              <p class="stage__intro">A full podium in 2026: first, second and third place, in three competitions.</p>
+            </div>
+            <p class="stage__count"><span data-count="podiums">3</span> podiums</p>
           </header>
+          <!-- The three places on one podium, drawn from the board's projection
+               by scripts/draw-iso.py. The list carries the links; the drawing
+               answers the pointer. -->
+          <div class="podium-art">
+            <figure class="podium-art__stage" data-podium>
+              <svg class="podium-art__svg" viewBox="0 0 398.43 279.93" aria-hidden="true" focusable="false">
+                <g class="pd-plate">
+                  <polygon class="b-plate-s" points="111.89,273.93 392.43,148.22 392.43,142.48 111.89,268.2" />
+                  <polygon class="b-plate-s" points="6,196.19 111.89,273.93 111.89,268.2 6,190.46" />
+                  <polygon class="b-plate-t" points="111.89,268.2 392.43,142.48 286.53,64.74 6,190.46" />
+                </g>
+                <g class="u pd-step" data-place="3" data-target="trophy-ibalong">
+                  <polygon class="f-r" points="266.93,169.6 345.73,134.29 345.73,98.25 266.93,133.56" />
+                  <polygon class="f-l" points="210.29,128.02 266.93,169.6 266.93,133.56 210.29,91.98" />
+                  <polygon class="f-t" points="266.93,133.56 345.73,98.25 289.09,56.67 210.29,91.98" />
+                  <text class="pd-n" transform="matrix(0.79 -0.35 0.0000 0.82 306.33 133.93)">3</text>
+                </g>
+                <g class="u pd-step" data-place="1" data-target="trophy-nasa">
+                  <polygon class="f-r" points="188.13,204.92 266.93,169.6 266.93,94.24 188.13,129.56" />
+                  <polygon class="f-l" points="131.49,163.33 188.13,204.92 188.13,129.56 131.49,87.97" />
+                  <polygon class="f-t" points="188.13,129.56 266.93,94.24 210.29,52.66 131.49,87.97" />
+                  <text class="pd-n" transform="matrix(0.79 -0.35 0.0000 0.82 227.53 149.58)">1</text>
+                  <path class="mk-shadow pd-shadow" d="M213.64 79.95 L209.75 77.87 L204.93 76.58 L199.65 76.2 L194.43 76.79 L189.78 78.27 L186.15 80.5 L183.91 83.26 L183.26 86.29 L184.27 89.28 L186.85 91.95 L190.74 94.03 L195.56 95.32 L200.84 95.69 L206.06 95.11 L210.71 93.63 L214.34 91.4 L216.59 88.64 L217.24 85.61 L216.22 82.61 L213.64 79.95 Z" />
+                </g>
+                <g class="u pd-step" data-place="2" data-target="trophy-ai4ai">
+                  <polygon class="f-r" points="109.33,240.23 188.13,204.92 188.13,154.13 109.33,189.44" />
+                  <polygon class="f-l" points="52.69,198.65 109.33,240.23 109.33,189.44 52.69,147.86" />
+                  <polygon class="f-t" points="109.33,189.44 188.13,154.13 131.49,112.55 52.69,147.86" />
+                  <text class="pd-n" transform="matrix(0.79 -0.35 0.0000 0.82 148.73 197.18)">2</text>
+                </g>
+                <g class="pd-marker">
+                  <polygon class="mk-f m0" points="200.25,6 178.16,28.77 188.53,48.16" />
+                  <polygon class="mk-f m0" points="200.25,6 188.53,48.16 222.33,42.21" />
+                  <polygon class="mk-f m2" points="200.25,64.98 222.33,42.21 188.53,48.16" />
+                  <polygon class="mk-f m2" points="200.25,6 222.33,42.21 211.96,22.82" />
+                </g>
+              </svg>
+            </figure>
+            <ol class="podium-art__legend" aria-label="Podium finishes">
+              <li>
+                <a class="pod" href="#trophy-nasa" data-place="1">
+                  <span class="pod__place">1st</span>
+                  <span class="pod__name">Grand Champion</span>
+                  <span class="pod__event">NASA Space Apps Challenge Legazpi 2026</span>
+                </a>
+              </li>
+              <li>
+                <a class="pod" href="#trophy-ai4ai" data-place="2">
+                  <span class="pod__place">2nd</span>
+                  <span class="pod__name">1st Runner-Up</span>
+                  <span class="pod__event">AI4AI Fair Vibe Coding Competition 2026</span>
+                </a>
+              </li>
+              <li>
+                <a class="pod" href="#trophy-ibalong" data-place="3">
+                  <span class="pod__place">3rd</span>
+                  <span class="pod__name">3rd Place</span>
+                  <span class="pod__event">Ibalong Festival Hackathon 2026</span>
+                </a>
+              </li>
+            </ol>
+          </div>
           <ol class="trophies">
-            <li class="trophy trophy--featured">
+            <li class="trophy trophy--featured" id="trophy-nasa">
               <div class="plate">
                 <div class="carousel" data-carousel="achievements:nasa-space-apps-2026" data-alt="NASA Space Apps Challenge 2026 award card"></div>
               </div>
               <div class="trophy__body">
                 <h3 class="trophy__place"><svg class="podium podium--1" aria-hidden="true"><use href="#podium" /></svg>Grand Champion</h3>
+                <p class="level__kind"><span class="level__no">7-1</span>Hackathon</p>
                 <p class="trophy__event">NASA Space Apps Challenge 2026: Legazpi City</p>
                 <p class="trophy__for">for <a href="#work-pieces-of-home">Pieces of Home</a>, in the Abandoned but not Forgotten challenge</p>
                 <dl class="facts">
@@ -719,35 +1023,34 @@
                   </dd></div>
                   <div><dt>Where, when</dt><dd>Legazpi City, Albay · November 2026</dd></div>
                 </dl>
-                <p class="level__meta"><span class="level__no">7-1</span>Hackathon</p>
               </div>
             </li>
-            <li class="trophy">
+            <li class="trophy" id="trophy-ibalong">
               <div class="plate">
                 <div class="carousel" data-carousel="achievements:ibalong-2026" data-alt="Ibalong Festival Hackathon 2026 event photo"></div>
               </div>
               <div class="trophy__body">
                 <h3 class="trophy__place"><svg class="podium podium--3" aria-hidden="true"><use href="#podium" /></svg>3rd Place</h3>
+                <p class="level__kind"><span class="level__no">7-2</span>Hackathon</p>
                 <p class="trophy__event">Ibalong Festival Hackathon: Heroes of Innovation Challenge</p>
                 <p class="trophy__for">for <a href="#work-saro">SARO</a>, the unified geo-reporting and municipal emergency dispatch ecosystem</p>
                 <dl class="facts">
                   <div><dt>Where, when</dt><dd>Legazpi City, Albay · 2026</dd></div>
                 </dl>
-                <p class="level__meta"><span class="level__no">7-2</span>Hackathon</p>
               </div>
             </li>
-            <li class="trophy">
+            <li class="trophy" id="trophy-ai4ai">
               <div class="plate">
                 <div class="carousel" data-carousel="achievements:ai4ai-2026" data-alt="AI4AI Fair Vibe Coding Competition 2026 event photo"></div>
               </div>
               <div class="trophy__body">
                 <h3 class="trophy__place"><svg class="podium podium--2" aria-hidden="true"><use href="#podium" /></svg>1st Runner-Up</h3>
+                <p class="level__kind"><span class="level__no">7-3</span>Coding competition</p>
                 <p class="trophy__event">AI4AI Fair: Vibe Coding Competition</p>
                 <p class="trophy__for">for SafeTrack, an AI-powered rural development solution</p>
                 <dl class="facts">
                   <div><dt>Where, when</dt><dd>Polangui, Albay · 2026</dd></div>
                 </dl>
-                <p class="level__meta"><span class="level__no">7-3</span>Coding competition</p>
               </div>
             </li>
           </ol>
@@ -756,51 +1059,54 @@
         <!-- ============================================================ 08 Certificates -->
         <section class="stage wrap" id="certificates" aria-labelledby="certificates-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="certificates" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="certificates-title"><span class="stage__no">08</span>Certificates</h2>
-            <p class="stage__intro">Six collected so far. Select one to read it.</p>
+            <svg class="tile glyph" data-tile="certificates" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-certificates" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="certificates-title"><span class="stage__no">08</span>Certificates</h2>
+              <p class="stage__intro">Six collected so far. Select one to read it.</p>
+            </div>
+            <p class="stage__count"><span data-count="certificates">6</span> collected</p>
           </header>
-          <ol class="badges">
+          <ol class="certs">
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/certificates/nasa-space-apps-2026-galactic-problem-solver.jpg" width="1056" height="816" alt="Galactic Problem Solver certificate from the 2026 NASA Space Apps Challenge, presented to Adrian Kim P. De Guzman for outstanding participation, November 14 to 15, 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">Galactic Problem Solver</span><span class="badge__issuer">NASA Space Apps Challenge</span></span>
-                <span class="badge__year">2026</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/certificates/nasa-space-apps-2026-galactic-problem-solver.jpg" width="1056" height="816" alt="Galactic Problem Solver certificate from the 2026 NASA Space Apps Challenge, presented to Adrian Kim P. De Guzman for outstanding participation, November 14 to 15, 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">Galactic Problem Solver</span><span class="cert__issuer">NASA Space Apps Challenge</span></span>
+                <span class="cert__year">2026</span>
               </button>
             </li>
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/achievements/ibalong-cert.jpg" width="1200" height="852" alt="3rd Place certificate, Ibalong Festival Hackathon 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">3rd Place Certificate</span><span class="badge__issuer">Ibalong Festival Hackathon: Heroes of Innovation Challenge</span></span>
-                <span class="badge__year">2026</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/achievements/ibalong-cert.jpg" width="1200" height="852" alt="3rd Place certificate, Ibalong Festival Hackathon 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">3rd Place Certificate</span><span class="cert__issuer">Ibalong Festival Hackathon: Heroes of Innovation Challenge</span></span>
+                <span class="cert__year">2026</span>
               </button>
             </li>
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/achievements/ai4ai-cert.jpg" width="795" height="562" alt="1st Runner-Up certificate, AI4AI Fair Vibe Coding Competition 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">1st Runner-Up Certificate</span><span class="badge__issuer">AI4AI Fair: Vibe Coding Competition</span></span>
-                <span class="badge__year">2026</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/achievements/ai4ai-cert.jpg" width="795" height="562" alt="1st Runner-Up certificate, AI4AI Fair Vibe Coding Competition 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">1st Runner-Up Certificate</span><span class="cert__issuer">AI4AI Fair: Vibe Coding Competition</span></span>
+                <span class="cert__year">2026</span>
               </button>
             </li>
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/certificates/albay-ai-practical-applications.jpg" width="1200" height="876" alt="Practical Applications of AI for Daily Use certificate" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">Practical Applications of AI for Daily Use</span><span class="badge__issuer">Albay Institute for AI</span></span>
-                <span class="badge__year">2025</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/certificates/albay-ai-practical-applications.jpg" width="1200" height="876" alt="Practical Applications of AI for Daily Use certificate" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">Practical Applications of AI for Daily Use</span><span class="cert__issuer">Albay Institute for AI</span></span>
+                <span class="cert__year">2025</span>
               </button>
             </li>
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/certificates/cisco-data-analytics-essentials.jpg" width="1400" height="949" alt="Data Analytics Essentials certificate, Cisco Networking Academy through the DICT-ITU DTC Initiative, completed 30 March 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">Data Analytics Essentials</span><span class="badge__issuer">Cisco Networking Academy · DICT-ITU DTC Initiative</span></span>
-                <span class="badge__year">2026</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/certificates/cisco-data-analytics-essentials.jpg" width="1400" height="949" alt="Data Analytics Essentials certificate, Cisco Networking Academy through the DICT-ITU DTC Initiative, completed 30 March 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">Data Analytics Essentials</span><span class="cert__issuer">Cisco Networking Academy · DICT-ITU DTC Initiative</span></span>
+                <span class="cert__year">2026</span>
               </button>
             </li>
             <li>
-              <button class="badge" type="button" data-paper>
-                <span class="badge__img thumb"><img src="assets/images/certificates/cisco-data-science-essentials-python.jpg" width="1400" height="949" alt="Data Science Essentials with Python certificate, Cisco Networking Academy through the DICT-ITU DTC Initiative, completed 31 March 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
-                <span class="badge__body"><span class="badge__title">Data Science Essentials with Python</span><span class="badge__issuer">Cisco Networking Academy · DICT-ITU DTC Initiative</span></span>
-                <span class="badge__year">2026</span>
+              <button class="cert" type="button" data-paper>
+                <span class="cert__img thumb"><img src="assets/images/certificates/cisco-data-science-essentials-python.jpg" width="1400" height="949" alt="Data Science Essentials with Python certificate, Cisco Networking Academy through the DICT-ITU DTC Initiative, completed 31 March 2026" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('thumb--missing')" /><span class="thumb__ph" aria-hidden="true"></span></span>
+                <span class="cert__body"><span class="cert__title">Data Science Essentials with Python</span><span class="cert__issuer">Cisco Networking Academy · DICT-ITU DTC Initiative</span></span>
+                <span class="cert__year">2026</span>
               </button>
             </li>
             <!-- Held back until the badge images are ready: Cisco Networking
@@ -813,11 +1119,14 @@
         <!-- ============================================================ 09 Contact -->
         <section class="stage stage--final wrap" id="contact" aria-labelledby="contact-title">
           <header class="stage__head">
-            <svg class="tile" data-tile="contact" aria-hidden="true"><use href="#tile" /></svg>
-            <h2 class="stage__title" id="contact-title"><span class="stage__no">09</span>Contact</h2>
+            <svg class="tile glyph" data-tile="contact" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-contact" /></svg>
+            <div class="stage__heading">
+              <h2 class="stage__title" id="contact-title"><span class="stage__no">09</span>Contact</h2>
+            </div>
           </header>
           <div class="finale">
             <div class="finale__lead">
+              <svg class="tile glyph finale__flag is-explored" viewBox="0 0 30.07 36.54" aria-hidden="true"><use href="#blk-contact" /></svg>
               <p class="finale__text">Open to internships, freelance work and collaborations. Email is the fastest way to reach me.</p>
               <a class="finale__email" href="mailto:deguzmanadriankim@gmail.com">deguzmanadriankim<wbr />@gmail.com</a>
               <div class="finale__actions">

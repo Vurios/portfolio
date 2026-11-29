@@ -112,6 +112,27 @@ STAGES = [
 ]
 PROPS = {
     "top": {"nx": -0.22, "ny": -0.22, "ring": 0.25, "rx": 0.12, "ry": 0.12},
+    "about": {
+        "nx": -0.2,
+        "ny": -0.2,
+        "boxes": [
+            {"dx": 0.04, "dy": 0.16, "hx": 0.032, "hy": 0.04, "h": 0.13},
+            {"dx": 0.15, "dy": 0.16, "hx": 0.032, "hy": 0.04, "h": 0.13},
+            {"dx": 0.095, "dy": 0.16, "hx": 0.09, "hy": 0.055, "z": 0.13, "h": 0.15},
+            {"dx": 0.095, "dy": 0.16, "hx": 0.06, "hy": 0.06, "z": 0.28, "h": 0.11},
+        ],
+        "lift": 0.3,
+    },
+    "education": {
+        "nx": -0.22,
+        "ny": -0.22,
+        "boxes": [
+            {"dx": 0.1, "dy": 0.14, "hx": 0.1, "hy": 0.1, "h": 0.11},
+            {"dx": 0.1, "dy": 0.14, "hx": 0.21, "hy": 0.21, "z": 0.11, "h": 0.028},
+            {"dx": 0.1, "dy": 0.14, "hx": 0.03, "hy": 0.03, "z": 0.138, "h": 0.02},
+        ],
+        "lift": 0.14,
+    },
     "skills": {
         "nx": -0.17,
         "ny": -0.17,
@@ -137,6 +158,25 @@ PROPS = {
             {"dx": 0.06, "dy": 0.18, "hx": 0.1, "hy": 0.11, "h": 0.3},
             {"dx": 0.28, "dy": 0.18, "hx": 0.1, "hy": 0.11, "h": 0.12},
         ],
+    },
+    "internships": {
+        "nx": -0.2,
+        "ny": -0.24,
+        "boxes": [
+            {"dx": 0.12, "dy": 0.16, "hx": 0.2, "hy": 0.075, "h": 0.2},
+            {"dx": 0.12, "dy": 0.16, "hx": 0.07, "hy": 0.022, "z": 0.2, "h": 0.05},
+        ],
+        "lift": 0.2,
+    },
+    "organizations": {
+        "nx": -0.2,
+        "ny": -0.24,
+        "boxes": [
+            {"dx": -0.04, "dy": 0.2, "hx": 0.04, "hy": 0.04, "h": 0.32},
+            {"dx": 0.28, "dy": 0.2, "hx": 0.04, "hy": 0.04, "h": 0.32},
+            {"dx": 0.12, "dy": 0.2, "hx": 0.22, "hy": 0.055, "z": 0.32, "h": 0.06},
+        ],
+        "lift": 0.32,
     },
     "certificates": {"nx": -0.12, "ny": -0.2, "boxes": [{"dx": 0.06, "dy": 0.26, "hx": 0.27, "hy": 0.035, "h": 0.36}]},
     "contact": {"nx": -0.18, "ny": -0.18, "flag": {"dx": 0.2, "dy": 0.2, "h": 0.92}},
@@ -361,7 +401,8 @@ for i, (sid, no, x, y, size) in enumerate(STAGES):
 sid, no, x, y, size = STAGES[SELECTED]
 ground = 0.34 + SELECTED * 0.13
 mx, my = x + 0.1, y + 0.1
-mz = ground + 0.7
+# It floats clear of whatever stands on the block, as on the site
+mz = ground + 0.7 + PROPS.get(sid, {}).get("lift", 0.0)
 R_EQ, HH, SPIN = 0.23, 0.33, 0.5
 disc(mx, my, ground + 0.004, 0.186, SHADOW_ON_INK, 32)
 T, B = Vector((mx, my, mz + HH)), Vector((mx, my, mz - HH))

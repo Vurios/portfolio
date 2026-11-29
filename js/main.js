@@ -289,8 +289,7 @@
       h: e.h || 0,
       alt: e.alt || altBase + " " + (i + 1),
       pos: e.pos || "",
-      caption: e.caption || "",
-      chip: e.chip || ""
+      caption: e.caption || ""
     };
   }
 
@@ -356,7 +355,7 @@
         slide.appendChild(placeholder());
         slide.appendChild(img);
         if (it.type === "film") {
-          var play = el("button", "film__play" + (it.chip === "top" ? " film__play--top" : ""), { type: "button", "aria-label": "Play " + (it.caption || "film") + ": " + title });
+          var play = el("button", "film__play", { type: "button", "aria-label": "Play " + (it.caption || "film") + ": " + title });
           var chip = el("span", "film__chip", { "aria-hidden": "true" });
           var mark = el("span", "film__play-mark");
           mark.appendChild(iconSvg("i-play", "icon--fill"));
@@ -551,8 +550,8 @@
       var img = btn.querySelector("img");
       if (!img) return;
       var byPointer = false;
-      var named = btn.querySelector(".badge__title");
-      var issuer = btn.querySelector(".badge__issuer");
+      var named = btn.querySelector(".cert__title");
+      var issuer = btn.querySelector(".cert__issuer");
       var cap = btn.querySelector(".paper__cap");
       function missing() {
         return !!btn.querySelector(".thumb--missing") || (img.complete && img.naturalWidth === 0);
@@ -590,57 +589,6 @@
       });
     })(papers[pa]);
   }
-
-  // On a desk with a mouse, the certificate under the pointer is held up
-  // beside it at reading size
-  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-  var peek = null;
-  var peekImg = null;
-  var peekRaf = 0;
-  var peekAt = { x: 0, y: 0 };
-  function placePeek() {
-    peekRaf = 0;
-    if (!peek) return;
-    var w = peek.offsetWidth;
-    var hgt = peek.offsetHeight || w * 0.7;
-    var x = peekAt.x + 28;
-    if (x + w > window.innerWidth - 12) x = peekAt.x - w - 28;
-    var y = Math.max(68, Math.min(window.innerHeight - hgt - 12, peekAt.y - hgt / 2));
-    peek.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
-  }
-  function hidePeek() {
-    if (peek) peek.classList.remove("is-on");
-  }
-  var badges = document.querySelectorAll(".badge");
-  for (var bg = 0; bg < badges.length; bg++) {
-    (function (b) {
-      b.addEventListener("pointerenter", function (e) {
-        if (!fine.matches || e.pointerType !== "mouse" || b.disabled) return;
-        var img = b.querySelector("img");
-        if (!img) return;
-        if (!peek) {
-          peek = el("div", "peek", { "aria-hidden": "true" });
-          peekImg = el("img", null, { alt: "", decoding: "async" });
-          peek.appendChild(peekImg);
-          document.body.appendChild(peek);
-        }
-        peekImg.src = img.getAttribute("src");
-        peekAt.x = e.clientX;
-        peekAt.y = e.clientY;
-        placePeek();
-        peek.classList.add("is-on");
-      });
-      b.addEventListener("pointermove", function (e) {
-        if (!peek || !peek.classList.contains("is-on")) return;
-        peekAt.x = e.clientX;
-        peekAt.y = e.clientY;
-        if (!peekRaf) peekRaf = window.requestAnimationFrame(placePeek);
-      });
-      b.addEventListener("pointerleave", hidePeek);
-      b.addEventListener("click", hidePeek);
-    })(badges[bg]);
-  }
-  window.addEventListener("scroll", hidePeek, { passive: true });
 
   /* ------------------------------------------------------- day and night */
   // Night (dark) by default; the choice is kept under "theme".
@@ -852,6 +800,234 @@
       window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
     });
     updateTop();
+  }
+
+  /* ------------------------------------------------------------ the tallies */
+  // Every count on the page is recounted from the page itself, so adding a
+  // project or a certificate keeps the hero and the stage readouts true.
+  var counted = {
+    projects: document.querySelectorAll("#projects .level").length,
+    podiums: document.querySelectorAll("#achievements .trophy").length,
+    internships: document.querySelectorAll("#internships .log__entry").length,
+    organizations: document.querySelectorAll("#organizations .org").length,
+    certificates: document.querySelectorAll("#certificates .cert").length,
+    skills: document.querySelectorAll("#skills .slot").length
+  };
+  var countEls = document.querySelectorAll("[data-count]");
+  for (var ce = 0; ce < countEls.length; ce++) {
+    var n = counted[countEls[ce].getAttribute("data-count")];
+    if (n) countEls[ce].textContent = String(n);
+  }
+  var bagCounts = document.querySelectorAll("[data-bag-count]");
+  for (var bc = 0; bc < bagCounts.length; bc++) {
+    var bag = bagCounts[bc].closest(".bag");
+    var items = bag ? bag.querySelectorAll(".slot").length : 0;
+    if (items) bagCounts[bc].textContent = pad2(items);
+  }
+
+  /* ------------------------------------------------------- education track */
+  // The pin sits at today, between August 2021 and mid-2027
+  var track = document.querySelector(".track");
+  if (track) {
+    var t0 = new Date(2021, 7, 1).getTime();
+    var t1 = new Date(2027, 5, 30).getTime();
+    var at = Math.max(0, Math.min(1, (Date.now() - t0) / (t1 - t0)));
+    track.style.setProperty("--now", at.toFixed(4));
+    track.classList.add("is-live");
+  }
+
+  /* ---------------------------------------------- project media, held up */
+  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var tilters = document.querySelectorAll(".level .carousel");
+  for (var ti = 0; ti < tilters.length; ti++) {
+    (function (card) {
+      var raf = 0;
+      var last = null;
+      function apply() {
+        raf = 0;
+        if (!last) return;
+        var r = card.getBoundingClientRect();
+        var px = Math.max(0, Math.min(1, (last.x - r.left) / r.width));
+        var py = Math.max(0, Math.min(1, (last.y - r.top) / r.height));
+        card.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 4.5).toFixed(2) + "deg");
+        card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      }
+      function rest() {
+        last = null;
+        card.classList.remove("is-tilting");
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      }
+      card.addEventListener("pointermove", function (e) {
+        // Still for touch, reduced motion, and while a film is playing
+        if (e.pointerType !== "mouse" || !fineHover.matches || reduceMotion.matches || card.querySelector(".is-playing")) return rest();
+        last = { x: e.clientX, y: e.clientY };
+        card.classList.add("is-tilting");
+        if (!raf) raf = window.requestAnimationFrame(apply);
+      });
+      card.addEventListener("pointerleave", rest);
+    })(tilters[ti]);
+  }
+
+  /* ------------------------------------------------- the trail of levels */
+  // On wide screens the projects alternate sides; a dotted trail, like the
+  // board's, runs from each one down to the next and fills in as you scroll.
+  var levels = document.querySelector(".levels");
+  var projectsStage = levels && levels.closest(".stage");
+  if (levels && projectsStage) {
+    var NS = "http://www.w3.org/2000/svg";
+    var trail = document.createElementNS(NS, "svg");
+    trail.setAttribute("class", "levels__trail");
+    trail.setAttribute("aria-hidden", "true");
+    trail.setAttribute("focusable", "false");
+    projectsStage.insertBefore(trail, levels);
+    var wideTrail = window.matchMedia("(min-width: 960px)");
+    var trailDots = [];
+    var trailSize = "";
+
+    var layoutTrail = function () {
+      var box0 = projectsStage.getBoundingClientRect();
+      var key = Math.round(box0.width) + "x" + Math.round(box0.height) + (wideTrail.matches ? "w" : "n");
+      if (key === trailSize) return;
+      trailSize = key;
+      while (trail.firstChild) trail.removeChild(trail.firstChild);
+      trailDots = [];
+      if (!wideTrail.matches) return;
+      trail.setAttribute("viewBox", "0 0 " + Math.round(box0.width) + " " + Math.round(box0.height));
+      var lv = levels.querySelectorAll(".level");
+      for (var i = 0; i < lv.length - 1; i++) {
+        var pa = lv[i].querySelector(".plate");
+        var pb = lv[i + 1].querySelector(".plate");
+        if (!pa || !pb) continue;
+        var a = pa.getBoundingClientRect();
+        var b = pb.getBoundingClientRect();
+        var la = lv[i].getBoundingClientRect();
+        var lb = lv[i + 1].getBoundingClientRect();
+        var x0 = a.left + a.width / 2 - box0.left;
+        var y0 = a.bottom - box0.top + 16;
+        var x1 = b.left + b.width / 2 - box0.left;
+        var y1 = b.top - box0.top - 16;
+        var ym = (la.bottom + lb.top) / 2 - box0.top;
+        var dir = x1 > x0 ? 1 : -1;
+        var rr = Math.max(0, Math.min(36, Math.abs(x1 - x0) / 2, ym - y0, y1 - ym));
+        // Down, across, down, with rounded corners
+        var pts = [[x0, y0], [x0, ym - rr]];
+        for (var k = 1; k <= 8; k++) {
+          var q = (k / 8) * (Math.PI / 2);
+          pts.push([x0 + dir * rr * (1 - Math.cos(q)), ym - rr + rr * Math.sin(q)]);
+        }
+        pts.push([x1 - dir * rr, ym]);
+        for (var k2 = 1; k2 <= 8; k2++) {
+          var q2 = (k2 / 8) * (Math.PI / 2);
+          pts.push([x1 - dir * rr + dir * rr * Math.sin(q2), ym + rr * (1 - Math.cos(q2))]);
+        }
+        pts.push([x1, y1]);
+        // A dot every 15px along the way
+        var step = 15;
+        var carry = 0;
+        for (var j = 0; j < pts.length - 1; j++) {
+          var sx = pts[j][0];
+          var sy = pts[j][1];
+          var dx = pts[j + 1][0] - sx;
+          var dy = pts[j + 1][1] - sy;
+          var len = Math.sqrt(dx * dx + dy * dy);
+          var d = carry;
+          while (d <= len) {
+            var cx = sx + (dx * d) / (len || 1);
+            var cy = sy + (dy * d) / (len || 1);
+            var dot = document.createElementNS(NS, "circle");
+            dot.setAttribute("class", "lt-dot");
+            dot.setAttribute("cx", cx.toFixed(1));
+            dot.setAttribute("cy", cy.toFixed(1));
+            dot.setAttribute("r", "2.2");
+            trail.appendChild(dot);
+            trailDots.push({ el: dot, y: cy });
+            d += step;
+          }
+          carry = d - len;
+        }
+      }
+      fillTrail();
+    };
+    var fillTrail = function () {
+      if (!trailDots.length) return;
+      var top = projectsStage.getBoundingClientRect().top;
+      var line = window.innerHeight * 0.62 - top;
+      for (var i = 0; i < trailDots.length; i++) trailDots[i].el.classList.toggle("is-on", trailDots[i].y < line);
+    };
+    var trailTick = false;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (trailTick) return;
+        trailTick = true;
+        window.requestAnimationFrame(function () {
+          trailTick = false;
+          fillTrail();
+        });
+      },
+      { passive: true }
+    );
+    if ("ResizeObserver" in window) new ResizeObserver(layoutTrail).observe(projectsStage);
+    window.addEventListener("resize", layoutTrail);
+    window.addEventListener("load", function () {
+      trailSize = "";
+      layoutTrail();
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        trailSize = "";
+        layoutTrail();
+      });
+    }
+    layoutTrail();
+  }
+
+  /* ------------------------------------------------------------ the podium */
+  // The legend and the drawing answer each other: point at a place in either
+  // and that step rises; a step goes to its trophy like the legend link does.
+  var podium = document.querySelector("[data-podium]");
+  if (podium) {
+    var steps = podium.querySelectorAll(".pd-step");
+    var pods = document.querySelectorAll(".pod[data-place]");
+    var heat = function (place) {
+      for (var i = 0; i < steps.length; i++) steps[i].classList.toggle("is-hot", steps[i].getAttribute("data-place") === place);
+      for (var j = 0; j < pods.length; j++) pods[j].classList.toggle("is-hot", pods[j].getAttribute("data-place") === place);
+    };
+    for (var si = 0; si < steps.length; si++) {
+      (function (stepEl) {
+        var place = stepEl.getAttribute("data-place");
+        stepEl.addEventListener("pointerenter", function () {
+          heat(place);
+        });
+        stepEl.addEventListener("pointerleave", function () {
+          heat("");
+        });
+        stepEl.addEventListener("click", function () {
+          var target = document.getElementById(stepEl.getAttribute("data-target"));
+          if (target) target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+        });
+      })(steps[si]);
+    }
+    for (var pi = 0; pi < pods.length; pi++) {
+      (function (podEl) {
+        var place = podEl.getAttribute("data-place");
+        podEl.addEventListener("pointerenter", function () {
+          heat(place);
+        });
+        podEl.addEventListener("pointerleave", function () {
+          heat("");
+        });
+        podEl.addEventListener("focus", function () {
+          heat(place);
+        });
+        podEl.addEventListener("blur", function () {
+          heat("");
+        });
+      })(pods[pi]);
+    }
   }
 
   /* -------------------------------------------------------------- footer year */

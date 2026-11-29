@@ -26,7 +26,7 @@ Then visit <http://localhost:8000>.
 index.html            # the whole site
 css/styles.css        # tokens, layout, components, motion
 js/images.js          # the plate lists: images and films, one entry per project / achievement
-js/main.js            # plates, films, viewer, theme, pause menu, resume dialog, copy, certificate previews
+js/main.js            # plates, films, viewer, theme, pause menu, resume dialog, copy, tallies, year track, project tilt and trail, podium
 js/stages.js          # the stage-select board: 3D projection, marker, explored stages, HUD, minimap, toast
 js/kuro.js            # Kuro, the cat: oneko.js sprites/idle logic (MIT) with smooth movement, wander / follow / stay modes, petting, drag, speech bubble, favicon
 assets/
@@ -41,6 +41,7 @@ assets/
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
 scripts/
   render-og.py          # renders og.jpg in Blender (see below)
+  draw-iso.py           # draws the stage glyphs and the podium into index.html (see Design)
   make-phone-slide.mjs  # composes portrait phone screenshots into one landscape slide
 resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones
 DESIGN.md             # the design system: Stage select
@@ -83,7 +84,10 @@ Selecting a slide enlarges it in the viewer, with arrow keys, swipe and Esc.
 
 **Films** are slides too. List one first and the plate opens on its poster
 with a play chip; the film plays where it sits, and the project's "Watch"
-key starts it. Moving to another slide pauses it.
+key starts it. Moving to another slide pauses it. The play chip sits in the
+poster's bottom-left corner on every film, so pick a poster frame that leaves
+that corner clear (the DevTayo poster is the end card at 2:50.6, after the
+address types in and before the credits line appears).
 
 ```js
 {
@@ -94,7 +98,6 @@ key starts it. Moving to another slide pauses it.
   duration: "2:54",                                  // shown on the chip
   alt: "What the film shows.",
   caption: "Launch film · 2:54",
-  chip: "top",                                       // optional: chip in the top corner when the poster's foot carries text
   tracks: [                                          // optional WebVTT captions
     { src: "assets/films/devtayo-launch-film.en.vtt", srclang: "en", label: "English", default: true },
     { src: "assets/films/devtayo-launch-film.fil.vtt", srclang: "fil", label: "Taglish (as spoken)" }
@@ -147,10 +150,10 @@ single images referenced directly in `index.html`:
 | Data Analytics Essentials | `assets/images/certificates/cisco-data-analytics-essentials.jpg` |
 | Data Science Essentials with Python | `assets/images/certificates/cisco-data-science-essentials-python.jpg` |
 
-The six certificates are rows in one list: thumbnail, title, issuer, year. A
-row opens the same viewer once its file loads, so the certificate can be read;
-a missing one keeps its placeholder and stays inert. On desktop, resting the
-pointer on a row shows a larger preview.
+The six certificates are framed cards in one grid: the certificate whole,
+then title, issuer and year. A card opens the same viewer once its file loads,
+so the certificate can be read; a missing one keeps its placeholder and stays
+inert.
 
 **Sizing**: keep the full-resolution file in `assets/images/_originals/` and
 publish a resized progressive JPEG — under about 150 KB for a cover or card,
@@ -173,16 +176,24 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 ## Design
 
-The site plays as a quiet, monochrome level-select. Each section is a stage,
-00 Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a
-base plate, drawn in SVG by a small orthographic projection in
-[js/stages.js](js/stages.js).
+The site plays as a monochrome level-select. Each section is a stage, 00
+Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a
+base plate, each block carrying a prop for its stage, drawn in SVG by a small
+orthographic projection in [js/stages.js](js/stages.js).
 
 - **Turn and travel.** Drag the board to turn it, click a block to travel
   there, or use the arrow keys and Enter.
 - **The marker.** A marker hops to whichever stage you are reading.
-- **Explored stages.** Stages you have seen turn solid and count up in the
-  header.
+- **Explored stages.** Stages you have seen turn solid on the board, fill in
+  at the head of their section and count up in the header.
+- **Stage heads.** Each section opens with its own block, its number, a
+  one-line intro and a count of what it holds.
+- **Projects.** The five levels alternate sides, and a dotted trail runs from
+  one to the next, filling in as you scroll. With a mouse, a project's media
+  leans toward the pointer.
+- **Achievements.** The three placings stand on one 3D podium; pointing at a
+  place in the list lifts its step, and a step takes you to its trophy.
+- **Education.** The school years run along a track with a pin at today.
 - **Header and menu.** The header is a HUD with the current stage between
   previous and next keys. Esc opens a pause menu listing every stage.
 - **Minimap.** On desktop, a small copy of the board flashes in whenever you
@@ -190,12 +201,22 @@ base plate, drawn in SVG by a small orthographic projection in
 - **Phone header.** On phones, the header shows the stage you are in once the
   board has scrolled away.
 
+Every number in the hero's tally and the stage counts is recounted from the
+page by [js/main.js](js/main.js), so adding a project or a certificate keeps
+them true.
+
+The stage glyphs and the podium are static SVG cut from the same projection
+as the board by [scripts/draw-iso.py](scripts/draw-iso.py). After changing a
+prop in `js/stages.js`, mirror it in the script's `PROPS` (and in
+`scripts/render-og.py`) and run `python scripts/draw-iso.py` from the
+repository root; it rewrites both blocks in `index.html` in place.
+
 Explored stages are kept in `localStorage` (`kdg-stages`) between visits.
 "Reset explored stages" at the foot of the pause menu clears them.
 
-Every button is a key-cap that presses down. Type is small Geist, with Geist
-Mono for numbers, dates and key legends. Dark is the default and light is the
-alternative. The palette is monochrome; colour appears only inside
-photographs, films and official marks.
+Every button is a key-cap that presses down. Type is Geist at reading size,
+with Geist Mono for numbers, dates, places and key legends. Dark is the
+default and light is the alternative. The palette is monochrome; colour
+appears only inside photographs, films and official marks.
 
 The full system (tokens, type, components, rules) is in [DESIGN.md](DESIGN.md).

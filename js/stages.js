@@ -46,6 +46,29 @@
      number is printed on the top face, at (nx, ny). */
   var PROPS = {
     top: { nx: -0.22, ny: -0.22, ring: 0.25, rx: 0.12, ry: 0.12 },
+    // A small figure: the player
+    about: {
+      nx: -0.2,
+      ny: -0.2,
+      boxes: [
+        { dx: 0.04, dy: 0.16, hx: 0.032, hy: 0.04, h: 0.13 },
+        { dx: 0.15, dy: 0.16, hx: 0.032, hy: 0.04, h: 0.13 },
+        { dx: 0.095, dy: 0.16, hx: 0.09, hy: 0.055, z: 0.13, h: 0.15 },
+        { dx: 0.095, dy: 0.16, hx: 0.06, hy: 0.06, z: 0.28, h: 0.11 }
+      ],
+      lift: 0.3
+    },
+    // A mortarboard
+    education: {
+      nx: -0.22,
+      ny: -0.22,
+      boxes: [
+        { dx: 0.1, dy: 0.14, hx: 0.1, hy: 0.1, h: 0.11 },
+        { dx: 0.1, dy: 0.14, hx: 0.21, hy: 0.21, z: 0.11, h: 0.028 },
+        { dx: 0.1, dy: 0.14, hx: 0.03, hy: 0.03, z: 0.138, h: 0.02 }
+      ],
+      lift: 0.14
+    },
     skills: {
       nx: -0.17,
       ny: -0.17,
@@ -55,6 +78,27 @@
         { dx: -0.1, dy: 0.2, hx: 0.09, hy: 0.09, h: 0.12 }
       ],
       lift: 0.08
+    },
+    // A briefcase
+    internships: {
+      nx: -0.2,
+      ny: -0.24,
+      boxes: [
+        { dx: 0.12, dy: 0.16, hx: 0.2, hy: 0.075, h: 0.2 },
+        { dx: 0.12, dy: 0.16, hx: 0.07, hy: 0.022, z: 0.2, h: 0.05 }
+      ],
+      lift: 0.2
+    },
+    // A gate: two posts and a beam
+    organizations: {
+      nx: -0.2,
+      ny: -0.24,
+      boxes: [
+        { dx: -0.04, dy: 0.2, hx: 0.04, hy: 0.04, h: 0.32 },
+        { dx: 0.28, dy: 0.2, hx: 0.04, hy: 0.04, h: 0.32 },
+        { dx: 0.12, dy: 0.2, hx: 0.22, hy: 0.055, z: 0.32, h: 0.06 }
+      ],
+      lift: 0.32
     },
     projects: {
       nx: -0.28,
