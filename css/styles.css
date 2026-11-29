@@ -113,6 +113,28 @@
 :root[data-theme="light"] .section__title {
   color: rgb(var(--gray-600));
 }
+/* Light: chips and buttons are white objects on the gray page, not outlines
+   drawn on it */
+:root[data-theme="light"] .pill,
+:root[data-theme="light"] .social-btn,
+:root[data-theme="light"] .copy-btn,
+:root[data-theme="light"] .btn:not(.btn--primary) {
+  background: rgb(var(--surface));
+  box-shadow: 0 1px 1px rgb(15 18 25 / 0.04);
+}
+:root[data-theme="light"] .btn:not(.btn--primary):hover,
+:root[data-theme="light"] .social-btn:hover,
+:root[data-theme="light"] .copy-btn:hover {
+  background: rgb(var(--gray-50));
+}
+:root[data-theme="light"] .pill:hover {
+  background: rgb(var(--ink));
+}
+:root[data-theme="light"] .pill,
+:root[data-theme="light"] .social-btn,
+:root[data-theme="light"] .copy-btn {
+  color: rgb(var(--gray-600));
+}
 
 /* --------------------------------------------------------------------------
    Base
@@ -1218,9 +1240,19 @@ a.ext:hover::after {
 }
 .thumb.thumb--cert-lg img {
   z-index: 1;
-  /* The whole certificate, on the flat card surface. */
+  /* The whole certificate, mounted on a mat with a hairline edge, like a
+     framed print: a white document never melts into a light page. */
+  box-sizing: border-box;
+  padding: 6px;
   object-fit: contain;
-  background: rgb(var(--gray-100));
+  background: rgb(var(--surface-top));
+  border: 1px solid rgb(var(--gray-300));
+  box-shadow: var(--shadow-rest);
+  transition: box-shadow 300ms var(--ease-out), border-color 200ms ease;
+}
+.thumb.thumb--cert-lg img:hover {
+  border-color: rgb(var(--gray-400));
+  box-shadow: var(--shadow-hover);
 }
 .thumb.thumb--cert-lg .thumb__ph::after {
   font-size: 0.95rem;
@@ -2043,15 +2075,18 @@ body.is-lightboxed {
 .thumb--cert {
   /* All five scans measure between 1.37 and 1.42, so 7/5 leaves ~1% empty. */
   aspect-ratio: 7 / 5;
-  width: 4.5rem;
+  width: 4.75rem;
+  padding: 3px;
   border-radius: 8px;
-  border: 1px solid rgb(var(--gray-200));
-  background: rgb(var(--gray-100));
+  border: 1px solid rgb(var(--gray-300));
+  background: rgb(var(--surface-top));
+  box-shadow: var(--shadow-rest);
 }
 /* A certificate is a document: show all of it, never a crop. */
 .thumb--cert img {
   object-fit: contain;
-  background: rgb(var(--gray-100));
+  border-radius: 5px;
+  background: transparent;
 }
 .thumb--cert .thumb__ph::after {
   font-size: 0.75rem;
@@ -2234,6 +2269,142 @@ body.is-lightboxed {
 .kuro.is-ready .kuro__sprite {
   opacity: 1;
 }
+/* A soft halo so the black cat never vanishes into a dark page */
+.kuro__sprite {
+  filter: drop-shadow(0 0 5px var(--kuro-glow));
+}
+:root {
+  --kuro-glow: rgb(15 18 25 / 0.16);
+}
+:root[data-theme="dark"] {
+  --kuro-glow: rgb(255 255 255 / 0.22);
+}
+/* He can be picked up: the cursor says so */
+html.kuro-hover,
+html.kuro-hover * {
+  cursor: grab !important;
+}
+html.kuro-held,
+html.kuro-held * {
+  cursor: grabbing !important;
+}
+/* Name tag under him while the cursor rests on him */
+.kuro-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 39;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgb(var(--gray-300));
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  color: rgb(var(--gray-600));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.kuro-tag.is-on {
+  opacity: 1;
+}
+/* His tricks: the speech bubble's pixel frame, with a list of choices */
+.kuro-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 41;
+  display: grid;
+  min-width: 11.5rem;
+  padding: 0.3rem;
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+  border: 2px solid rgb(var(--bg));
+  box-shadow: 0 0 0 2px rgb(var(--ink)), 0 18px 36px -18px rgb(0 0 0 / 0.5);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  animation: kuro-pop 180ms var(--ease-out);
+}
+.kuro-menu[hidden] {
+  display: none;
+}
+.kuro-menu__head {
+  margin: 0;
+  padding: 0.3rem 0.55rem 0.4rem;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.kuro-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.35rem 0.55rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kuro-menu__item::before {
+  content: "\25B8"; /* a small right-pointing triangle */
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.kuro-menu__item:hover,
+.kuro-menu__item:focus-visible {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  outline: none;
+}
+.kuro-menu__item:hover::before,
+.kuro-menu__item:focus-visible::before {
+  opacity: 1;
+}
+@keyframes kuro-pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+/* His ball of yarn: pixel art in the ink colour, so it reads in both modes */
+.kuro-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 37;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: rgb(var(--ink));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1H2zM1 1h1v1H1zM3 1h2v1H3zM6 1h1v1H6zM0 2h2v1H0zM3 2h2v1H3zM6 2h2v1H6zM0 3h1v1H0zM2 3h4v1H2zM7 3h1v1H7zM0 4h2v1H0zM3 4h2v1H3zM6 4h2v1H6zM0 5h1v1H0zM2 5h4v1H2zM7 5h1v1H7zM1 6h2v1H1zM5 6h2v1H5zM2 7h4v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h4v1H2zM1 1h1v1H1zM3 1h2v1H3zM6 1h1v1H6zM0 2h2v1H0zM3 2h2v1H3zM6 2h2v1H6zM0 3h1v1H0zM2 3h4v1H2zM7 3h1v1H7zM0 4h2v1H0zM3 4h2v1H3zM6 4h2v1H6zM0 5h1v1H0zM2 5h4v1H2zM7 5h1v1H7zM1 6h2v1H1zM5 6h2v1H5zM2 7h4v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  cursor: grab;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.kuro-ball.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.kuro-ball:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .kuro-ball {
+    width: 18px;
+    height: 18px;
+  }
+}
 .kuro-bubble {
   position: absolute;
   top: 0;
@@ -2305,7 +2476,10 @@ body.is-lightboxed {
 @media print {
   .kuro,
   .kuro-bubble,
-  .kuro-heart {
+  .kuro-heart,
+  .kuro-tag,
+  .kuro-menu,
+  .kuro-ball {
     display: none;
   }
 }

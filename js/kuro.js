@@ -1,10 +1,13 @@
 /* Adrian Kim P. De Guzman — portfolio
    Kuro: a black cat who lives on the page. He sits on the page itself, so
-   he scrolls with it and stays where he was left. Three modes, one click
-   (or tap) each: wander (strolls to quiet spots on his own, never onto
-   text or links, never toward your cursor), follow (chases the cursor) and
-   stay (sits put). Dropping him after a drag also means "stay here". Rest
-   the cursor on him to pet him, fling it past him to startle him.
+   he scrolls with it. Clicking (tapping) him opens his tricks: a guided
+   tour of the page, a ball to play with, a nap, and his three ways of
+   being around: roam (strolls to quiet spots on his own, never onto text
+   or links, and catches up when you scroll away from him), follow (chases
+   the cursor) and stay (sits put). Dropping him after a drag also means
+   "stay here". Rest the cursor on him to pet him, fling it past him to
+   startle him. He comments on the section you are reading and on what you
+   do (play a film, switch the theme, copy the email).
 
    The idle / sleep / scratch behaviour and the sprite layout come from
    oneko.js by adryd (https://github.com/adryd325/oneko.js). Movement here
@@ -52,13 +55,16 @@
   var canFollow = !mobile && !reduceMotion; // following needs a hovering cursor
   var WANDER_SPEED = mobile ? 90 : 135; // px per second
   var FOLLOW_SPEED = 200;
+  var TOUR_SPEED = mobile ? 260 : 380;
+  var PLAY_SPEED = mobile ? 220 : 290;
+  var BALL_R = mobile ? 9 : 10;
   var HOLD_MS = 450; // press and hold this long: pick him up (mouse) or pet him (touch)
 
   // A click (tap) moves him on to the next mode
   var MODES = canFollow ? ["wander", "follow", "stay"] : ["wander", "stay"];
   var MODE_LINES = {
     wander: "Off exploring!",
-    follow: "Following! Click to stop.",
+    follow: "Following you!",
     stay: "I'll stay here."
   };
 
@@ -102,6 +108,22 @@
   bubble.setAttribute("aria-hidden", "true");
   document.body.appendChild(bubble);
 
+  // His tricks: a small menu that opens when you click (tap) him
+  var menu = document.createElement("div");
+  menu.className = "kuro-menu";
+  menu.setAttribute("role", "menu");
+  menu.setAttribute("aria-label", "Kuro's tricks");
+  menu.hidden = true;
+  document.body.appendChild(menu);
+
+  // A name tag under him while the cursor rests on him
+  var tag = document.createElement("div");
+  tag.className = "kuro-tag";
+  tag.setAttribute("aria-hidden", "true");
+  tag.textContent = "click \u00b7 drag \u00b7 pet";
+  document.body.appendChild(tag);
+
+  var root = document.documentElement;
   var topbar = document.querySelector(".topbar");
 
   /* ---------------------------------------------------------- state ---- */
@@ -134,6 +156,16 @@
   var press = null;
   var holdTimer = 0;
   var settling = false;
+  var base = mode; // roam / follow / stay: what he goes back to after a trick
+  var tour = null; // the guided tour, while it runs
+  var ball = null; // the ball, once he has one
+  var pounceTicks = 0;
+  var napUntil = 0;
+  var menuOpen = false;
+  var hovering = false;
+  var outSince = 0;
+  var lastScrollAt = 0;
+  var catchUps = 0;
 
   /* ------------------------------------------------------ geometry ---- */
   // He lives in page coordinates, so he scrolls with the page and stays
@@ -185,7 +217,7 @@
           py: Math.round(pos.y),
           vx: pos.x / pageW,
           vy: (pos.y - window.scrollY) / window.innerHeight,
-          mode: mode
+          mode: base
         })
       );
     } catch (e) {}
@@ -270,7 +302,20 @@
   function currentTarget() {
     if (mode === "follow" && cursor.x !== null) return clampTo(cursorPage(), pageBounds());
     if (mode === "wander") return wanderTarget;
+    if (mode === "tour" && tour) return tour.target;
+    if (mode === "play" && ball) return { x: ball.x, y: ball.y };
     return null;
+  }
+  function speedNow() {
+    if (mode === "follow") return FOLLOW_SPEED;
+    if (mode === "tour") return TOUR_SPEED;
+    if (mode === "play") return PLAY_SPEED;
+    return WANDER_SPEED;
+  }
+  function arriveNow() {
+    if (mode === "follow") return 24 * SCALE;
+    if (mode === "play") return 18;
+    return 4;
   }
   // A stroll to a quiet spot on screen: not on text, links or images, and
   // not near your cursor. Null when there is nowhere good right now.
@@ -314,7 +359,8 @@
     if (window.__themeTransitioning) return;
     ticks += 1;
     if (ticks % 10 === 0) measure();
-    if (held || settling || press) return;
+    if (held || settling || press || menuOpen) return;
+    var now = performance.now();
 
     if (alertTicks > 0) {
       alertTicks -= 1;
@@ -322,11 +368,43 @@
       setSprite("alert", 0);
       return;
     }
+    // Pounced on the ball: a quick scuffle, then he bats it away
+    if (pounceTicks > 0) {
+      pounceTicks -= 1;
+      moving = false;
+      setSprite("scratchSelf", 6 - pounceTicks);
+      if (pounceTicks === 0 && mode === "play" && ball) kuroKick();
+      return;
+    }
+    if (mode === "nap") {
+      moving = false;
+      if (now > napUntil) {
+        setMode(base);
+        say("Mrrp. Refreshed!", 2200);
+        setSprite("idle", 0);
+        return;
+      }
+      setSprite(ticks % 40 < 8 ? "tired" : "sleeping", Math.floor(ticks / 5));
+      return;
+    }
+    if (mode === "tour" && tour && tourTick(now)) return;
+    if (mode === "wander" && catchUp(now)) return;
 
-    var now = performance.now();
     var t = currentTarget();
     var dist = t ? Math.hypot(pos.x - t.x, pos.y - t.y) : 0;
-    var arrive = mode === "follow" ? 24 * SCALE : 4;
+    var arrive = arriveNow();
+
+    if (t && dist < arrive && mode === "play") {
+      moving = false;
+      pounceTicks = 6;
+      setSprite("alert", 0);
+      return;
+    }
+    if (t && dist < arrive && mode === "tour" && tour.state === "walking") {
+      tour.state = "talking";
+      tour.nextAt = now + 4600;
+      say(tour.line, 4300, true);
+    }
 
     if (!t || dist < arrive) {
       moving = false;
@@ -360,7 +438,7 @@
 
     resetIdleAnimation();
 
-    if (idleTime > 1) {
+    if (idleTime > 1 && mode !== "play" && mode !== "tour") {
       setSprite("alert", 0);
       // count down after being alerted before moving
       idleTime = Math.min(idleTime, 7);
@@ -373,7 +451,7 @@
 
   /* --------------------------------- smooth movement (every frame) ---- */
   function step(dt) {
-    if (!moving || held || settling || press || window.__themeTransitioning) return;
+    if (!moving || held || settling || press || menuOpen || window.__themeTransitioning) return;
     var t = currentTarget();
     if (!t) {
       moving = false;
@@ -381,8 +459,8 @@
     }
     var dx = t.x - pos.x, dy = t.y - pos.y;
     var dist = Math.hypot(dx, dy);
-    var speed = mode === "follow" ? FOLLOW_SPEED : WANDER_SPEED;
-    var arrive = mode === "follow" ? 24 * SCALE : 4;
+    var speed = speedNow();
+    var arrive = arriveNow();
     if (dist <= arrive) {
       moving = false;
       return;
@@ -405,18 +483,65 @@
   // Short lines, so the bubble stays one line on any screen
   var MESSAGES = [
     "Hi, I'm Kuro!",
-    "Welcome in!",
-    "Have a look around.",
-    "Check the projects!",
+    mobile ? "Tap me for tricks!" : "Click me for tricks!",
+    "Want a tour? Click me.",
     "Nice to meet you :)",
-    "Kim builds tech.",
     "Drag me anywhere!",
     mobile ? "Nice view from here." : "Pet me, I purr.",
-    "Certs? All real."
+    "Certs? All real.",
+    "I have a ball. Just saying."
   ];
   var msgIndex = 0;
   var bubbleUntil = 0;
   var nextChatter = performance.now() + 12000;
+
+  // What he says about each part of the page: on the tour, and when you
+  // reach that part on your own. Counts come from the page itself.
+  function count(sel) {
+    return document.querySelectorAll(sel).length;
+  }
+  var SECTION_LINES = {
+    about: function () {
+      return "This is Kim: BSIT at Bicol University Polangui.";
+    },
+    education: function () {
+      return "President's & Dean's Lister since 2023.";
+    },
+    skills: function () {
+      var n = count("#skills .pill");
+      return n ? n + " tools and skills, grouped by kind." : "Tools and skills, grouped by kind.";
+    },
+    internships: function () {
+      return "Newest first. Kim led a remote intern team.";
+    },
+    organizations: function () {
+      return "Kim leads DevTayo for BU students.";
+    },
+    projects: function () {
+      var n = count("#projects .project");
+      return (n ? n + " projects. " : "") + "The first two have films. Press play!";
+    },
+    achievements: function () {
+      return "Grand Champion, NASA Space Apps Legazpi!";
+    },
+    certificates: function () {
+      return "Click a certificate to read the whole thing.";
+    },
+    contact: function () {
+      return "Say hi to Kim! The email copies in one click.";
+    }
+  };
+  var saidAbout = {};
+  var nextSectionLineAt = 0;
+  function sectionInView() {
+    var mid = window.innerHeight * 0.45;
+    var secs = document.querySelectorAll("main section[id]");
+    for (var i = 0; i < secs.length; i++) {
+      var r = secs[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return secs[i].id;
+    }
+    return null;
+  }
 
   function coversText(x, top, bw, bh) {
     var pts = [
@@ -439,6 +564,7 @@
   // so the border is never cut off.
   function placeBubble() {
     var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var forced = bubble.classList.contains("is-forced");
     var margin = 6;
     var sx = window.scrollX, sy = window.scrollY;
     var x = Math.max(margin, Math.min(pageW - bw - margin, pos.x - bw / 2));
@@ -450,8 +576,8 @@
     if (now >= side.at) {
       side.at = now + 250;
       side.hidden = false;
-      side.below = above < top || coversText(x - sx, above - sy, bw, bh);
-      if (side.below && (below + bh > bottom || coversText(x - sx, below - sy, bw, bh))) {
+      side.below = above < top || (!forced && coversText(x - sx, above - sy, bw, bh));
+      if (!forced && side.below && (below + bh > bottom || coversText(x - sx, below - sy, bw, bh))) {
         // neither side is clear of text: stay above if it fits at all
         side.below = above < top;
         side.hidden = side.below;
@@ -466,8 +592,10 @@
     bubble.style.setProperty("--tail-x", Math.max(10, Math.min(bw - 10, pos.x - x)) + "px");
     bubble.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(side.below ? below : above) + "px, 0)";
   }
-  function say(text, ms) {
+  // forced: a line you asked for (the tour, a trick) shows even over text
+  function say(text, ms, forced) {
     bubble.textContent = text;
+    bubble.classList.toggle("is-forced", !!forced);
     bubbleUntil = performance.now() + (ms || 3000);
     side.at = 0;
     placeBubble();
@@ -477,9 +605,21 @@
     bubble.classList.remove("is-on");
   }
   // A new line every 12-20s while he sits idle on screen
+  // The part of the page you have just reached gets a line of its own (once
+  // each, a few seconds apart); otherwise a new line every 12-20s
   function maybeChatter() {
+    if (mode === "tour" || mode === "play" || mode === "nap") return;
     var now = performance.now();
-    if (now < nextChatter || bubbleUntil || !inView()) return;
+    if (bubbleUntil || !inView()) return;
+    var id = sectionInView();
+    if (id && SECTION_LINES[id] && !saidAbout[id] && now > nextSectionLineAt) {
+      saidAbout[id] = true;
+      nextSectionLineAt = now + 7000;
+      nextChatter = now + 12000 + Math.random() * 8000;
+      say(SECTION_LINES[id](), 3600);
+      return;
+    }
+    if (now < nextChatter) return;
     say(MESSAGES[msgIndex++ % MESSAGES.length]);
     nextChatter = now + 12000 + Math.random() * 8000;
   }
@@ -541,8 +681,22 @@
   }
 
   /* ------------------------------------------------- petting ---- */
+  function checkHover() {
+    var over = !mobile && !held && cursor.x !== null && overKuro(cursor.x, cursor.y);
+    if (over !== hovering) {
+      hovering = over;
+      root.classList.toggle("kuro-hover", over);
+    }
+    var show = over && !menuOpen && !bubbleUntil;
+    tag.classList.toggle("is-on", show);
+    if (show) {
+      var tw = tag.offsetWidth;
+      var x = Math.max(6, Math.min(pageW - tw - 6, pos.x - tw / 2));
+      tag.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(pos.y + HALF + 6) + "px, 0)";
+    }
+  }
   function checkPetting(dt) {
-    if (mobile || held || press || moving || cursor.x === null) {
+    if (mobile || held || press || moving || menuOpen || mode === "nap" || cursor.x === null) {
       hoverMs = 0;
       return;
     }
@@ -589,6 +743,10 @@
   }
 
   function setMode(next) {
+    if (next === "wander" || next === "follow" || next === "stay") {
+      base = next;
+      clearTricks();
+    }
     mode = next;
     wanderTarget = null;
     // "Off exploring!": he sets off right after saying so
@@ -597,13 +755,324 @@
     moving = false;
     save();
   }
+  // A click (tap) opens his tricks; on a napping cat it wakes him
   function onTap() {
-    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
-    say(MODE_LINES[mode], 2600);
     resetIdleAnimation();
     petTicks = 0;
-    alertTicks = 4;
+    if (menuOpen) {
+      closeMenu();
+      return;
+    }
+    if (mode === "nap") {
+      setMode(base);
+      say("I'm up! I'm up!", 2000);
+      alertTicks = 4;
+      setSprite("alert", 0);
+      return;
+    }
+    alertTicks = 2;
     setSprite("alert", 0);
+    openMenu();
+  }
+
+  /* ------------------------------------------------- tricks menu ---- */
+  function menuItems() {
+    var items = [];
+    if (mode === "tour") items.push(["end the tour", function () { endTour("Okay, explore on your own!"); }]);
+    else items.push(["show me around", startTour]);
+    if (mode === "play") items.push(["stop playing", function () { endPlay("Good game!"); }]);
+    else items.push(["play ball", startPlay]);
+    if (canFollow && (base !== "follow" || mode !== "follow")) {
+      items.push(["follow me", function () { setMode("follow"); say(MODE_LINES.follow, 2400); }]);
+    }
+    if (base !== "wander" || mode !== "wander") {
+      items.push(["roam around", function () { setMode("wander"); say(MODE_LINES.wander, 2200); }]);
+    }
+    if (base !== "stay" || mode !== "stay") {
+      items.push(["stay here", function () { setMode("stay"); say(MODE_LINES.stay, 2200); }]);
+    }
+    items.push(["take a nap", startNap]);
+    return items;
+  }
+  function openMenu() {
+    menu.textContent = "";
+    var head = document.createElement("p");
+    head.className = "kuro-menu__head";
+    head.textContent = "kuro's tricks";
+    menu.appendChild(head);
+    menuItems().forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kuro-menu__item";
+      b.setAttribute("role", "menuitem");
+      b.textContent = it[0];
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeMenu();
+        it[1]();
+      });
+      menu.appendChild(b);
+    });
+    hideBubble();
+    moving = false;
+    menuOpen = true;
+    menu.hidden = false;
+    placeMenu();
+    var first = menu.querySelector("button");
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeMenu() {
+    if (!menuOpen) return;
+    menuOpen = false;
+    menu.hidden = true;
+    if (menu.contains(document.activeElement)) document.activeElement.blur();
+  }
+  // Above him; below him when there is no room above
+  function placeMenu() {
+    var mw = menu.offsetWidth, mh = menu.offsetHeight, m = 6;
+    var x = Math.max(m, Math.min(pageW - mw - m, pos.x - mw / 2));
+    var y = pos.y - HALF - mh - 10;
+    if (y < window.scrollY + topInset() + m) y = Math.min(pos.y + HALF + 10, window.scrollY + window.innerHeight - mh - m);
+    menu.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0)";
+  }
+  menu.addEventListener("keydown", function (e) {
+    var items = Array.prototype.slice.call(menu.querySelectorAll("button"));
+    var at = items.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      var step = e.key === "ArrowDown" ? 1 : -1;
+      items[(at + step + items.length) % items.length].focus();
+    }
+  });
+  document.addEventListener(
+    "pointerdown",
+    function (e) {
+      if (menuOpen && !menu.contains(e.target) && !overKuro(e.clientX, e.clientY)) closeMenu();
+    },
+    { capture: true }
+  );
+
+  // He pops in at the left edge of the content (beside the sidebar on
+  // desktop, the screen edge on phones) with a quick fade, so a long trip
+  // never drags him across the navigation
+  var sidebar = document.querySelector(".sidebar");
+  function enterAt(y) {
+    var sr = sidebar && sidebar.getBoundingClientRect();
+    var x = sr && sr.width > 0 && sr.right > 0 ? sr.right + window.scrollX + HALF + 8 : HALF + 4;
+    pos = { x: x, y: y };
+    place();
+    el.classList.remove("is-ready");
+    void el.offsetWidth; // restart the fade-in
+    el.classList.add("is-ready");
+  }
+
+  function clearTricks() {
+    tour = null;
+    pounceTicks = 0;
+    if (ball) ball.el.classList.remove("is-on");
+  }
+
+  /* -------------------------------------------------- the tour ---- */
+  // He walks you through the page: each part scrolls into view, he runs to
+  // its heading and says what is there. Scrolling yourself ends it.
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+  function startTour() {
+    var stops = [];
+    var secs = document.querySelectorAll("main section[id]");
+    for (var i = 0; i < secs.length; i++) if (SECTION_LINES[secs[i].id]) stops.push(secs[i]);
+    if (!stops.length) return;
+    clearTricks();
+    tour = { stops: stops, i: -1, target: null, state: "talking", nextAt: performance.now() + 2000, line: "" };
+    mode = "tour";
+    wanderTarget = null;
+    moving = false;
+    idleTime = 0;
+    say("Follow me! Scroll any time to stop.", 2000, true);
+  }
+  function tourTick(now) {
+    if (tour.state === "talking" && now > tour.nextAt) {
+      tour.i += 1;
+      if (tour.i >= tour.stops.length) {
+        endTour("That's the tour! Say hi to Kim.");
+        return true;
+      }
+      var sec = tour.stops[tour.i];
+      hideBubble();
+      tour.state = "scrolling";
+      tour.target = null;
+      tour.line = pad2(tour.i + 1) + "/" + pad2(tour.stops.length) + "  " + SECTION_LINES[sec.id]();
+      tour.nextAt = now + 950;
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    }
+    if (tour.state === "scrolling") {
+      moving = false;
+      setSprite("idle", 0);
+      if (now < tour.nextAt) return true;
+      tour.target = tourSpot(tour.stops[tour.i]);
+      // Too far to walk: he pops in at the edge of the content and dashes over
+      if (!inView() || Math.hypot(pos.x - tour.target.x, pos.y - tour.target.y) > 700) enterAt(tour.target.y);
+      tour.state = "walking";
+      idleTime = 0;
+      return false;
+    }
+    return false;
+  }
+  // Sitting on the section's heading row, between the title and its note
+  function tourSpot(sec) {
+    var head = sec.querySelector(".section__head") || sec;
+    var r = head.getBoundingClientRect();
+    var x = r.left + r.width * (mobile ? 0.74 : 0.58) + window.scrollX;
+    var y = r.bottom - HALF + 6 + window.scrollY;
+    return clampTo({ x: x, y: y }, viewBounds());
+  }
+  function endTour(line) {
+    if (mode !== "tour") return;
+    tour = null;
+    setMode(base);
+    if (line) say(line, 2600, true);
+  }
+  // Your own scrolling (wheel, touch, keys, the nav) takes over from the tour
+  function userScrolled() {
+    if (mode === "tour" && !press && !held) endTour("Okay, explore on your own!");
+  }
+
+  /* -------------------------------------------------- the ball ---- */
+  // A ball of yarn: click (tap) it to throw it, he chases it down, pounces
+  // and bats it back. He loses interest 30 seconds after your last throw.
+  function startPlay() {
+    clearTricks();
+    if (!ball) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kuro-ball";
+      b.setAttribute("aria-label", "Throw Kuro's ball");
+      document.body.appendChild(b);
+      ball = { el: b, x: 0, y: 0, vx: 0, vy: 0, angle: 0, until: 0 };
+      b.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        throwBall(e.clientX + window.scrollX, e.clientY + window.scrollY);
+      });
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.detail === 0) throwBall(null, null); // from the keyboard
+      });
+    }
+    var v = viewBounds();
+    var dir = pos.x < (v.x0 + v.x1) / 2 ? 1 : -1;
+    ball.x = Math.max(v.x0, Math.min(v.x1, pos.x + dir * 150));
+    ball.y = Math.max(v.y0, Math.min(v.y1, pos.y + HALF * 0.5));
+    ball.vx = dir * 160;
+    ball.vy = -30;
+    ball.until = performance.now() + 30000;
+    ball.el.classList.add("is-on");
+    placeBall();
+    mode = "play";
+    wanderTarget = null;
+    moving = false;
+    idleTime = 0;
+    say(mobile ? "Tap the ball to throw it!" : "Click the ball to throw it!", 3000, true);
+  }
+  function kick(dx, dy, power) {
+    var d = Math.hypot(dx, dy) || 1;
+    ball.vx = (dx / d) * power;
+    ball.vy = (dy / d) * power;
+  }
+  // You throw: away from where you hit it, with a little spin of chance
+  function throwBall(px, py) {
+    if (!ball) return;
+    var a = Math.random() * Math.PI * 2;
+    var dx = px === null ? Math.cos(a) : ball.x - px + Math.cos(a) * 6;
+    var dy = px === null ? Math.sin(a) : ball.y - py + Math.sin(a) * 6;
+    kick(dx, dy, 950 + Math.random() * 350);
+    ball.until = performance.now() + 30000;
+    if (mode !== "play") {
+      mode = "play";
+      wanderTarget = null;
+    }
+    pounceTicks = 0;
+    alertTicks = 2; // ears up, then off he goes
+    idleTime = 0;
+  }
+  // He bats it toward somewhere open on screen
+  var KICK_LINES = ["Got it!", "Mine!", "Again! Again!", "Pounce!"];
+  function kuroKick() {
+    var v = viewBounds();
+    var tx = v.x0 + (v.x1 - v.x0) * (0.2 + Math.random() * 0.6);
+    var ty = v.y0 + (v.y1 - v.y0) * (0.2 + Math.random() * 0.6);
+    kick(tx - ball.x, ty - ball.y, 420 + Math.random() * 280);
+    if (Math.random() < 0.35) say(KICK_LINES[Math.floor(Math.random() * KICK_LINES.length)], 1300, true);
+  }
+  function stepBall(dt) {
+    if (!ball || !ball.el.classList.contains("is-on")) return;
+    var k = Math.exp(-1.7 * dt);
+    ball.vx *= k;
+    ball.vy *= k;
+    if (Math.hypot(ball.vx, ball.vy) < 10) ball.vx = ball.vy = 0;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+    // it stays on screen: walls bounce it back, and it rides along as you scroll
+    var x0 = BALL_R + 2, x1 = pageW - BALL_R - 2;
+    var y0 = window.scrollY + topInset() + BALL_R + 2, y1 = window.scrollY + window.innerHeight - BALL_R - 2;
+    if (ball.x < x0) { ball.x = x0; ball.vx = Math.abs(ball.vx) * 0.7; }
+    if (ball.x > x1) { ball.x = x1; ball.vx = -Math.abs(ball.vx) * 0.7; }
+    if (ball.y < y0) { ball.y = y0; ball.vy = Math.abs(ball.vy) * 0.7; }
+    if (ball.y > y1) { ball.y = y1; ball.vy = -Math.abs(ball.vy) * 0.7; }
+    ball.angle += ((ball.vx >= 0 ? 1 : -1) * Math.hypot(ball.vx, ball.vy) * dt) / BALL_R;
+    placeBall();
+    if (mode === "play" && performance.now() > ball.until) endPlay("Phew. That was fun!");
+  }
+  function placeBall() {
+    ball.el.style.transform =
+      "translate3d(" + Math.round(ball.x - BALL_R) + "px, " + Math.round(ball.y - BALL_R) + "px, 0) rotate(" + ball.angle.toFixed(2) + "rad)";
+  }
+  function endPlay(line) {
+    if (ball) ball.el.classList.remove("is-on");
+    if (mode === "play") setMode(base);
+    if (line) say(line, 2400, true);
+  }
+
+  /* --------------------------------------------------- the nap ---- */
+  function startNap() {
+    clearTricks();
+    mode = "nap";
+    napUntil = performance.now() + 15000;
+    wanderTarget = null;
+    moving = false;
+    resetIdleAnimation();
+    say(mobile ? "Zzz... (tap to wake me)" : "Zzz... (click to wake me)", 2600, true);
+  }
+
+  /* ------------------------------------------------ catching up ---- */
+  // Roaming, he never gets left behind: a couple of seconds after you have
+  // scrolled away from him, he runs in from the edge of the screen
+  var CATCH_LINES = ["Wait for me!", "Found you!", "Coming!", "Don't leave me behind!"];
+  function catchUp(now) {
+    if (inView()) {
+      outSince = 0;
+      return false;
+    }
+    if (!outSince) outSince = now;
+    if (now - outSince < 2200 || now - lastScrollAt < 700) return false;
+    outSince = 0;
+    var v = viewBounds();
+    enterAt(v.y0 + (v.y1 - v.y0) * (0.3 + Math.random() * 0.5));
+    var spot = null;
+    for (var i = 0; i < 4 && !spot; i++) spot = pickWander();
+    wanderTarget = spot || { x: HALF + 60 + Math.random() * 140, y: pos.y };
+    idleTime = 0;
+    resetIdleAnimation();
+    petTicks = 0;
+    catchUps += 1;
+    if (catchUps <= 2 || Math.random() < 0.3) say(CATCH_LINES[(catchUps - 1) % CATCH_LINES.length], 1800);
+    return false;
   }
 
   if (!reduceMotion) {
@@ -727,6 +1196,8 @@
     resetIdleAnimation();
     petTicks = 0;
     hideBubble();
+    closeMenu();
+    root.classList.add("kuro-held");
     setSprite("scratchWallN", 0); // upright, paws up: dangling
     window.requestAnimationFrame(heldLoop);
   }
@@ -755,6 +1226,7 @@
   // Wherever you put him down, he stays
   function drop() {
     held = null;
+    root.classList.remove("kuro-held");
     settling = true;
     stretch.vsx = stretch.vsy = stretch.vskew = 0;
     idleTime = 0;
@@ -930,12 +1402,60 @@
   // He sits and says hello, then explains how to play with him, then
   // goes about his day
   var INTRO = canFollow
-    ? ["Hi, I'm Kuro!", "Click me to follow you. Drag me anywhere!", "Rest your cursor on me and I'll purr."]
-    : ["Hi, I'm Kuro!", "Tap me to make me stay. Drag me anywhere!", "Hold me and I'll purr."];
+    ? ["Hi, I'm Kuro!", "Click me for tricks: a tour, a ball, a nap.", "Drag me anywhere. Rest your cursor on me to pet me."]
+    : ["Hi, I'm Kuro!", "Tap me for tricks: a tour, a ball, a nap.", "Hold me and I'll purr."];
+
+  // Reactions to what you do on the page, when he can see you do it
+  function react(line, ms) {
+    if (held || press || menuOpen || mode === "tour" || mode === "nap" || !inView()) return;
+    say(line, ms || 2600);
+  }
+  document.addEventListener(
+    "play",
+    function (e) {
+      if (e.target && e.target.tagName === "VIDEO") react("Popcorn time! Enjoy the film.", 2800);
+    },
+    true
+  );
+  document.addEventListener(
+    "click",
+    function (e) {
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest("[data-theme-toggle]")) {
+        window.setTimeout(function () {
+          react(root.getAttribute("data-theme") === "light" ? "Lights on! I can see you." : "Lights off. Cozy.", 2400);
+        }, 1300);
+      } else if (t.closest("[data-copy]")) {
+        react("Copied! Kim's inbox awaits.", 2400);
+      } else if (t.closest("[data-resume-open]")) {
+        react("Good call. Take your time.", 2400);
+      } else if (t.closest(".nav-link, a[href^='#']")) {
+        userScrolled();
+      }
+    },
+    true
+  );
+  window.addEventListener(
+    "scroll",
+    function () {
+      lastScrollAt = performance.now();
+      if (menuOpen) placeMenu();
+    },
+    { passive: true }
+  );
+  ["wheel", "touchmove"].forEach(function (type) {
+    window.addEventListener(type, userScrolled, { passive: true });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) && !menu.contains(e.target)) userScrolled();
+    if (e.key === "Escape") closeMenu();
+  });
   msgIndex = 1;
   INTRO.forEach(function (line, i) {
     window.setTimeout(function () {
-      if (!held && !press && inView()) say(line, 3400);
+      // the welcome never talks over a trick you started
+      if (!held && !press && !menuOpen && mode === base && inView()) say(line, 3400);
     }, 700 + i * 4000);
   });
   nextChatter = performance.now() + 700 + INTRO.length * 4000 + 9000;
@@ -957,6 +1477,8 @@
       tick();
     }
     step(dt);
+    stepBall(dt);
+    checkHover();
     checkPetting(dt);
     if (bubbleUntil) {
       if (now > bubbleUntil) hideBubble();
