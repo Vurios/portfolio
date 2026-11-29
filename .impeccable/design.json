@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29",
-  "title": "Design System: Adrian Kim P. De Guzman — Stage select",
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Adrian Kim P. De Guzman — KIM, Nº 01",
   "extensions": {
     "colorMeta": {
       "ground-night": {
@@ -10,12 +10,12 @@
         "canonical": "rgb(12 12 15)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
@@ -25,207 +25,162 @@
         "canonical": "rgb(244 244 245)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
-      "key-night": {
+      "stock-night": {
         "role": "neutral",
-        "displayName": "Key Face, night",
-        "canonical": "rgb(22 22 26)",
+        "displayName": "Stock, night (--gray-50)",
+        "canonical": "rgb(24 24 27)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
+          "#f4f4f5"
+        ]
+      },
+      "stock-deep-night": {
+        "role": "neutral",
+        "displayName": "Deep stock, night (--gray-100)",
+        "canonical": "rgb(30 30 34)",
+        "tonalRamp": [
+          "#0c0c0f",
+          "#1e1e22",
+          "#2a2a30",
+          "#3a3a42",
+          "#8a8a92",
+          "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
       "rule-night": {
         "role": "neutral",
-        "displayName": "Rule, night",
+        "displayName": "Rule, night (--gray-200)",
         "canonical": "rgb(42 42 48)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
       "outline-night": {
         "role": "neutral",
-        "displayName": "Outline, night",
+        "displayName": "Outline, night (--gray-300)",
         "canonical": "rgb(58 58 66)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
       "decor-night": {
         "role": "neutral",
-        "displayName": "Decor Gray, night",
+        "displayName": "Decor, night (--gray-400)",
         "canonical": "rgb(138 138 146)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
       "label-night": {
         "role": "neutral",
-        "displayName": "Label Gray, night",
+        "displayName": "Label, night (--gray-500)",
         "canonical": "rgb(160 160 168)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
+          "#f4f4f5"
+        ]
+      },
+      "secondary-night": {
+        "role": "neutral",
+        "displayName": "Secondary, night (--gray-600)",
+        "canonical": "rgb(184 184 190)",
+        "tonalRamp": [
+          "#0c0c0f",
+          "#1e1e22",
+          "#2a2a30",
+          "#3a3a42",
+          "#8a8a92",
+          "#b8b8be",
+          "#dedee2",
+          "#f4f4f5"
+        ]
+      },
+      "text-soft-night": {
+        "role": "neutral",
+        "displayName": "Soft text, night (--gray-700)",
+        "canonical": "rgb(204 204 210)",
+        "tonalRamp": [
+          "#0c0c0f",
+          "#1e1e22",
+          "#2a2a30",
+          "#3a3a42",
+          "#8a8a92",
+          "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
       "text-night": {
         "role": "neutral",
-        "displayName": "Text Gray, night",
-        "canonical": "rgb(184 184 190)",
+        "displayName": "Text, night (--gray-800)",
+        "canonical": "rgb(222 222 226)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
-      "block-top-night": {
+      "paper-night": {
         "role": "neutral",
-        "displayName": "Block Top, night",
-        "canonical": "rgb(36 36 42)",
+        "displayName": "Paper, night",
+        "canonical": "rgb(22 22 26)",
         "tonalRamp": [
           "#0c0c0f",
-          "#16161a",
+          "#1e1e22",
           "#2a2a30",
           "#3a3a42",
           "#8a8a92",
-          "#a0a0a8",
           "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "block-left-night": {
-        "role": "neutral",
-        "displayName": "Block Left, night",
-        "canonical": "rgb(25 25 30)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "block-right-night": {
-        "role": "neutral",
-        "displayName": "Block Right, night",
-        "canonical": "rgb(17 17 21)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "ghost-top-night": {
-        "role": "neutral",
-        "displayName": "Ghost Top, night",
-        "canonical": "rgb(21 21 25)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "ghost-side-night": {
-        "role": "neutral",
-        "displayName": "Ghost Side, night",
-        "canonical": "rgb(15 15 18)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "plate-top-night": {
-        "role": "neutral",
-        "displayName": "Plate Top, night",
-        "canonical": "rgb(19 19 23)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
-          "#f4f4f5"
-        ]
-      },
-      "plate-side-night": {
-        "role": "neutral",
-        "displayName": "Plate Side, night",
-        "canonical": "rgb(14 14 17)",
-        "tonalRamp": [
-          "#0c0c0f",
-          "#16161a",
-          "#2a2a30",
-          "#3a3a42",
-          "#8a8a92",
-          "#a0a0a8",
-          "#b8b8be",
+          "#dedee2",
           "#f4f4f5"
         ]
       },
@@ -240,7 +195,7 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
@@ -255,14 +210,14 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
-      "key-day": {
+      "stock-day": {
         "role": "neutral",
-        "displayName": "Key Face, day",
-        "canonical": "rgb(250 250 248)",
+        "displayName": "Stock, day (--gray-50)",
+        "canonical": "rgb(234 234 231)",
         "tonalRamp": [
           "#0a0a0a",
           "#222222",
@@ -270,13 +225,28 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
+          "#f0f0ed"
+        ]
+      },
+      "stock-deep-day": {
+        "role": "neutral",
+        "displayName": "Deep stock, day (--gray-100)",
+        "canonical": "rgb(228 228 224)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#222222",
+          "#444444",
+          "#5e5e5e",
+          "#808080",
+          "#c4c4c0",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
       "rule-day": {
         "role": "neutral",
-        "displayName": "Rule, day",
+        "displayName": "Rule, day (--gray-200)",
         "canonical": "rgb(215 215 211)",
         "tonalRamp": [
           "#0a0a0a",
@@ -285,13 +255,13 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
       "outline-day": {
         "role": "neutral",
-        "displayName": "Outline, day",
+        "displayName": "Outline, day (--gray-300)",
         "canonical": "rgb(196 196 192)",
         "tonalRamp": [
           "#0a0a0a",
@@ -300,13 +270,13 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
       "decor-day": {
         "role": "neutral",
-        "displayName": "Decor Gray, day",
+        "displayName": "Decor, day (--gray-400)",
         "canonical": "rgb(128 128 128)",
         "tonalRamp": [
           "#0a0a0a",
@@ -315,13 +285,13 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
       "label-day": {
         "role": "neutral",
-        "displayName": "Label Gray, day",
+        "displayName": "Label, day (--gray-500)",
         "canonical": "rgb(94 94 94)",
         "tonalRamp": [
           "#0a0a0a",
@@ -330,13 +300,13 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
-      "text-day": {
+      "secondary-day": {
         "role": "neutral",
-        "displayName": "Text Gray, day",
+        "displayName": "Secondary, day (--gray-600)",
         "canonical": "rgb(68 68 68)",
         "tonalRamp": [
           "#0a0a0a",
@@ -345,13 +315,43 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
-      "block-top-day": {
+      "text-soft-day": {
         "role": "neutral",
-        "displayName": "Block Top, day",
+        "displayName": "Soft text, day (--gray-700)",
+        "canonical": "rgb(52 52 52)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#222222",
+          "#444444",
+          "#5e5e5e",
+          "#808080",
+          "#c4c4c0",
+          "#e4e4e0",
+          "#f0f0ed"
+        ]
+      },
+      "text-day": {
+        "role": "neutral",
+        "displayName": "Text, day (--gray-800)",
+        "canonical": "rgb(34 34 34)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#222222",
+          "#444444",
+          "#5e5e5e",
+          "#808080",
+          "#c4c4c0",
+          "#e4e4e0",
+          "#f0f0ed"
+        ]
+      },
+      "paper-day": {
+        "role": "neutral",
+        "displayName": "Paper, day",
         "canonical": "rgb(250 250 248)",
         "tonalRamp": [
           "#0a0a0a",
@@ -360,14 +360,14 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
+          "#e4e4e0",
           "#f0f0ed"
         ]
       },
-      "block-left-day": {
+      "barcode-stock": {
         "role": "neutral",
-        "displayName": "Block Left, day",
-        "canonical": "rgb(226 226 222)",
+        "displayName": "Barcode stock (fixed white)",
+        "canonical": "#ffffff",
         "tonalRamp": [
           "#0a0a0a",
           "#222222",
@@ -375,402 +375,489 @@
           "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
+          "#e4e4e0",
+          "#ffffff"
         ]
       },
-      "block-right-day": {
+      "film-black": {
         "role": "neutral",
-        "displayName": "Block Right, day",
-        "canonical": "rgb(204 204 200)",
+        "displayName": "Film black (fixed)",
+        "canonical": "#0a0a0a",
         "tonalRamp": [
+          "#000000",
           "#0a0a0a",
           "#222222",
           "#444444",
-          "#5e5e5e",
           "#808080",
           "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
+          "#e4e4e0",
+          "#ffffff"
         ]
       },
-      "ghost-top-day": {
+      "viewer-veil": {
         "role": "neutral",
-        "displayName": "Ghost Top, day",
-        "canonical": "rgb(237 237 234)",
+        "displayName": "Viewer veil (fixed, used at 0.62 to 0.92)",
+        "canonical": "rgb(6 6 8)",
         "tonalRamp": [
-          "#0a0a0a",
-          "#222222",
-          "#444444",
-          "#5e5e5e",
-          "#808080",
-          "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
-        ]
-      },
-      "ghost-side-day": {
-        "role": "neutral",
-        "displayName": "Ghost Side, day",
-        "canonical": "rgb(224 224 220)",
-        "tonalRamp": [
-          "#0a0a0a",
-          "#222222",
-          "#444444",
-          "#5e5e5e",
-          "#808080",
-          "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
-        ]
-      },
-      "plate-top-day": {
-        "role": "neutral",
-        "displayName": "Plate Top, day",
-        "canonical": "rgb(230 230 226)",
-        "tonalRamp": [
-          "#0a0a0a",
-          "#222222",
-          "#444444",
-          "#5e5e5e",
-          "#808080",
-          "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
-        ]
-      },
-      "plate-side-day": {
-        "role": "neutral",
-        "displayName": "Plate Side, day",
-        "canonical": "rgb(212 212 208)",
-        "tonalRamp": [
-          "#0a0a0a",
-          "#222222",
-          "#444444",
-          "#5e5e5e",
-          "#808080",
-          "#c4c4c0",
-          "#fafaf8",
-          "#f0f0ed"
+          "#060608",
+          "#141416",
+          "#1e1e22",
+          "#2a2a30",
+          "#3a3a42",
+          "#8a8a92",
+          "#dedee2",
+          "#f4f4f5"
         ]
       }
     },
     "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "\"KIM\" on the cover behind the portrait; repeated small in the running head and large in the colophon. The one loud moment."
+      },
       "display": {
         "displayName": "Display",
-        "purpose": "Kim's name in the hero, on two lines from 560px. The largest type on the page, 4.4rem at most."
+        "purpose": "Department titles, Contents, the letter title, the back cover title."
       },
-      "stage-title": {
-        "displayName": "Stage Title",
-        "purpose": "One per stage, after the stage's glyph; the stage number shares the line at the same size in Geist Mono and decor gray."
+      "feature-title": {
+        "displayName": "Feature title",
+        "purpose": "Each project's name on its feature spread."
       },
-      "level-title": {
-        "displayName": "Level Title",
-        "purpose": "Project names with their level badge; honour placings a step smaller."
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Years, counts, the flash number, honour places, drop caps."
       },
-      "entry-title": {
-        "displayName": "Entry Title",
-        "purpose": "Schools, internships and organizations."
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Job, school, club and certificate titles."
       },
-      "lead": {
-        "displayName": "Lead",
-        "purpose": "The hero introduction, stage intros, the contact line and project one-liners."
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "A feature's one-line deck and the pull quote."
       },
-      "reading": {
-        "displayName": "Reading",
-        "purpose": "About, 62ch at most; the first paragraph in ink."
+      "folio": {
+        "displayName": "Folio",
+        "purpose": "Page numbers: running head, running feet, contents, cover-line refs, carousel counts."
       },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Project text, bullets and descriptions, 62ch at most."
+      "cover-name": {
+        "displayName": "Cover name",
+        "purpose": "The h1 on the cover, surname on one line."
       },
-      "button": {
-        "displayName": "Key Label",
-        "purpose": "Every key-cap label and class chip."
+      "cover-line": {
+        "displayName": "Cover line",
+        "purpose": "The four cover lines; the lead line runs larger."
+      },
+      "banner": {
+        "displayName": "Banner",
+        "purpose": "Every button and action link, the film chip, contents department names."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Fact labels, categories, captions, issuers and the words of counts."
+        "purpose": "Fact labels, running feet, the running head's department, media captions."
       },
-      "readout": {
-        "displayName": "Readout",
-        "purpose": "Mono for years, dates, level codes, places, counts and tallies, with tabular figures."
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; letter and features hold to about 38rem."
       },
-      "legend": {
-        "displayName": "Key Legend",
-        "purpose": "Printed caps for keyboard hints (Esc, Enter, arrows). The single size under 12px, always inside a cap."
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Decks under cover lines, captions, meta, stack chips. Smallest reading size for new work."
+      },
+      "display-long": {
+        "displayName": "Display, long",
+        "purpose": "Department titles too long for the display size (Internships & trainings, Leadership & organizations)."
+      },
+      "contents-title": {
+        "displayName": "Contents title",
+        "purpose": "The Contents title on page 02."
+      },
+      "back-title": {
+        "displayName": "Back cover title",
+        "purpose": "The back cover's title, Contact."
+      },
+      "feature-title-long": {
+        "displayName": "Feature title, long",
+        "purpose": "Project names too long for the feature title size."
+      },
+      "honour-place": {
+        "displayName": "Honour place",
+        "purpose": "The place numeral of the second and third honours."
+      },
+      "honour-place-lead": {
+        "displayName": "Honour place, lead",
+        "purpose": "The Grand Champion's place numeral, from 1024px."
+      },
+      "honour-title": {
+        "displayName": "Honour title",
+        "purpose": "Award titles in the honours."
+      },
+      "honour-title-lead": {
+        "displayName": "Honour title, lead",
+        "purpose": "The Grand Champion's title across both pages, from 1024px."
+      },
+      "flash-numeral": {
+        "displayName": "Flash numeral",
+        "purpose": "The number on the flash from 1100px; phones use clamp(2.4rem, 9vw, 3.5rem)."
+      },
+      "club-title": {
+        "displayName": "Club title",
+        "purpose": "Organization names under their marks."
+      },
+      "school-title": {
+        "displayName": "School title",
+        "purpose": "School names in Education."
+      },
+      "cover-name-phone": {
+        "displayName": "Cover name, phone",
+        "purpose": "The h1 on the centred cover, below 1100px wide or 600px tall."
+      },
+      "cover-given": {
+        "displayName": "Cover given names",
+        "purpose": "\"Adrian Kim P.\" above the surname on the desktop cover; phones use clamp(1.375rem, 6.2vw, 2.25rem)."
+      },
+      "cover-line-lead": {
+        "displayName": "Lead cover line",
+        "purpose": "The lead cover line (Grand Champion) in the cover's top-left corner on desktop."
+      },
+      "flash-line": {
+        "displayName": "Flash line",
+        "purpose": "The line under the flash numeral from 1100px; phones use clamp(0.8125rem, 2.8vw, 0.9375rem)."
+      },
+      "box-title": {
+        "displayName": "Box title",
+        "purpose": "The title of the highlights box beside the editor's letter."
+      },
+      "banner-sm": {
+        "displayName": "Banner, small",
+        "purpose": "Small banners: the running head's actions, carousel arrows."
+      },
+      "dept-deck": {
+        "displayName": "Department deck",
+        "purpose": "The deck beside a department title and under the back cover title."
+      },
+      "body-compact": {
+        "displayName": "Body, compact",
+        "purpose": "Fact values, and the cover lead below 1100px (1.0625rem on the desktop cover)."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "The contents issue line and kit item names."
+      },
+      "kind": {
+        "displayName": "Kind",
+        "purpose": "A feature's kind line under its title."
+      },
+      "cover-ear-phone": {
+        "displayName": "Cover ear, phone",
+        "purpose": "The cover's ear lines below 560px (0.9375rem above). Shipped below the 0.9375rem reading floor: recorded as built, an open finding, not a size for new work."
       }
     },
     "shadows": [
       {
-        "name": "key-lip",
-        "value": "inset 0 -2px 0 rgb(var(--gray-300))",
-        "purpose": "The pressed lip at the foot of every key-cap, class chip, count, podium row and track segment; -1.5px on caps and badges, -3px on collection panels and the pause menu, -4px on the contact plate. Removed while a key is pressed."
+        "name": "clipping",
+        "value": "0 10px 24px -10px rgb(0 0 0 / 0.55)",
+        "purpose": "A certificate laid on the page; lifts to 0 18px 32px -14px rgb(0 0 0 / 0.6) on hover."
       },
       {
-        "name": "paper",
-        "value": "drop-shadow(0 8px 10px rgb(0 0 0 / 0.22))",
-        "purpose": "A certificate image standing off its frame on a certificate card."
+        "name": "clipping-small",
+        "value": "0 8px 18px -10px rgb(0 0 0 / 0.55)",
+        "purpose": "Certificate listing thumbnails; lifts to 0 16px 28px -14px rgb(0 0 0 / 0.6)."
       },
       {
-        "name": "overlay-toast",
-        "value": "0 30px 70px -26px rgb(0 0 0 / 0.6)",
-        "purpose": "The completion toast, the one panel that floats over content."
+        "name": "chip-lift",
+        "value": "0 14px 30px -14px rgb(0 0 0 / 0.8)",
+        "purpose": "The film play chip over its poster."
       },
       {
-        "name": "overlay-minimap",
-        "value": "inset 0 -2px 0 rgb(var(--gray-300)), 0 10px 16px -10px rgb(0 0 0 / 0.45)",
-        "purpose": "The minimap chip that flashes in at each new stage."
+        "name": "panel-edge",
+        "value": "-30px 0 60px -30px rgb(0 0 0 / 0.6)",
+        "purpose": "The Contents panel's left edge over the veiled page."
       },
       {
-        "name": "film-chip",
-        "value": "0 14px 30px -14px rgb(0 0 0 / 0.7)",
-        "purpose": "The play chip in the bottom-left corner of every film poster."
+        "name": "viewer",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.9)",
+        "purpose": "Images and films in the viewer."
+      },
+      {
+        "name": "spine",
+        "value": "linear-gradient(90deg, rgb(0 0 0 / 0.5), transparent)",
+        "purpose": "Shadow the turning cover casts along the spine; opacity 1 - --open. The cover itself darkens 0.15 to 0.55 at opacity --open x 1.4."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Every entrance and settle: readouts, menu, minimap, glyph pop, podium lift, tilt release."
+        "purpose": "The house easing for every movement (--ease-out)."
       },
       {
-        "name": "stage-in",
-        "value": "520ms, from opacity 0, translateY(7px), blur(3px)",
-        "purpose": "A stage readout arriving like a level card (HUD, phone header)."
+        "name": "hinge",
+        "value": "perspective(2400px) rotateY(calc(var(--open) * -88deg)); --open = smoothstep(scrollY / (0.72 * 100svh - head))",
+        "purpose": "The cover swinging open on its left spine, scroll-driven. Only when the whole cover fits the window, never under reduced motion."
       },
       {
-        "name": "tile-pop",
-        "value": "700ms, up 6px and back",
-        "purpose": "A stage head's glyph the moment its stage is first explored."
+        "name": "layer-drift",
+        "value": "translate 700ms var(--ease-out); masthead -10/-6px, portrait 14/7px, flash 16/10px at the window edge",
+        "purpose": "Cover layers drifting with a mouse pointer."
       },
       {
-        "name": "marker-hop",
-        "value": "0.13s to 0.34s per hop, arc with squash on landing",
-        "purpose": "The board marker travelling stage to stage (the authored moment)."
+        "name": "banner",
+        "value": "180ms ease (colour), 160ms var(--ease-out) (press)",
+        "purpose": "Banner hover fills and the 1px press."
       },
       {
-        "name": "marker-bob",
-        "value": "2.4s to 2.6s, up 3 to 7px and back, infinite",
-        "purpose": "The small markers over the podium's first place and the year track's now pin."
+        "name": "link",
+        "value": "200ms ease",
+        "purpose": "Underline colour on links."
       },
       {
-        "name": "trail-fill",
-        "value": "380ms fill, as dots pass 62% of the viewport",
-        "purpose": "The dotted trail between projects lighting up as you scroll."
+        "name": "menu",
+        "value": "260ms ease (veil), 420ms var(--ease-out) (panel slides 2rem)",
+        "purpose": "The Contents overlay."
       },
       {
-        "name": "plate-tilt",
-        "value": "up to 3 degrees, 140ms while moving, 600ms back",
-        "purpose": "A project plate leaning toward a fine pointer."
+        "name": "carousel",
+        "value": "620ms var(--ease-out)",
+        "purpose": "Slide changes in media plates."
       },
       {
-        "name": "podium-lift",
-        "value": "420ms, up 7px, top filled with ink",
-        "purpose": "A podium step answering its legend row."
+        "name": "viewer-in",
+        "value": "360ms var(--ease-out), from opacity 0 and scale 0.97",
+        "purpose": "Media entering the viewer."
       },
       {
-        "name": "menu-open",
-        "value": "380ms, translateY(10px) scale(0.98) to rest",
-        "purpose": "The pause menu panel."
+        "name": "edition",
+        "value": "420ms var(--ease-out) view transition; 420ms ease fallback crossfade",
+        "purpose": "Switching between the night and day editions."
       },
       {
-        "name": "theme-crossfade",
-        "value": "420ms view transition",
-        "purpose": "Day and night swapping."
-      },
-      {
-        "name": "key-press",
-        "value": "120ms, translateY(1.5px), lip removed",
-        "purpose": "Every key-cap under the pointer or keyboard."
+        "name": "reduced-motion",
+        "value": "transitions and animations to 0.01ms; no hinge, no drift, scroll-behavior auto",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
+        "name": "phone-narrow",
+        "value": "380px"
+      },
+      {
+        "name": "cert-stack",
+        "value": "479px"
+      },
+      {
         "name": "phone",
-        "value": "560px"
+        "value": "559px"
       },
       {
-        "name": "pips",
-        "value": "700px"
+        "name": "margin-tablet",
+        "value": "640px"
       },
       {
-        "name": "two-column-entries",
+        "name": "head-compact",
+        "value": "719px"
+      },
+      {
+        "name": "back-grid",
+        "value": "720px"
+      },
+      {
+        "name": "kit-columns",
         "value": "760px"
       },
       {
-        "name": "two-up",
-        "value": "860px"
+        "name": "spread",
+        "value": "1024px"
       },
       {
-        "name": "hud-shelves-podium",
-        "value": "900px"
+        "name": "cover-full",
+        "value": "1100px wide and 600px tall"
       },
       {
-        "name": "split-levels-trail",
-        "value": "960px"
+        "name": "cover-short",
+        "value": "760px tall"
       },
       {
-        "name": "minimap",
-        "value": "1000px"
+        "name": "margin-wide",
+        "value": "1440px"
       },
       {
-        "name": "tally-row",
-        "value": "1100px"
+        "name": "cover-flat",
+        "value": "599px tall: centred cover, flash beside the head"
       }
     ]
   },
   "components": [
     {
-      "name": "Key-cap",
+      "name": "Ink banner",
       "kind": "button",
-      "refersTo": "key",
-      "description": "Every button: a key with a pressed lip at its foot that depresses on press.",
-      "html": "<button class=\"ds-key\">View resume</button>",
-      "css": ".ds-key { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem 0.95rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--ink, 244 244 245)); font: 500 14px/1.2 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: border-color 200ms ease, box-shadow 120ms ease, transform 120ms ease; } .ds-key:hover { border-color: rgb(var(--gray-400, 138 138 146)); } .ds-key:active { transform: translateY(1.5px); box-shadow: inset 0 0 0 rgb(var(--gray-300, 58 58 66)); } .ds-key:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
+      "refersTo": "banner-ink",
+      "description": "The primary action of a screen: Email Kim, Watch the trailer, Contents.",
+      "html": "<a class=\"ds-banner ds-banner--ink\" href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1.5\"/><path d=\"m3 7 9 6 9-6\"/></svg>Email Kim</a>",
+      "css": ".ds-banner { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.55rem 1.1rem 0.5rem; border: 2px solid rgb(var(--ink, 244 244 245)); background: transparent; color: rgb(var(--ink, 244 244 245)); font-family: var(--cond, \"Big Shoulders\", \"Arial Narrow\", sans-serif); font-size: 1.0625rem; font-weight: 750; line-height: 1; letter-spacing: 0.045em; text-transform: uppercase; text-decoration: none; border-radius: 0; cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-banner--ink { background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); } .ds-banner--ink:hover { background: rgb(var(--gray-700, 204 204 210)); border-color: rgb(var(--gray-700, 204 204 210)); } .ds-banner:active { transform: translateY(1px); } .ds-banner:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-icon { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
     },
     {
-      "name": "Key-cap, primary",
+      "name": "Ruled banner",
       "kind": "button",
-      "refersTo": "key-primary",
-      "description": "Filled ink, no lip; one per view at most. A running time rides inside in mono.",
-      "html": "<button class=\"ds-key ds-key--primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/></svg>Watch the trailer<span class=\"ds-key__meta\">0:57</span></button>",
-      "css": ".ds-key { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.5rem 0.95rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--ink, 244 244 245)); font: 500 14px/1.2 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: border-color 200ms ease, box-shadow 120ms ease, transform 120ms ease; } .ds-key:hover { border-color: rgb(var(--gray-400, 138 138 146)); } .ds-key:active { transform: translateY(1.5px); box-shadow: inset 0 0 0 rgb(var(--gray-300, 58 58 66)); } .ds-key:focus-visible { outline: 2px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-key--primary { background: rgb(var(--ink, 244 244 245)); border-color: rgb(var(--ink, 244 244 245)); box-shadow: none; color: rgb(var(--bg, 12 12 15)); } .ds-key--primary:hover { background: rgb(var(--gray-800, 222 222 226)); border-color: rgb(var(--gray-800, 222 222 226)); } .ds-key__meta { font: 400 12.5px 'Geist Mono', ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; opacity: 0.7; }"
+      "refersTo": "banner",
+      "description": "Secondary actions: Resume, Play the game, the socials as square icon banners.",
+      "html": "<a class=\"ds-banner-r\" href=\"#\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/></svg>Resume</a>",
+      "css": ".ds-banner-r { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.55rem 1.1rem 0.5rem; border: 2px solid rgb(var(--ink, 244 244 245)); background: transparent; color: rgb(var(--ink, 244 244 245)); font-family: var(--cond, \"Big Shoulders\", \"Arial Narrow\", sans-serif); font-size: 1.0625rem; font-weight: 750; line-height: 1; letter-spacing: 0.045em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 180ms ease, color 180ms ease; } .ds-banner-r:hover { background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); } .ds-banner-r:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-icon { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
     },
     {
-      "name": "Cap",
-      "kind": "chip",
-      "refersTo": "cap",
-      "description": "A printed key legend for keyboard hints.",
-      "html": "<span class=\"ds-hint\"><kbd class=\"ds-cap\">Esc</kbd> pause <kbd class=\"ds-cap\">Enter</kbd> go</span>",
-      "css": ".ds-hint { display: inline-flex; align-items: center; gap: 0.4rem; font: 400 13px Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); } .ds-cap { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45rem; min-height: 1.35rem; padding: 0.18rem 0.35rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 5px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -1.5px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--gray-600, 184 184 190)); font: 500 11.5px/1 'Geist Mono', ui-monospace, Menlo, monospace; }"
+      "name": "Quiet banner",
+      "kind": "button",
+      "refersTo": "banner",
+      "description": "Tertiary actions: Source links, the running head's Resume. Borderless until hover.",
+      "html": "<a class=\"ds-banner-q\" href=\"#\">Source<svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a>",
+      "css": ".ds-banner-q { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.55rem 1.1rem 0.5rem; border: 2px solid transparent; background: transparent; color: rgb(var(--ink, 244 244 245)); font-family: var(--cond, \"Big Shoulders\", \"Arial Narrow\", sans-serif); font-size: 1.0625rem; font-weight: 750; line-height: 1; letter-spacing: 0.045em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: border-color 180ms ease; } .ds-banner-q:hover { border-color: rgb(var(--ink, 244 244 245)); } .ds-banner-q:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; } .ds-icon { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
     },
     {
-      "name": "Stage head",
-      "kind": "custom",
-      "refersTo": "stage-title",
-      "description": "The stage's block glyph (top in ink once explored), the mono number at title size in decor gray, the Geist title, a one-line intro and a key-face count recounted from the page.",
-      "html": "<header class=\"ds-stage\"><svg class=\"ds-tile\" viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path d=\"M2 8.2 12 14v9.8L2 18z\" fill=\"#19191e\"/><path d=\"M12 14 22 8.2V18l-10 5.8z\" fill=\"#111115\"/><path d=\"M12 2.4 22 8.2 12 14 2 8.2z\" fill=\"#f4f4f5\"/></svg><div><h2 class=\"ds-stage__title\"><span class=\"ds-stage__no\">06</span>Projects</h2><p class=\"ds-stage__intro\">Five systems shipped end to end.</p></div><p class=\"ds-count\"><span>5</span> shipped</p></header>",
-      "css": ".ds-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; column-gap: 1rem; width: 40rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgb(var(--gray-200, 42 42 48)); color: rgb(var(--ink, 244 244 245)); } .ds-tile { align-self: start; width: 44px; height: 48px; stroke: rgb(244 244 245 / 0.5); stroke-width: 1; stroke-linejoin: round; } .ds-stage__title { display: flex; gap: 0.45em; align-items: baseline; margin: 0; font: 600 3rem/1.02 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.04em; } .ds-stage__no { font: 400 3rem/1.02 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: -0.04em; color: rgb(var(--gray-400, 138 138 146)); } .ds-stage__intro { margin: 0.8rem 0 0; font: 400 1.125rem/1.55 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-600, 184 184 190)); } .ds-count { margin: 0 0 0.3rem; padding: 0.32rem 0.65rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 8px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); font: 400 13.5px/1.3 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-600, 184 184 190)); white-space: nowrap; } .ds-count span { font: 500 13.5px 'Geist Mono', ui-monospace, Menlo, monospace; color: rgb(var(--ink, 244 244 245)); }"
-    },
-    {
-      "name": "Level title",
-      "kind": "chip",
-      "refersTo": "level-badge",
-      "description": "A project's name with its level code as a badge on the same line, its category under it in label gray.",
-      "html": "<div><h3 class=\"ds-lvl\"><span class=\"ds-level\">6-1</span>Pieces of Home</h3><p class=\"ds-kind\">Game development &amp; science storytelling</p></div>",
-      "css": ".ds-lvl { display: flex; align-items: center; gap: 0.75rem; margin: 0; font: 600 2.125rem/1.1 Geist, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.035em; color: rgb(var(--ink, 244 244 245)); } .ds-level { padding: 0.2rem 0.45rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 6px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -1.5px 0 rgb(var(--gray-300, 58 58 66)); font: 500 13px/1.3 'Geist Mono', ui-monospace, Menlo, monospace; letter-spacing: 0; color: rgb(var(--ink, 244 244 245)); font-variant-numeric: tabular-nums; } .ds-kind { margin: 0.65rem 0 0; font: 400 14.5px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); }"
-    },
-    {
-      "name": "Class chips",
-      "kind": "chip",
-      "refersTo": "class-chip",
-      "description": "The roles under the name, worn like a character's classes.",
-      "html": "<ul class=\"ds-classes\"><li>Full-stack developer</li><li>Mobile developer</li><li>QA tester</li></ul>",
-      "css": ".ds-classes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; } .ds-classes li { padding: 0.3rem 0.7rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 8px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); font: 500 14px/1.35 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); }"
-    },
-    {
-      "name": "Pause menu rows",
+      "name": "Running head",
       "kind": "nav",
-      "refersTo": "menu-panel",
-      "description": "Stage rows in the pause menu. The selection cursor shows on hover and focus; the current stage carries it.",
-      "html": "<nav class=\"ds-menu\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-row__no\">05</span>Leadership &amp; organizations<span class=\"ds-row__state\">Explored</span></a><a class=\"ds-row ds-row--here\" href=\"#\"><span class=\"ds-row__no\">06</span>Projects<span class=\"ds-row__state\">You are here</span></a></nav>",
-      "css": ".ds-menu { display: grid; gap: 2px; width: 22rem; padding: 1.1rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 16px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -3px 0 rgb(var(--gray-300, 58 58 66)); } .ds-row { position: relative; display: flex; align-items: center; gap: 0.6rem; padding: 0.58rem 0.7rem 0.58rem 1.3rem; border-radius: 10px; font: 400 15px Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); text-decoration: none; transition: background-color 160ms ease; } .ds-row::before { content: \"\"; position: absolute; left: 0.55rem; width: 0.45rem; height: 0.6rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: 0; transition: opacity 160ms ease; } .ds-row:hover, .ds-row:focus-visible, .ds-row--here { background: rgb(var(--gray-100, 30 30 34)); outline: none; } .ds-row:hover::before, .ds-row:focus-visible::before, .ds-row--here::before { opacity: 1; } .ds-row__no { font: 400 12.5px 'Geist Mono', ui-monospace, Menlo, monospace; color: rgb(var(--gray-500, 160 160 168)); } .ds-row__state { margin-left: auto; font: 400 12px 'Geist Mono', ui-monospace, Menlo, monospace; color: rgb(var(--gray-500, 160 160 168)); }"
+      "refersTo": "running-head",
+      "description": "Fixed 3.5rem head: small masthead, the live folio and department, Resume, edition toggle, Contents.",
+      "html": "<header class=\"ds-head\"><a class=\"ds-head__mast\" href=\"#\">KIM<span>Nº 01</span></a><p class=\"ds-head__where\"><span class=\"ds-head__folio\">12</span>Projects · Pieces of Home</p><button class=\"ds-head__btn\" type=\"button\">Contents</button></header>",
+      "css": ".ds-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: 3.5rem; padding: 0 1.25rem; background: rgb(var(--bg, 12 12 15) / 0.94); border-bottom: 1px solid rgb(var(--gray-200, 42 42 48)); color: rgb(var(--ink, 244 244 245)); } .ds-head__mast { justify-self: start; display: inline-flex; align-items: baseline; gap: 0.6rem; color: inherit; font: 900 1.75rem/1 var(--display, \"Bodoni Moda\", Didot, serif); letter-spacing: -0.02em; text-decoration: none; } .ds-head__mast span { font: 700 0.9375rem/1 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.05em; color: rgb(var(--gray-500, 160 160 168)); } .ds-head__where { display: flex; align-items: baseline; gap: 0.6rem; margin: 0; font: 700 1rem/1 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.05em; text-transform: uppercase; color: rgb(var(--gray-600, 184 184 190)); white-space: nowrap; } .ds-head__folio { color: rgb(var(--ink, 244 244 245)); font: 800 1.125rem/1 var(--display, \"Bodoni Moda\", serif); font-variant-numeric: lining-nums tabular-nums; } .ds-head__btn { justify-self: end; min-height: 2.375rem; padding: 0.45rem 0.85rem 0.4rem; border: 2px solid rgb(var(--ink, 244 244 245)); border-radius: 0; background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); font: 750 0.98rem/1 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.045em; text-transform: uppercase; cursor: pointer; transition: background-color 180ms ease; } .ds-head__btn:hover { background: rgb(var(--gray-700, 204 204 210)); } .ds-head__btn:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
     },
     {
-      "name": "Skill slot",
-      "kind": "chip",
-      "refersTo": "skill-slot",
-      "description": "An inventory slot: a well in ground colour with a grayscale logo above its name; the logo takes its own colour on hover and the slot rises.",
-      "html": "<div class=\"ds-shelf\"><span class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"#61dafb\"/><g fill=\"none\" stroke=\"#61dafb\" stroke-width=\"1.2\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></g></svg>React.js</span><span class=\"ds-slot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"2.2\" fill=\"#61dafb\"/><g fill=\"none\" stroke=\"#61dafb\" stroke-width=\"1.2\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4\" transform=\"rotate(120 12 12)\"/></g></svg>React Native</span></div>",
-      "css": ".ds-shelf { display: flex; gap: 0.5rem; padding: 1rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 16px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -3px 0 rgb(var(--gray-300, 58 58 66)); } .ds-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem; width: 6rem; min-height: 5.6rem; border: 1px solid rgb(var(--gray-200, 42 42 48)); border-radius: 12px; background: rgb(var(--bg, 12 12 15)); font: 500 13.5px/1.25 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--ink, 244 244 245)); transition: border-color 200ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-slot svg { width: 26px; height: 26px; filter: grayscale(1); opacity: 0.72; transition: filter 250ms ease, opacity 250ms ease; } .ds-slot:hover { border-color: rgb(var(--gray-400, 138 138 146)); transform: translateY(-2px); } .ds-slot:hover svg { filter: none; opacity: 1; }"
+      "name": "Contents list",
+      "kind": "nav",
+      "refersTo": "contents-panel",
+      "description": "Page number, department and its line; used on page 02 and in the Contents overlay.",
+      "html": "<ol class=\"ds-toc\"><li><a href=\"#\"><span class=\"ds-toc__no\">06</span><span class=\"ds-toc__name\">Skills</span><span class=\"ds-toc__line\">34 tools in the kit</span></a></li><li><a href=\"#\"><span class=\"ds-toc__no\">12</span><span class=\"ds-toc__name\">Projects</span><span class=\"ds-toc__line\">Five systems, shipped end to end</span></a></li></ol>",
+      "css": ".ds-toc { display: grid; margin: 0; padding: 0; list-style: none; color: rgb(var(--ink, 244 244 245)); } .ds-toc li + li { border-top: 1px solid rgb(var(--gray-200, 42 42 48)); } .ds-toc a { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; padding: 0.8rem 0 0.75rem; color: inherit; text-decoration: none; } .ds-toc__no { grid-row: span 2; font: 900 2.25rem/0.9 var(--display, \"Bodoni Moda\", serif); font-variant-numeric: lining-nums tabular-nums; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-toc__name { font: 800 1.375rem/1.12 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.03em; text-transform: uppercase; } .ds-toc__line { margin-top: 0.2rem; color: rgb(var(--gray-600, 184 184 190)); font: 400 0.9375rem/1.4 var(--text, \"Libre Franklin\", sans-serif); } .ds-toc a:hover .ds-toc__name, .ds-toc a:focus-visible .ds-toc__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; } .ds-toc a:hover .ds-toc__no { transform: translateX(0.3rem); } .ds-toc a:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
     },
     {
-      "name": "Podium row",
+      "name": "Cover line",
       "kind": "custom",
-      "refersTo": "pod-row",
-      "description": "A placing in the podium legend: the mono place in a ground well, the award and the event. Hover or focus lifts it and lifts its step.",
-      "html": "<a class=\"ds-pod\" href=\"#\"><span class=\"ds-pod__place\">1st</span><span class=\"ds-pod__name\">Grand Champion</span><span class=\"ds-pod__event\">NASA Space Apps Challenge Legazpi 2026</span></a>",
-      "css": ".ds-pod { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; column-gap: 0.9rem; width: 26rem; padding: 0.85rem 1rem 0.85rem 0.85rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 14px; background: rgb(var(--key, 22 22 26)); box-shadow: inset 0 -2px 0 rgb(var(--gray-300, 58 58 66)); color: rgb(var(--ink, 244 244 245)); text-decoration: none; transition: border-color 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pod__place { grid-row: 1 / span 2; display: grid; place-items: center; height: 3.4rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--bg, 12 12 15)); font: 500 1.05rem 'Geist Mono', ui-monospace, Menlo, monospace; } .ds-pod__name { font: 600 16.5px/1.3 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-pod__event { grid-column: 2; font: 400 14px/1.4 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); } .ds-pod:hover, .ds-pod:focus-visible { border-color: rgb(var(--gray-400, 138 138 146)); transform: translateY(-2px); outline: none; } .ds-pod:hover .ds-pod__place, .ds-pod:focus-visible .ds-pod__place { border-color: rgb(var(--ink, 244 244 245)); background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); }"
+      "refersTo": "cover-line",
+      "description": "A cover line: Big Shoulders headline, a deck, a Bodoni page reference; a link into the issue.",
+      "html": "<a class=\"ds-line\" href=\"#\"><span class=\"ds-line__big\">Grand Champion</span><span class=\"ds-line__deck\">NASA Space Apps Legazpi 2026, with Pieces of Home</span><span class=\"ds-line__page\">p. 22</span></a>",
+      "css": ".ds-line { display: grid; gap: 0.4rem; max-width: 22rem; color: rgb(var(--ink, 244 244 245)); text-decoration: none; } .ds-line__big { font: 900 clamp(1.9rem, 2.5vw, 2.75rem)/0.92 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.01em; text-transform: uppercase; } .ds-line__deck { color: rgb(var(--gray-600, 184 184 190)); font: 400 0.9375rem/1.4 var(--text, \"Libre Franklin\", sans-serif); } .ds-line__page { color: rgb(var(--gray-500, 160 160 168)); font: 800 1.0625rem/1 var(--display, \"Bodoni Moda\", serif); } .ds-line:hover .ds-line__big, .ds-line:focus-visible .ds-line__big { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; } .ds-line:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 3px; }"
     },
     {
-      "name": "Highlight row",
+      "name": "Flash",
       "kind": "custom",
-      "refersTo": "menu-panel",
-      "description": "A highlight held like an unlocked achievement: an icon in a ground well, the highlight and its context.",
-      "html": "<a class=\"ds-unlock\" href=\"#\"><span class=\"ds-unlock__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.6 13.4 7.5 21l4.5-2.4 4.5 2.4-1.1-7.6\"/></svg></span><span class=\"ds-unlock__main\">President&#39;s &amp; Dean&#39;s Lister</span><span class=\"ds-unlock__meta\">Academics · A.Y. 2023 to present</span></a>",
-      "css": ".ds-unlock { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; column-gap: 0.85rem; width: 24rem; padding: 0.7rem; border-radius: 11px; color: rgb(var(--ink, 244 244 245)); text-decoration: none; transition: background-color 160ms ease; } .ds-unlock__icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid rgb(var(--gray-300, 58 58 66)); border-radius: 10px; background: rgb(var(--bg, 12 12 15)); } .ds-unlock__main { font: 500 16px/1.35 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-unlock__meta { grid-column: 2; font: 400 13.5px/1.45 Geist, ui-sans-serif, system-ui, sans-serif; color: rgb(var(--gray-500, 160 160 168)); } .ds-unlock:hover { background: rgb(244 244 245 / 0.05); }"
+      "refersTo": "flash",
+      "description": "The round sticker on Kim's shoulder on the cover; links to the honours.",
+      "html": "<a class=\"ds-flash\" href=\"#\"><span class=\"ds-flash__n\">3</span><span class=\"ds-flash__t\">podium finishes in 2026</span></a>",
+      "css": ".ds-flash { display: grid; place-content: center; justify-items: center; width: 8.5rem; aspect-ratio: 1; padding: 0.6rem; border-radius: 50%; background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); text-align: center; text-decoration: none; rotate: -10deg; transition: rotate 500ms cubic-bezier(0.16, 1, 0.3, 1), scale 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-flash:hover { rotate: -3deg; scale: 1.05; } .ds-flash:focus-visible { outline: 3px solid rgb(var(--ink, 244 244 245)); outline-offset: 4px; } .ds-flash__n { font: 900 3.5rem/0.8 var(--display, \"Bodoni Moda\", serif); } .ds-flash__t { max-width: 6.2em; margin-top: 0.35rem; font: 800 0.9375rem/1.05 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.04em; text-transform: uppercase; }"
     },
     {
-      "name": "Toast",
+      "name": "Film play chip",
+      "kind": "button",
+      "refersTo": "film-chip",
+      "description": "The one play control for every film, in the poster's bottom-left corner.",
+      "html": "<button class=\"ds-film\" type=\"button\"><span class=\"ds-film__chip\"><span class=\"ds-film__mark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12-7.5z\"/></svg></span>Trailer · 0:57</span></button>",
+      "css": ".ds-film { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; width: 100%; aspect-ratio: 16 / 10; padding: 1.1rem; border: 0; background: rgb(var(--gray-100, 30 30 34)); cursor: pointer; } .ds-film__chip { display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.3rem 1.05rem 0.3rem 0.3rem; background: #0a0a0a; box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.8); color: #fff; font: 800 1.0625rem/1 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.05em; text-transform: uppercase; font-variant-numeric: tabular-nums; transition: background-color 200ms ease; } .ds-film__mark { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; background: #fff; color: #0a0a0a; transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-film__mark svg { width: 42%; height: 42%; margin-left: 8%; fill: currentColor; } .ds-film:hover .ds-film__chip { background: #000; } .ds-film:hover .ds-film__mark { transform: scale(1.06); } .ds-film:focus-visible { outline: none; } .ds-film:focus-visible .ds-film__chip { outline: 3px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Fact rows",
+      "kind": "card",
+      "refersTo": "stack-chip",
+      "description": "Label and value rows between hairlines, with stack chips for tools.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Team</dt><dd>Hackstreet Boys</dd></div><div><dt>Interface</dt><dd><ul class=\"ds-stack\"><li>Three.js</li><li>Svelte</li><li>TypeScript</li></ul></dd></div></dl>",
+      "css": ".ds-facts { display: grid; margin: 0; color: rgb(var(--ink, 244 244 245)); } .ds-facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: 0.7rem 0; border-top: 1px solid rgb(var(--gray-200, 42 42 48)); } .ds-facts > div:last-child { border-bottom: 1px solid rgb(var(--gray-200, 42 42 48)); } .ds-facts dt { padding-top: 0.15rem; color: rgb(var(--gray-500, 160 160 168)); font: 700 0.9375rem/1.4 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.04em; text-transform: uppercase; } .ds-facts dd { margin: 0; color: rgb(var(--gray-800, 222 222 226)); font: 400 1rem/1.5 var(--text, \"Libre Franklin\", sans-serif); } .ds-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; } .ds-stack li { padding: 0.3rem 0.6rem 0.28rem; border: 1.5px solid rgb(var(--gray-300, 58 58 66)); background: rgb(var(--bg, 12 12 15)); color: rgb(var(--ink, 244 244 245)); font: 600 0.9375rem/1.4 var(--text, \"Libre Franklin\", sans-serif); }"
+    },
+    {
+      "name": "Running feet",
       "kind": "custom",
-      "refersTo": "toast",
-      "description": "The completion toast once all ten stages are explored: inverted, the only floating panel.",
-      "html": "<div class=\"ds-toast\"><div><strong>All ten stages explored</strong><span>Thanks for playing through.</span></div><button class=\"ds-toast__key\">Email Kim</button></div>",
-      "css": ".ds-toast { display: flex; align-items: center; gap: 1rem; width: 26rem; padding: 0.85rem 0.85rem 0.85rem 1.1rem; border-radius: 16px; background: rgb(var(--ink, 244 244 245)); color: rgb(var(--bg, 12 12 15)); box-shadow: 0 30px 70px -26px rgb(0 0 0 / 0.6); font: 400 14px/1.45 Geist, ui-sans-serif, system-ui, sans-serif; } .ds-toast strong { display: block; font-weight: 500; } .ds-toast span { opacity: 0.7; } .ds-toast__key { margin-left: auto; min-height: 2.1rem; padding: 0.35rem 0.7rem; border: 1px solid rgb(var(--bg, 12 12 15)); border-radius: 8px; background: rgb(var(--bg, 12 12 15)); color: rgb(var(--ink, 244 244 245)); font: 500 13px Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-toast__key:focus-visible { outline: 2px solid rgb(var(--bg, 12 12 15)); outline-offset: 3px; }"
+      "refersTo": "folio",
+      "description": "Folios and the department at the foot of every page after the cover.",
+      "html": "<p class=\"ds-feet\"><span class=\"ds-feet__no\">06</span><span class=\"ds-feet__mid\">Skills</span><span class=\"ds-feet__no\">07</span></p>",
+      "css": ".ds-feet { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; margin: 0; color: rgb(var(--gray-500, 160 160 168)); font: 650 0.9375rem/1 var(--cond, \"Big Shoulders\", sans-serif); letter-spacing: 0.05em; text-transform: uppercase; } .ds-feet__no { color: rgb(var(--ink, 244 244 245)); font: 800 1.125rem/1 var(--display, \"Bodoni Moda\", serif); letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; } .ds-feet__mid { flex: 1; text-align: right; }"
     }
   ],
   "narrative": {
-    "northStar": "Stage Select",
-    "overview": "The portfolio plays like the level-select screen of a monochrome game. Ten stages run from 00 Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a base plate, joined by a dotted trail, and a small octahedron marker hops to whichever stage you are in. Every block carries a prop that says what its stage holds: a landing ring, a small figure, a mortarboard, cubes, a briefcase, a gate, a stack of plates, a podium, a certificate frame and the finish flag. Each stage opens with its own block lifted off the board. Stages you have seen stay explored: their blocks turn from dashed outline to solid, their heads fill in, the meter counts up, and all of it persists between visits. Every control is a key-cap that depresses, Esc pauses, and keyboard legends are printed caps.\n\nThe world is generous on the page by Kim's ruling of 2026-11-29, which came in two parts. The gallery's heavy expanded capitals were \"too much\", so the type is Geist in sentence case and never shouts. The quiet first pass that followed left \"too much white space\" and type that was too small, so the name, stage titles and project names now carry real weight and size, sections sit closer together, and every stage fills its width with its own picture of the content: a podium for the three placings, a year track for school, an inventory for the skills, alternating levels on a trail for the projects. The game layer invites play but never stands between a recruiter and the facts; scrolling alone walks every stage, and every count on the page is recounted from the page.\n\nThe world refuses the static developer-portfolio scroll and the gallery wall it replaced. It also keeps clear of bryllim.com's signature devices: the sidebar rail, the pixel display face and halftone dots.",
+    "northStar": "The Night Edition",
+    "overview": "The portfolio is one issue of a magazine with Kim as its cover star. The visitor meets his face on a cover with a masthead behind his head and cover lines carrying page numbers; one scroll swings that cover open on its left spine onto the contents and an editor's letter; then come departments (education, the kit, internships, organizations), five feature spreads with their films, the honours printed inverse, the certificates, and a back cover with the email. Every page carries its folio and running foot, and the running head reads out where you are.\n\nThe press run is monochrome on one gray ramp. The night edition (near-black pages, white ink) is the default; the day edition is its light twin, and the honours and back cover print in the other edition's ramp. Colour exists only inside photographs, films and official marks. The type does the dressing: Bodoni Moda Black for the masthead, headings and the big numerals, Big Shoulders for every cover line, folio, banner and label, Libre Franklin for reading text. The page is dense in the way a magazine is dense: large faces at reading size, rules and folios everywhere, no big empty fields and no small print.\n\nPlay is welcome and always optional: the hinge, the drifting cover layers, the folio readout, the Contents overlay, films that play in place, and Kuro the pixel cat. Scrolling alone reads the whole issue, and nothing playful sits between a visitor and a fact.",
     "keyCharacteristics": [
-      "A turnable isometric board (SVG, orthographic, painter-sorted) as the hero's right column, one block and one prop per stage, on a faint floor grid drawn along the board's own axes.",
-      "Stage heads built from that stage's block (a glyph cut from the same projection), a mono stage number at title size, the Geist title, a one-line intro and a key-face count (\"34 skills\").",
-      "A HUD header: stage readout between previous and next keys, ten explored pips, Resume, day/night and Menu (Esc).",
-      "Key-caps with a pressed lip on every button; panels that hold collections (inventory, highlights, podium rows, certificates, the contact plate) use the same lip.",
-      "Projects as levels that alternate sides, joined by a dotted trail that fills in ink as you scroll.",
-      "A 3D podium for the three placings, a year track with a \"now\" pin for school, an inventory of skill slots, certificates held in frames.",
-      "A pause menu, a minimap that flashes in on each new stage, and a completion toast."
+      "Kim's cutout portrait leads the first screen, large, his head over the masthead's lower third and dissolving into the page at its foot.",
+      "One gray ramp, two editions (night default, day), with `.inverse` pages printed in the opposite edition.",
+      "Three faces with fixed jobs: Bodoni Moda (masthead, headings, numerals), Big Shoulders (cover lines, folios, banners, labels), Libre Franklin (text).",
+      "Folios and running feet on every page after the cover; a live folio in the running head.",
+      "Square corners and solid rectangular banners; the only round shapes are the flash and the club marks.",
+      "Wide screens fold every spread down a centre gutter; project features alternate sides."
     ],
     "rules": [
       {
-        "name": "The Colour-in-the-Work Rule",
-        "body": "The interface never carries colour. Photographs, films, the portrait and official marks are the only colour on the page. Skill logos rest in grayscale and take their own colours on hover. The film chip and the viewer use literal white and near-black because they sit over imagery, not over the ground.",
+        "name": "The Colour-Only-In-Pictures Rule",
+        "body": "No hue is ever introduced by the system. Colour appears only inside photographs, films and official marks; skill logos are grayscale at 0.8 opacity until hovered.",
         "section": "colors"
       },
       {
-        "name": "The Night Default Rule",
-        "body": "Night is the default theme; day is the same ramp turned over. Tokens are raw RGB channels (`--ink: 244 244 245`) so that any use can apply alpha at the point of use. Board edges are ink at 0.5 alpha by night and 0.78 by day.",
+        "name": "The Two Editions Rule",
+        "body": "Night is the default, day is the alternative, and both are the same ramp. A new component is correct only if it reads in night, day and `.inverse` without a single edition-specific value.",
         "section": "colors"
       },
       {
-        "name": "The Clear Voice Rule",
-        "body": "Type is big enough to read at a glance and never shouts: the name tops out at 4.4rem, stage titles at 3rem, project names at 2.125rem, and reading text never drops below 15.5px. Weight steps (600 for titles, 500 for names in rows, 400 for reading) do the emphasis; nothing is set in capitals, expanded widths or a display face.",
+        "name": "The Inverse By Tone Rule",
+        "body": "The honours and the back cover print in the opposite edition through the `.inverse` token sets. Inverse is chosen for weight in the issue, not as decoration; don't add inverse pages to break up length.",
+        "section": "colors"
+      },
+      {
+        "name": "The Capped Tracking Rule",
+        "body": "Big Shoulders is always uppercase and never tracked wider than 0.05em. It is condensed by design; width comes from size, never from letter-spacing or an expanded cut.",
         "section": "typography"
       },
       {
-        "name": "The Mono Means Measure Rule",
-        "body": "Geist Mono is for numbers, counters, dates, places, key legends and level codes, the things a HUD would show. Labels, roles, categories, sentences, names and buttons are Geist.",
+        "name": "The One Loud Moment Rule",
+        "body": "The masthead is the only element allowed to dominate a screen by sheer mass. Display headings are big but sit inside their page, under a 4px rule, with text beside or beneath them.",
         "section": "typography"
       },
       {
-        "name": "The Alternating Levels Rule",
-        "body": "Projects never repeat one layout down the page: each level flips the side its media sits on, and the trail between them makes the order a path, not a list.",
+        "name": "The Three Jobs Rule",
+        "body": "Bodoni for voice and numbers, Big Shoulders for capitals and labels, Libre Franklin for sentences. Never set a sentence in Big Shoulders or a label in Bodoni.",
+        "section": "typography"
+      },
+      {
+        "name": "The Alternating Spread Rule",
+        "body": "Project features alternate sides; never repeat one feature layout down the page.",
         "section": "layout"
       },
       {
-        "name": "The Lip, Not the Lift Rule",
-        "body": "Controls and panels show depth by a pressed lip, never by a drop shadow. A panel with a thin border and a wide soft shadow is not part of this world.",
+        "name": "The Fold Rule",
+        "body": "On wide screens nothing but a bleed image crosses the centre gutter. Text, rules and chips keep to their page.",
+        "section": "layout"
+      },
+      {
+        "name": "The Full Page Rule",
+        "body": "No large empty fields. If a page has room, the type gets bigger or the page gets shorter; space is not left as a gesture.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Not Plastic Rule",
+        "body": "Shadows belong to physical objects (a clipping, a chip on a photo, a turning page). Rows, banners, chips and sections are flat; separate them with rules, never with elevation. No hard offset shadows.",
         "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Corner radius is 0 everywhere except the flash and the club marks. A rounded rectangle is never correct.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do give any new section a stage: a block with a prop on the board, its glyph and number in the head, a row in the pause menu, and a count if it holds a collection.",
-      "Do alternate sides for anything that repeats as a long list of media and text, and join the items when order matters.",
-      "Do make every new button a key-cap from the existing sizes, with at most one primary per view.",
-      "Do let the page count itself: every number in the tally and the stage counts comes from the entries on the page.",
-      "Do keep mono to numbers, counters, dates, places, legends and level codes.",
-      "Do keep colour inside photographs, films and official marks.",
-      "Do honour reduced motion: the board, the markers, the tilt, the trail, the readouts and the theme crossfade all fall back to a still page."
+      "**Do** lead the first screen with Kim's portrait, large, in front of the masthead.",
+      "**Do** keep every colour on the one gray ramp and write it as a role (`rgb(var(--ink))`), so night, day and `.inverse` all work.",
+      "**Do** set every action as a square banner in Big Shoulders, uppercase, tracking at most 0.05em, with an authored SVG icon from the sprite.",
+      "**Do** give every page after the cover its running feet and every department its 4px heading rule.",
+      "**Do** alternate project features left and right, with the media bleeding off the outer edge.",
+      "**Do** put every film's play chip in the poster's bottom-left corner.",
+      "**Do** compute counts from the page itself, never type them in twice.",
+      "**Do** make every playful device optional: the hinge, drift and transitions switch off under reduced motion and scrolling alone reads everything."
     ],
     "donts": [
-      "Don't set any type larger than the 4.4rem name, in capitals, in an expanded width or in a display face.",
-      "Don't leave a stage as a narrow column of small type in an empty width; give it its own picture of the content.",
-      "Don't bring in bryllim.com's sidebar rail, pixel display face or halftone dots.",
-      "Don't add an accent colour to the interface.",
-      "Don't put a small label or kicker above a heading.",
-      "Don't give panels a thin border with a wide soft shadow; depth is the lip.",
-      "Don't theme the site on Kim's hometown or region; place names appear only as facts."
+      "**Don't** introduce a hue; colour lives only in photographs, films and official marks.",
+      "**Don't** set heavy expanded display capitals, or stretch Big Shoulders with wide tracking.",
+      "**Don't** go sparse: no big empty fields and no text below 0.9375rem for reading copy.",
+      "**Don't** round a corner other than the flash's and the club marks'.",
+      "**Don't** let a playful device cover or delay a fact.",
+      "**Don't** theme the issue on Kim's hometown or region; place names appear only as facts.",
+      "**Don't** copy bryllim.com's structure or signature devices: no sidebar rail, no pixel display font, no halftone dots.",
+      "**Don't** use emoji anywhere; icons are authored SVG only.",
+      "**Don't** change Kuro's sprite or behaviour.",
+      "**Don't** use hard offset shadows or float sections as cards."
     ]
   }
 }

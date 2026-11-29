@@ -26,8 +26,7 @@ Then visit <http://localhost:8000>.
 index.html            # the whole site
 css/styles.css        # tokens, layout, components, motion
 js/images.js          # the plate lists: images and films, one entry per project / achievement
-js/main.js            # plates, films, viewer, theme, pause menu, resume dialog, copy, tallies, year track, project tilt and trail, podium
-js/stages.js          # the stage-select board: 3D projection, marker, explored stages, HUD, minimap, toast
+js/main.js            # plates, films, viewer, editions, contents, resume dialog, copy, tallies, year line, the cover's hinge and drift, running head
 js/kuro.js            # Kuro, the cat: oneko.js sprites/idle logic (MIT) with smooth movement, wander / follow / stay modes, petting, drag, speech bubble, favicon
 assets/
   images/projects/      # one folder per project, numbered in display order
@@ -37,17 +36,15 @@ assets/
   images/_originals/    # every photo at full resolution, as delivered
   images/_unused/       # shot but not published, with the reason in git log
   films/                # project films: 720p H.264 MP4, WebP poster, WebVTT captions
-  profile/              # portrait (kim.png), Open Graph card (og.jpg)
+  profile/              # portrait: kim.png (source cutout) and kim-cover.webp (the cover's copy); Open Graph card (og.jpg)
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
 scripts/
-  render-og.py          # renders og.jpg in Blender (see below)
-  draw-iso.py           # draws the stage glyphs and the podium into index.html (see Design)
   make-phone-slide.mjs  # composes portrait phone screenshots into one landscape slide
 resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones
-DESIGN.md             # the design system: Stage select
+DESIGN.md             # the design system: KIM, No. 01
 ```
 
-Type is [Geist and Geist Mono](https://fonts.google.com/specimen/Geist) (SIL OFL), loaded from Google Fonts as variable fonts.
+Type is [Bodoni Moda](https://fonts.google.com/specimen/Bodoni+Moda) for the masthead, headings and numerals, [Big Shoulders](https://fonts.google.com/specimen/Big+Shoulders) for cover lines, folios and banners, and [Libre Franklin](https://fonts.google.com/specimen/Libre+Franklin) for text (all SIL OFL), loaded from Google Fonts as variable fonts.
 
 Kuro, the black cat, is built on [oneko.js](https://github.com/adryd325/oneko.js) by adryd (MIT, license kept in `js/kuro.js`). He sits on the page, so he scrolls with it and stays where he was left. Clicking him (tapping, on phones) cycles his modes: wander (strolls to quiet spots, never onto text or links), follow (chases your cursor, desktop only) and stay. Drag him anywhere and he stays there. Rest the cursor on him to pet him. He remembers his mode and spot between visits. His sprite sheet is `assets/kuro/jess.png`; swap that file for another 256x128 oneko-layout sheet to change his look. The favicon is his face, cropped from the same sheet at runtime; there is no committed favicon file.
 
@@ -160,15 +157,16 @@ publish a resized progressive JPEG — under about 150 KB for a cover or card,
 under about 300 KB for a gallery image, longest edge 1200 to 1600 px.
 Certificates are only resized and compressed, never cropped or retouched.
 
-**Portrait**: overwrite `assets/profile/kim.png` (transparent PNG, square).
+**Portrait**: the cover uses `assets/profile/kim-cover.webp`, a transparent
+square cutout (1000x1000) made from `assets/profile/kim.png` by a 2x Lanczos
+upscale. To change the portrait, replace both with a transparent, square
+cutout of the head and shoulders whose shoulders reach the bottom edge; the
+larger the source, the sharper the cover.
 
-**Open Graph card**: `assets/profile/og.jpg` (1200x630) is a Blender render
-of the stage board, built from the same positions, heights and palette as
-`js/stages.js`, beside the portrait, the name and the roles in Geist.
-Re-render it when the portrait or the board changes; the command and the
-fonts it needs are in the docstring of
-[scripts/render-og.py](scripts/render-og.py). It runs headless, so Blender
-only has to be installed.
+**Open Graph card**: `assets/profile/og.jpg` (1200x630) is the cover itself,
+captured in the night edition at a 1200x630 window with the running head, the
+cover banners and Kuro hidden. Re-capture it when the cover changes (any
+browser screenshot of that window size works; keep it under about 150 KB).
 
 ## Deployment
 
@@ -176,47 +174,41 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 ## Design
 
-The site plays as a monochrome level-select. Each section is a stage, 00
-Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a
-base plate, each block carrying a prop for its stage, drawn in SVG by a small
-orthographic projection in [js/stages.js](js/stages.js).
+The site is one issue of a magazine, **KIM, No. 01**, with Kim as its cover
+star. Each section is a page of the issue, numbered like one.
 
-- **Turn and travel.** Drag the board to turn it, click a block to travel
-  there, or use the arrow keys and Enter.
-- **The marker.** A marker hops to whichever stage you are reading.
-- **Explored stages.** Stages you have seen turn solid on the board, fill in
-  at the head of their section and count up in the header.
-- **Stage heads.** Each section opens with its own block, its number, a
-  one-line intro and a count of what it holds.
-- **Projects.** The five levels alternate sides, and a dotted trail runs from
-  one to the next, filling in as you scroll. With a mouse, a project's media
-  leans toward the pointer.
-- **Achievements.** The three placings stand on one 3D podium; pointing at a
-  place in the list lifts its step, and a step takes you to its trophy.
-- **Education.** The school years run along a track with a pin at today.
-- **Header and menu.** The header is a HUD with the current stage between
-  previous and next keys. Esc opens a pause menu listing every stage.
-- **Minimap.** On desktop, a small copy of the board flashes in whenever you
-  reach a new stage.
-- **Phone header.** On phones, the header shows the stage you are in once the
-  board has scrolled away.
+- **The cover.** The masthead KIM in Bodoni Moda, Kim's portrait in front of
+  it, his name as the lead cover line, cover lines with page numbers down
+  both sides, a round flash and a barcode (the site's address in Code 128).
+  With a mouse, the masthead, the portrait and the flash drift apart a little
+  as the pointer moves.
+- **The hinge.** The first stretch of scroll swings the cover open on its left
+  spine and the contents page rises underneath. It runs only when the whole
+  cover fits the window and motion is allowed; otherwise the pages simply
+  follow one another.
+- **Contents and the editor's letter.** Page 02 lists every department and
+  feature with its page number; page 03 is About, as a letter from Kim.
+- **Departments.** Education (a year line with a pin at today), Skills (the
+  kit, every tool with its official mark), Internships and trainings, and
+  Leadership and organizations.
+- **Features.** Each project is a spread: its media bleeds off one side, the
+  story and the facts sit on the other, and the sides alternate. Each feature
+  draws its stack as a cutaway by floor: interface, services, data.
+- **The honours** print inverse: a full podium with big numerals, 1, 2 and 3.
+- **The back cover** prints inverse too: the email, every way to reach Kim,
+  the colophon and the barcode.
+- **Running head and Contents.** The bar at the top reads out the page you are
+  on; Contents opens a drawer with every page, the email and the resume.
+- **Gutters and folios.** On wide screens every spread folds down the middle,
+  and every page ends with its folio numbers.
 
-Every number in the hero's tally and the stage counts is recounted from the
-page by [js/main.js](js/main.js), so adding a project or a certificate keeps
-them true.
+Every number on the cover, in the contents and in the department decks is
+recounted from the page by [js/main.js](js/main.js), so adding a project or
+a certificate keeps them true.
 
-The stage glyphs and the podium are static SVG cut from the same projection
-as the board by [scripts/draw-iso.py](scripts/draw-iso.py). After changing a
-prop in `js/stages.js`, mirror it in the script's `PROPS` (and in
-`scripts/render-og.py`) and run `python scripts/draw-iso.py` from the
-repository root; it rewrites both blocks in `index.html` in place.
-
-Explored stages are kept in `localStorage` (`kdg-stages`) between visits.
-"Reset explored stages" at the foot of the pause menu clears them.
-
-Every button is a key-cap that presses down. Type is Geist at reading size,
-with Geist Mono for numbers, dates, places and key legends. Dark is the
-default and light is the alternative. The palette is monochrome; colour
-appears only inside photographs, films and official marks.
+Actions are banners: solid or ruled rectangles set in Big Shoulders. The
+night edition (dark) is the default and the day edition (light) is the
+alternative. The palette is monochrome; colour appears only inside
+photographs, films and official marks.
 
 The full system (tokens, type, components, rules) is in [DESIGN.md](DESIGN.md).

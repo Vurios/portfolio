@@ -1,388 +1,551 @@
 ---
-name: "Adrian Kim P. De Guzman — Stage select"
-description: "A one-page portfolio played as a monochrome level-select: ten stages from Start to Contact on a 3D board you can turn, each stage with its own block and prop, key-cap controls, Geist type at reading size."
+name: "Adrian Kim P. De Guzman — KIM, Nº 01"
+description: "A one-page portfolio printed as one issue of a monochrome magazine with Kim as its cover star: a cover that swings open on its spine, a contents page and an editor's letter, departments, five feature spreads, the honours and a back cover."
 colors:
   ground-night: "#0c0c0f"
   ink-night: "#f4f4f5"
-  key-night: "#16161a"
+  stock-night: "#18181b"
+  stock-deep-night: "#1e1e22"
   rule-night: "#2a2a30"
   outline-night: "#3a3a42"
   decor-night: "#8a8a92"
   label-night: "#a0a0a8"
-  text-night: "#b8b8be"
-  block-top-night: "#24242a"
-  block-left-night: "#19191e"
-  block-right-night: "#111115"
-  ghost-top-night: "#151519"
-  ghost-side-night: "#0f0f12"
-  plate-top-night: "#131317"
-  plate-side-night: "#0e0e11"
+  secondary-night: "#b8b8be"
+  text-soft-night: "#ccccd2"
+  text-night: "#dedee2"
+  paper-night: "#16161a"
   ground-day: "#f0f0ed"
   ink-day: "#0a0a0a"
-  key-day: "#fafaf8"
+  stock-day: "#eaeae7"
+  stock-deep-day: "#e4e4e0"
   rule-day: "#d7d7d3"
   outline-day: "#c4c4c0"
   decor-day: "#808080"
   label-day: "#5e5e5e"
-  text-day: "#444444"
-  block-top-day: "#fafaf8"
-  block-left-day: "#e2e2de"
-  block-right-day: "#ccccc8"
-  ghost-top-day: "#ededea"
-  ghost-side-day: "#e0e0dc"
-  plate-top-day: "#e6e6e2"
-  plate-side-day: "#d4d4d0"
+  secondary-day: "#444444"
+  text-soft-day: "#343434"
+  text-day: "#222222"
+  paper-day: "#fafaf8"
+  barcode-stock: "#ffffff"
+  film-black: "#0a0a0a"
+  viewer-veil: "#060608"
 typography:
-  display:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 5.4vw, 4.4rem)"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "-0.04em"
-  stage-title:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 3rem)"
-    fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: "-0.04em"
-  level-title:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 2.6vw, 2.125rem)"
-    fontWeight: 600
-    lineHeight: 1.1
+  masthead:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "min(25.5vw, 41svh)"
+    fontWeight: 900
+    lineHeight: 0.8
     letterSpacing: "-0.035em"
-  entry-title:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.2rem, 1.7vw, 1.375rem)"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.02em"
-  lead:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.35vw, 1.1875rem)"
-    fontWeight: 400
-    lineHeight: 1.6
-  reading:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1.25vw, 1.125rem)"
-    fontWeight: 400
-    lineHeight: 1.7
-  body:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "15.5px"
-    fontWeight: 400
-    lineHeight: 1.6
-  button:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 500
-    lineHeight: 1.2
-  label:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "13.5px"
-    fontWeight: 400
-    lineHeight: 1.45
-  readout:
-    fontFamily: "Geist Mono, ui-monospace, Menlo, Consolas, monospace"
-    fontSize: "13px"
-    fontWeight: 500
-    lineHeight: 1.3
-    fontFeature: "tnum"
-  legend:
-    fontFamily: "Geist Mono, ui-monospace, Menlo, Consolas, monospace"
-    fontSize: "11.5px"
-    fontWeight: 500
+  display:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3.25rem, 8.4vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.03em"
+  feature-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3.25rem, 9vw, 6rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "-0.035em"
+  numeral:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3.25rem, 7vw, 5.5rem)"
+    fontWeight: 900
+    lineHeight: 0.85
+    letterSpacing: "-0.03em"
+    fontFeature: "lnum, tnum"
+  headline:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(1.6rem, 2.6vw, 2.25rem)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
+  deck:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(1.35rem, 2vw, 1.75rem)"
+    fontWeight: 700
+    lineHeight: 1.32
+    letterSpacing: "-0.01em"
+  folio:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "1.125rem"
+    fontWeight: 800
     lineHeight: 1
+    letterSpacing: "0"
+    fontFeature: "lnum, tnum"
+  cover-name:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(3rem, 4.2vw, 5rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "0.01em"
+  cover-line:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(1.9rem, 2.5vw, 2.75rem)"
+    fontWeight: 900
+    lineHeight: 0.92
+    letterSpacing: "0.01em"
+  banner:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 750
+    lineHeight: 1
+    letterSpacing: "0.045em"
+  label:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "0.05em"
+  body:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.62
+    fontFeature: "lnum"
+  body-small:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  display-long:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(2.75rem, 6.4vw, 5.25rem)"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.03em"
+  contents-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3.5rem, 9vw, 6rem)"
+    fontWeight: 900
+    lineHeight: 0.86
+    letterSpacing: "-0.03em"
+  back-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(4rem, 11vw, 6rem)"
+    fontWeight: 900
+    lineHeight: 0.84
+    letterSpacing: "-0.035em"
+  feature-title-long:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(2.1rem, 4vw, 3.4rem)"
+    fontWeight: 900
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+  honour-place:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(6rem, 14vw, 10rem)"
+    fontWeight: 900
+    lineHeight: 0.72
+    letterSpacing: "-0.04em"
+  honour-place-lead:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(9rem, 16vw, 14rem)"
+    fontWeight: 900
+    lineHeight: 0.72
+    letterSpacing: "-0.04em"
+  honour-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(2.4rem, 4.6vw, 3.75rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+  honour-title-lead:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3.25rem, 5.4vw, 5.25rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+  flash-numeral:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(3rem, 4vw, 4rem)"
+    fontWeight: 900
+    lineHeight: 0.8
+    letterSpacing: "0"
+  club-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(2rem, 3.4vw, 3rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  school-title:
+    fontFamily: "Bodoni Moda, Bodoni 72, Didot, Times New Roman, serif"
+    fontSize: "clamp(1.6rem, 2.4vw, 2.125rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  cover-name-phone:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(3rem, 13.5vw, 4.75rem)"
+    fontWeight: 900
+    lineHeight: 0.88
+    letterSpacing: "0.01em"
+  cover-given:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(1.375rem, 1.95vw, 2.125rem)"
+    fontWeight: 800
+    lineHeight: 0.88
+    letterSpacing: "0.04em"
+  cover-line-lead:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "clamp(2.6rem, 3.6vw, 3.75rem)"
+    fontWeight: 900
+    lineHeight: 0.92
+    letterSpacing: "0.01em"
+  flash-line:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "0.04em"
+  box-title:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.05em"
+  banner-sm:
+    fontFamily: "Big Shoulders, Arial Narrow, Roboto Condensed, sans-serif"
+    fontSize: "0.98rem"
+    fontWeight: 750
+    lineHeight: 1
+    letterSpacing: "0.045em"
+  dept-deck:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "clamp(1.1875rem, 1.6vw, 1.4375rem)"
+    fontWeight: 400
+    lineHeight: 1.38
+  body-compact:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  meta:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.4
+  kind:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 650
+    lineHeight: 1.45
+  cover-ear-phone:
+    fontFamily: "Libre Franklin, Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+    lineHeight: 1.4
 rounded:
-  cap: "5px"
-  small: "8px"
-  key: "10px"
-  key-large: "12px"
-  panel: "16px"
-  plate: "22px"
-  dot: "999px"
+  square: "0"
+  round: "50%"
 spacing:
-  gutter: "clamp(1.15rem, 4vw, 2.5rem)"
-  page: "76rem"
-  header: "3.5rem"
-  stage: "clamp(4.5rem, 8vw, 6.5rem)"
-  stage-head: "clamp(1.75rem, 3.2vw, 2.5rem)"
+  margin-phone: "1.25rem"
+  margin-tablet: "2rem"
+  margin-laptop: "3rem"
+  margin-wide: "4rem"
+  head: "3.5rem"
+  spread: "112rem"
+  banner-gap: "0.5rem"
+  page-top: "4.5rem"
+  page-top-wide: "6.5rem"
+  dept-top: "5rem"
+  dept-top-wide: "7.5rem"
 components:
-  key:
-    backgroundColor: "{colors.key-night}"
+  banner:
+    backgroundColor: "transparent"
     textColor: "{colors.ink-night}"
-    rounded: "{rounded.key}"
-    padding: "0.5rem 0.95rem"
-    height: "2.5rem"
-    typography: "{typography.button}"
-  key-primary:
+    typography: "{typography.banner}"
+    rounded: "{rounded.square}"
+    padding: "0.55rem 1.1rem 0.5rem"
+    height: "2.75rem"
+  banner-hover:
     backgroundColor: "{colors.ink-night}"
     textColor: "{colors.ground-night}"
-    rounded: "{rounded.key}"
-    padding: "0.5rem 0.95rem"
-    height: "2.5rem"
-    typography: "{typography.button}"
-  key-quiet:
-    backgroundColor: "transparent"
-    textColor: "{colors.text-night}"
-    rounded: "{rounded.key}"
-    padding: "0.5rem 0.95rem"
-    height: "2.5rem"
-  key-large:
-    rounded: "{rounded.key-large}"
-    padding: "0.65rem 1.15rem"
-    height: "2.875rem"
-  key-small:
-    rounded: "{rounded.small}"
-    padding: "0.35rem 0.7rem"
-    height: "2.1rem"
-  cap:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.text-night}"
-    rounded: "{rounded.cap}"
-    padding: "0.18rem 0.35rem"
-    typography: "{typography.legend}"
-  class-chip:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "{rounded.small}"
-    padding: "0.3rem 0.7rem"
-    typography: "{typography.button}"
-  stage-count:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.text-night}"
-    rounded: "{rounded.small}"
-    padding: "0.32rem 0.65rem"
-    typography: "{typography.label}"
-  level-badge:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "{rounded.cap}"
-    padding: "0.2rem 0.45rem"
-    typography: "{typography.readout}"
-  stack-item:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "7px"
-    padding: "0.14rem 0.5rem"
-    typography: "{typography.label}"
-  skill-slot:
+  banner-ink:
+    backgroundColor: "{colors.ink-night}"
+    textColor: "{colors.ground-night}"
+    typography: "{typography.banner}"
+    rounded: "{rounded.square}"
+    padding: "0.55rem 1.1rem 0.5rem"
+    height: "2.75rem"
+  banner-ink-hover:
+    backgroundColor: "{colors.text-soft-night}"
+    textColor: "{colors.ground-night}"
+  banner-lg:
+    typography: "{typography.banner}"
+    rounded: "{rounded.square}"
+    padding: "0.65rem 1.35rem 0.6rem"
+    height: "3.25rem"
+  banner-sm:
+    typography: "{typography.banner-sm}"
+    rounded: "{rounded.square}"
+    padding: "0.45rem 0.85rem 0.4rem"
+    height: "2.375rem"
+  banner-icon:
+    rounded: "{rounded.square}"
+    width: "2.75rem"
+    height: "2.75rem"
+  stack-chip:
     backgroundColor: "{colors.ground-night}"
     textColor: "{colors.ink-night}"
-    rounded: "{rounded.key-large}"
-    padding: "0.75rem 0.4rem 0.6rem"
-    height: "5.6rem"
-  inventory:
-    backgroundColor: "{colors.key-night}"
-    rounded: "{rounded.panel}"
-  pod-row:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "14px"
-    padding: "0.85rem 1rem 0.85rem 0.85rem"
-  cert-card:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "{rounded.panel}"
-  menu-panel:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "{rounded.panel}"
-    padding: "1.1rem"
-  finale-plate:
-    backgroundColor: "{colors.key-night}"
-    textColor: "{colors.ink-night}"
-    rounded: "{rounded.plate}"
-    padding: "3rem"
-  toast:
+    typography: "{typography.body-small}"
+    rounded: "{rounded.square}"
+    padding: "0.3rem 0.6rem 0.28rem"
+  honour-chip:
+    backgroundColor: "{colors.ink-day}"
+    textColor: "{colors.ground-day}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.square}"
+    padding: "0.3rem 0.6rem"
+  film-chip:
+    backgroundColor: "{colors.film-black}"
+    textColor: "{colors.barcode-stock}"
+    typography: "{typography.banner}"
+    rounded: "{rounded.square}"
+    padding: "0.3rem 1.05rem 0.3rem 0.3rem"
+  flash:
     backgroundColor: "{colors.ink-night}"
     textColor: "{colors.ground-night}"
-    rounded: "{rounded.panel}"
-  plate:
-    rounded: "{rounded.panel}"
-  header:
-    backgroundColor: "rgba(12, 12, 15, 0.86)"
-    height: "{spacing.header}"
+    rounded: "{rounded.round}"
+    width: "clamp(7.5rem, 10vw, 9.5rem)"
+    padding: "0.6rem"
+  flash-short:
+    backgroundColor: "{colors.ink-night}"
+    textColor: "{colors.ground-night}"
+    rounded: "{rounded.round}"
+    width: "clamp(6.25rem, 30%, 8.5rem)"
+    padding: "0.6rem"
+  running-head:
+    backgroundColor: "{colors.ground-night}"
+    textColor: "{colors.secondary-night}"
+    typography: "{typography.label}"
+    height: "{spacing.head}"
+    padding: "0 var(--margin)"
+  contents-panel:
+    backgroundColor: "{colors.ground-night}"
+    textColor: "{colors.ink-night}"
+    rounded: "{rounded.square}"
+    width: "min(36rem, 100%)"
+    padding: "1.25rem 2.5rem 2.5rem"
+  barcode:
+    backgroundColor: "{colors.barcode-stock}"
+    textColor: "{colors.ink-day}"
+    rounded: "{rounded.square}"
+    padding: "0.55rem 0.7rem 0.45rem"
 ---
 
-# Design System: Adrian Kim P. De Guzman — Stage select
+# Design System: Adrian Kim P. De Guzman — KIM, Nº 01
 
 ## Overview
 
-**Creative North Star: "Stage Select"**
+**Creative North Star: "The Night Edition"**
 
-The portfolio plays like the level-select screen of a monochrome game. Ten stages run from 00 Start to 09 Contact. A 3D board in the hero maps them as blocks climbing a base plate, joined by a dotted trail, and a small octahedron marker hops to whichever stage you are in. Every block carries a prop that says what its stage holds: a landing ring, a small figure, a mortarboard, cubes, a briefcase, a gate, a stack of plates, a podium, a certificate frame and the finish flag. Each stage opens with its own block lifted off the board. Stages you have seen stay explored: their blocks turn from dashed outline to solid, their heads fill in, the meter counts up, and all of it persists between visits. Every control is a key-cap that depresses, Esc pauses, and keyboard legends are printed caps.
+The portfolio is one issue of a magazine with Kim as its cover star. The visitor meets his face on a cover with a masthead behind his head and cover lines carrying page numbers; one scroll swings that cover open on its left spine onto the contents and an editor's letter; then come departments (education, the kit, internships, organizations), five feature spreads with their films, the honours printed inverse, the certificates, and a back cover with the email. Every page carries its folio and running foot, and the running head reads out where you are.
 
-The world is generous on the page by Kim's ruling of 2026-11-29, which came in two parts. The gallery's heavy expanded capitals were "too much", so the type is Geist in sentence case and never shouts. The quiet first pass that followed left "too much white space" and type that was too small, so the name, stage titles and project names now carry real weight and size, sections sit closer together, and every stage fills its width with its own picture of the content: a podium for the three placings, a year track for school, an inventory for the skills, alternating levels on a trail for the projects. The game layer invites play but never stands between a recruiter and the facts; scrolling alone walks every stage, and every count on the page is recounted from the page.
+The press run is monochrome on one gray ramp. The night edition (near-black pages, white ink) is the default; the day edition is its light twin, and the honours and back cover print in the other edition's ramp. Colour exists only inside photographs, films and official marks. The type does the dressing: Bodoni Moda Black for the masthead, headings and the big numerals, Big Shoulders for every cover line, folio, banner and label, Libre Franklin for reading text. The page is dense in the way a magazine is dense: large faces at reading size, rules and folios everywhere, no big empty fields and no small print.
 
-The world refuses the static developer-portfolio scroll and the gallery wall it replaced. It also keeps clear of bryllim.com's signature devices: the sidebar rail, the pixel display face and halftone dots.
+Play is welcome and always optional: the hinge, the drifting cover layers, the folio readout, the Contents overlay, films that play in place, and Kuro the pixel cat. Scrolling alone reads the whole issue, and nothing playful sits between a visitor and a fact.
 
 **Key Characteristics:**
-- A turnable isometric board (SVG, orthographic, painter-sorted) as the hero's right column, one block and one prop per stage, on a faint floor grid drawn along the board's own axes.
-- Stage heads built from that stage's block (a glyph cut from the same projection), a mono stage number at title size, the Geist title, a one-line intro and a key-face count ("34 skills").
-- A HUD header: stage readout between previous and next keys, ten explored pips, Resume, day/night and Menu (Esc).
-- Key-caps with a pressed lip on every button; panels that hold collections (inventory, highlights, podium rows, certificates, the contact plate) use the same lip.
-- Projects as levels that alternate sides, joined by a dotted trail that fills in ink as you scroll.
-- A 3D podium for the three placings, a year track with a "now" pin for school, an inventory of skill slots, certificates held in frames.
-- A pause menu, a minimap that flashes in on each new stage, and a completion toast.
+- Kim's cutout portrait leads the first screen, large, his head over the masthead's lower third and dissolving into the page at its foot.
+- One gray ramp, two editions (night default, day), with `.inverse` pages printed in the opposite edition.
+- Three faces with fixed jobs: Bodoni Moda (masthead, headings, numerals), Big Shoulders (cover lines, folios, banners, labels), Libre Franklin (text).
+- Folios and running feet on every page after the cover; a live folio in the running head.
+- Square corners and solid rectangular banners; the only round shapes are the flash and the club marks.
+- Wide screens fold every spread down a centre gutter; project features alternate sides.
 
 ## Colors
 
-Monochrome in both themes: one gray ramp per theme, no accent, night as the default.
+A single neutral ramp printed twice, near-black and white ink at night, warm-white paper and black ink by day; the only colour is what photographs, films and official logos bring with them.
+
+The ramp lives on `:root` as raw RGB channels (`--bg`, `--ink`, `--gray-50` to `--gray-800`, `--paper`) and is applied as `rgb(var(--ink) / alpha)`. Components name roles, never editions: write `rgb(var(--ink))`, not a hex, and the same rule reads correctly on night pages, day pages and inverse pages.
 
 ### Primary
-- **Ink** (night {colors.ink-night}, day {colors.ink-day}): headings, the primary key (filled), an explored stage's block top, the explored trails on the board and between projects, the marker's lit facets, the hot podium step, the toast.
+- **Ink, night** (ink-night): headings, masthead, banners, the 4px section rules, folios and every filled banner on the night edition.
+- **Ink, day** (ink-day): the same jobs on the day edition and on inverse pages at night.
 
 ### Neutral
-- **Ground** ({colors.ground-night} / {colors.ground-day}): the page, and the wells of the skill slots and highlight icons. Never pure black or white.
-- **Key Face** ({colors.key-night} / {colors.key-day}): key-caps, caps, class chips, counts, level badges, stack items, the inventory, the highlights panel, podium rows, certificate cards, the contact plate, the pause menu and minimap.
-- **Rule** ({colors.rule-night} / {colors.rule-day}): the line under each stage head, dividers between entries, shelves and contact rows; plate borders.
-- **Outline** ({colors.outline-night} / {colors.outline-day}): key borders and key lips, panel borders, the board's grid dots.
-- **Decor Gray** ({colors.decor-night} / {colors.decor-day}): the stage number set at title size, unexplored block edges, ghost numbers, the unlit trail dots. As text it only appears at title size, where it clears 3:1.
-- **Label Gray** ({colors.label-night} / {colors.label-day}): fact labels, categories, dates, captions, issuers (5.7:1 or better on the ground).
-- **Text Gray** ({colors.text-night} / {colors.text-day}): reading text and quiet keys (8.5:1 or better on the ground).
-- **Block faces**: three tones per block, chosen by which way the face turns: top ({colors.block-top-night} / {colors.block-top-day}), left ({colors.block-left-night} / {colors.block-left-day}) and right ({colors.block-right-night} / {colors.block-right-day}). Unexplored blocks drop to the ghost pair ({colors.ghost-top-night}, {colors.ghost-side-night} / {colors.ghost-top-day}, {colors.ghost-side-day}). The base plate takes its own pair ({colors.plate-top-night}, {colors.plate-side-night} / {colors.plate-top-day}, {colors.plate-side-day}). The podium and the stage glyphs use the same faces.
+- **Ground, night / day** (ground-night, ground-day): the page itself; also the text colour inside filled ink banners and the flash.
+- **Stock, night / day** (stock-night, stock-day; `--gray-50`): placeholder fills, image wells, the highlights box behind the editor's letter, the club-mark disc.
+- **Deep stock** (stock-deep-night, stock-deep-day; `--gray-100`): the flat stock under contained carousel images, the resume page, the cover's studio glow falloff.
+- **Rule** (rule-night, rule-day; `--gray-200`): 1px hairlines between fact rows, contents entries, jobs and certificates; the spread gutter; the running head's bottom edge.
+- **Outline** (outline-night, outline-day; `--gray-300`): stack-chip borders, the barcode box, the pull quote's lower rule, scrollbar thumbs.
+- **Decor** (decor-night, decor-day; `--gray-400`): link underlines at rest and the cutaway's ground hatching. Decorative only; never text.
+- **Label** (label-night, label-day; `--gray-500`): fact labels, running feet, page references on cover lines, the issue tag. 5.7:1 on the day ground.
+- **Secondary** (secondary-night, secondary-day; `--gray-600`): roles, decks under cover lines, captions, meta lines, the running head's department.
+- **Soft text** (text-soft-night, text-soft-day; `--gray-700`): department decks, bullets, school and honour meta; also the ink banner's hover fill.
+- **Text** (text-night, text-day; `--gray-800`): long reading text in the letter, features and fact values.
+- **Paper** (paper-night, paper-day): the resume dialog's sheet.
+
+### Fixed stock
+- **Barcode stock** (barcode-stock): the white box behind the Code 128 barcode, white in both editions, as on a real cover; also the play square inside the film chip.
+- **Film black** (film-black): the film play chip and the ground of a playing film; it sits on photographs, so it does not follow the edition.
+- **Viewer veil** (viewer-veil): the image viewer's backdrop at 0.92 and the Contents and resume backdrops at 0.62 and 0.78. The viewer's chrome is always dark, whatever the edition.
 
 ### Named Rules
-**The Colour-in-the-Work Rule.** The interface never carries colour. Photographs, films, the portrait and official marks are the only colour on the page. Skill logos rest in grayscale and take their own colours on hover. The film chip and the viewer use literal white and near-black because they sit over imagery, not over the ground.
+**The Colour-Only-In-Pictures Rule.** No hue is ever introduced by the system. Colour appears only inside photographs, films and official marks; skill logos are grayscale at 0.8 opacity until hovered.
 
-**The Night Default Rule.** Night is the default theme; day is the same ramp turned over. Tokens are raw RGB channels (`--ink: 244 244 245`) so that any use can apply alpha at the point of use. Board edges are ink at 0.5 alpha by night and 0.78 by day.
+**The Two Editions Rule.** Night is the default, day is the alternative, and both are the same ramp. A new component is correct only if it reads in night, day and `.inverse` without a single edition-specific value.
+
+**The Inverse By Tone Rule.** The honours and the back cover print in the opposite edition through the `.inverse` token sets. Inverse is chosen for weight in the issue, not as decoration; don't add inverse pages to break up length.
 
 ## Typography
 
-**Display Font:** Geist (with ui-sans-serif, system-ui)
-**Body Font:** Geist
-**Label/Mono Font:** Geist Mono (with ui-monospace, Menlo, Consolas)
+**Display Font:** Bodoni Moda (with Bodoni 72, Didot, Times New Roman)
+**Label Font:** Big Shoulders (with Arial Narrow, Roboto Condensed)
+**Body Font:** Libre Franklin (with Helvetica Neue, Helvetica, Arial)
 
-**Character:** a neutral, precise grotesque paired with its own mono. The mono reads as the game's HUD, the sans as everything a person reads.
+All three load from Google Fonts in one request: Bodoni Moda 500 to 900 with optical size, Big Shoulders 500 to 900 with optical size, Libre Franklin 400 to 700.
+
+**Character:** A high-contrast Didone for the voice of the magazine, a tall condensed grotesk for everything a newsstand cover shouts in capitals, and a sturdy workaday sans for reading. The masthead is the one loud moment; the rest is loud only in size, never in width.
 
 ### Hierarchy
-- **Display** (600, {typography.display.fontSize}, line-height 1, -0.04em): Kim's name in the hero, on two lines from 560px ("Adrian Kim P." / "De Guzman"). Nothing on the page is larger.
-- **Stage Title** (600, {typography.stage-title.fontSize}, -0.04em): one per stage. The stage number sits on the same line at the same size, in Geist Mono 400 and decor gray.
-- **Level Title** (600, {typography.level-title.fontSize}, -0.035em): project names, with the level badge on the same line; honour placings at clamp(1.5rem, 2.4vw, 2rem).
-- **Entry Title** (600, {typography.entry-title.fontSize}): schools, internships and organizations; certificate and podium-row names at 16 to 16.5px.
-- **Lead** (400, {typography.lead.fontSize}, line-height 1.6): the hero introduction, stage intros (1 to 1.125rem), the contact line, and project one-liners at weight 500.
-- **Reading** (400, {typography.reading.fontSize}, line-height 1.7, 62ch at most): About. Its first paragraph is ink, the rest text gray.
-- **Body** (400, 15.5px, line-height 1.6 to 1.68, 62ch at most): project text, bullets and descriptions.
-- **Label** (400, 13.5 to 14.5px): fact labels, project categories, captions, issuers, counts' words.
-- **Readout** (Geist Mono 400 to 500, 12.5 to 13.5px, tabular figures): years and dates, level codes, counts' numbers, carousel tallies, places ("1st"), running times inside keys.
-- **Legend** (Geist Mono 500, 11.5px): the printed caps (Esc, Enter, arrows). The single size under 12px; it lives inside a cap, never loose in a sentence.
+- **Masthead** (Bodoni Moda 900, `min(25.5vw, 41svh)` on desktop and `min(40vw, 13rem)` on phones, line-height 0.8, -0.035em): "KIM" on the cover, about 55% of the window width at 1440, bounded by the window's height. Repeated small (900, 1.75rem) in the running head and large in the colophon.
+- **Display** (Bodoni Moda 800, `clamp(3.25rem, 8.4vw, 6rem)`, 0.9): department titles, the Contents title (900), the letter title, the back cover title (900, up to 6rem).
+- **Feature title** (Bodoni Moda 900, `clamp(3.25rem, 9vw, 6rem)`, 0.88): each project's name. Long names drop to `clamp(2.1rem, 4vw, 3.4rem)`.
+- **Numeral** (Bodoni Moda 900, `clamp(3.25rem, 7vw, 5.5rem)`, 0.85, lining tabular figures): job years, school years, the kit counts, the flash's number, the honours' places (up to 14rem for the Grand Champion), drop caps (4.35em in the letter, 3.55em in features).
+- **Headline** (Bodoni Moda 700, `clamp(1.6rem, 2.6vw, 2.25rem)`, 1.08): job titles, school titles, club names (800), certificate titles.
+- **Deck** (Bodoni Moda 700, `clamp(1.35rem, 2vw, 1.75rem)`, 1.32): a feature's one-line deck and the pull quote.
+- **Folio** (Bodoni Moda 800, 1.125rem, lining tabular figures): page numbers in the running head, running feet, contents list (900, 2.25rem), cover-line page refs, carousel counts.
+- **Cover name** (Big Shoulders 900, `clamp(3rem, 4.2vw, 5rem)`, 0.88, uppercase): the h1, surname on one line, given names above at about 40% the size.
+- **Cover line** (Big Shoulders 900, `clamp(1.9rem, 2.5vw, 2.75rem)`, 0.92, uppercase): the four cover lines; the lead line runs larger (`clamp(2.6rem, 3.6vw, 3.75rem)`).
+- **Banner** (Big Shoulders 750, 1.0625rem, 0.045em, uppercase): every button and action link, the film chip, the contents list's department names (800, 1.375rem).
+- **Label** (Big Shoulders 700, 0.9375rem, 0.05em, uppercase): fact labels, running feet, the running head's department, captions under media, kit group names (800, 1.375rem).
+- **Body** (Libre Franklin 400, 1.0625rem, 1.62): reading text; letter and features hold to about 38rem.
+- **Body small** (Libre Franklin 600, 0.9375rem, 1.4): decks under cover lines, captions, meta, stack chips. This is the smallest reading size for new work.
+
+### Supporting roles
+Each of these is a sized variant of a role above, kept to its own selector:
+- **Long titles** (display-long, feature-title-long): department and project names too long for their usual size.
+- **Page titles** (contents-title, back-title): Contents on page 02 and Contact on the back cover, Bodoni 900.
+- **Honours** (honour-place, honour-place-lead, honour-title, honour-title-lead): the place numerals and award titles; the lead sizes belong to the Grand Champion from 1024px.
+- **Section headlines** (school-title, club-title): school names (700) and organization names (800) in Bodoni.
+- **Cover parts** (cover-name-phone, cover-given, cover-line-lead, flash-numeral, flash-line): the h1 on the centred cover, the given names above the surname, the lead cover line, and the flash's number and line.
+- **Small capitals** (banner-sm, box-title): small banners in the running head and under media; the highlights box title.
+- **Text variants** (dept-deck, body-compact, meta, kind): department and back-cover decks, fact values and the phone cover lead, the contents issue line and kit items, a feature's kind line.
+- **Cover ear, phone** (cover-ear-phone, 0.8125rem): the cover's ear lines below 560px. It ships below the 0.9375rem reading floor and is recorded as built, an open finding, not a size for new work.
 
 ### Named Rules
-**The Clear Voice Rule.** Type is big enough to read at a glance and never shouts: the name tops out at 4.4rem, stage titles at 3rem, project names at 2.125rem, and reading text never drops below 15.5px. Weight steps (600 for titles, 500 for names in rows, 400 for reading) do the emphasis; nothing is set in capitals, expanded widths or a display face.
+**The Capped Tracking Rule.** Big Shoulders is always uppercase and never tracked wider than 0.05em. It is condensed by design; width comes from size, never from letter-spacing or an expanded cut.
 
-**The Mono Means Measure Rule.** Geist Mono is for numbers, counters, dates, places, key legends and level codes, the things a HUD would show. Labels, roles, categories, sentences, names and buttons are Geist.
+**The One Loud Moment Rule.** The masthead is the only element allowed to dominate a screen by sheer mass. Display headings are big but sit inside their page, under a 4px rule, with text beside or beneath them.
+
+**The Three Jobs Rule.** Bodoni for voice and numbers, Big Shoulders for capitals and labels, Libre Franklin for sentences. Never set a sentence in Big Shoulders or a label in Bodoni.
 
 ## Layout
 
-One centred column, 76rem wide at most, with fluid gutters ({spacing.gutter}) and a fixed 3.5rem header. Each stage opens with {spacing.stage} of space; its head ends on a rule and puts {spacing.stage-head} before the content. The hero is at most 52rem tall, so the first stage is already in reach.
+The page is a stack of magazine pages under a fixed 3.5rem running head. The outer margin steps with the window: 1.25rem on phones, 2rem from 640px, 3rem from 1024px, 4rem from 1440px. Spreads and departments are capped at 112rem and centred.
 
-- **Hero:** from 960px it splits into two columns, the player on the left (0.92 parts) and the board on the right (1.08 parts). The tally under the actions is two columns, four from 1100px. Below 960px the board follows the tally.
-- **Stage head:** glyph, heading (number, title, intro) and count on one row from 760px; below that the count drops under the intro.
-- **Education:** the year track spans the width; the schools sit under their own stretch of it from 760px (senior high on the left third, BSIT on the right two thirds).
-- **Inventory:** one shelf per kind, the shelf name in a 12.5rem column beside its slots from 900px; slots fill the rest at 5.6rem or more each, four to a row on phones.
-- **Levels** (projects): plate and body side by side from 960px (1.22 to 1), alternating which side the plate takes, with the trail running through the gaps. Stacked below 960px, without the trail.
-- **Podium:** the drawing and its legend side by side from 900px. The featured honour then sits plate-left; the other two pair up from 960px.
-- **Certificates:** a grid of framed cards, 17.5rem or more each.
-- **Header:** the HUD shows from 900px and the pips from 700px. Below 900px the brand hands its place to the current stage's readout once the board scrolls away. Below 560px the brand shortens to "Kim De Guzman".
-- **Minimap:** fixed bottom-left, from 1000px on hover-capable devices only.
+From 1024px every spread and department becomes two pages separated by a centre gutter: a 1px rule plus a soft 3rem fold shadow that starts under the department's heading rule and fades out before the foot. Only bleed media crosses it. Pages carry 4.5rem of top padding (6.5rem wide); departments 5rem (7.5rem wide). Every department opens with a heading block: the title and its deck side by side on wide screens, closed by a 4px ink rule, then `clamp(2.5rem, 5vw, 4rem)` of space.
+
+Feature spreads alternate: odd features put the media on the left page, even ones on the right, and the media bleeds off that page's outer edge and stays sticky under the running head while the text scrolls. Jobs, schools, clubs and honours use the same two-page grid with `2 × margin` between columns. The honours run full bleed in inverse, the Grand Champion across both pages with its place numeral at up to 14rem.
+
+The cover is one window tall from 1100 × 600 up: cover lines down the left (the lead line) and right (three, the barcode at their foot), the masthead centred behind the portrait, the name, roles, lead and banners bottom left, the flash on his shoulder. Windows 760px tall or less drop the lead paragraph and the right-hand decks. Below 1100px wide, or under 600px tall, the cover centres: masthead, portrait with two cover lines beside the head, the name over the faded suit, banners. Under 600px tall (a phone on its side) the flash moves up beside his head, onto the masthead's corner, so it never covers the name.
+
+Running feet close every page after the cover: page numbers in Bodoni at both ends, the department in Big Shoulders between, pushed to the page's foot with `clamp(3.5rem, 7vw, 5.5rem)` of space above.
 
 ### Named Rules
-**The Alternating Levels Rule.** Projects never repeat one layout down the page: each level flips the side its media sits on, and the trail between them makes the order a path, not a list.
+**The Alternating Spread Rule.** Project features alternate sides; never repeat one feature layout down the page.
+
+**The Fold Rule.** On wide screens nothing but a bleed image crosses the centre gutter. Text, rules and chips keep to their page.
+
+**The Full Page Rule.** No large empty fields. If a page has room, the type gets bigger or the page gets shorter; space is not left as a gesture.
 
 ## Elevation & Depth
 
-Depth lives in the board, the glyphs, the podium and the key lips, not in floating panels. Surfaces sit flat on the ground. A key-cap's lip is an inset line at its foot that disappears when it is pressed; a panel that holds a collection carries a deeper lip of the same colour.
+Pages are flat print. Depth is physical and specific: it comes from paper and hinges, never from floating cards. The cover is a page with real perspective: as it swings it darkens toward its free edge and casts a shadow along the spine onto the page beneath. Certificates are clippings laid on the page, tilted -1.5deg with a soft drop shadow that lifts on hover. The cover's portrait sits in a radial studio glow, the only lit thing on a night page.
 
 ### Shadow Vocabulary
-- **Key lip** (`box-shadow: inset 0 -2px 0 rgb(var(--gray-300))`): every key-cap, class chip, count, podium row and the year track's segments. Caps, level badges and the avatar use -1.5px to -2px; the inventory, highlights panel, certificate cards and pause menu -3px; the contact plate -4px. Pressing a key moves it down 1.5px and removes the lip.
-- **Paper** (`filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.22))`): a certificate image inside its frame, the paper standing off the card.
-- **Overlay** (`0 30px 70px -26px rgb(0 0 0 / 0.6)` on the toast; `0 10px 16px -10px rgb(0 0 0 / 0.45)` with the lip on the minimap; `0 14px 30px -14px rgb(0 0 0 / 0.7)` on the film chip): things that float above the page.
-- **Header** (86% ground with a 12px backdrop blur and a rule underneath): the HUD over scrolling content.
+- **Clipping** (`box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.55)`, hover `0 18px 32px -14px rgb(0 0 0 / 0.6)`): certificates laid on a page; the listing thumbnails use a smaller cut (`0 8px 18px -10px`).
+- **Chip lift** (`box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.8)`): the film play chip over its poster.
+- **Panel edge** (`box-shadow: -30px 0 60px -30px rgb(0 0 0 / 0.6)`): the Contents panel's left edge over the veiled page.
+- **Viewer** (`box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9)`): images and films in the viewer.
+- **Spine** (gradients, not box-shadow): the hinge darkening `rgb(0 0 0 / 0.15)` to `0.55` across the turning cover, and the 40vw spine shadow on the page beneath fading as `--open` rises.
 
 ### Named Rules
-**The Lip, Not the Lift Rule.** Controls and panels show depth by a pressed lip, never by a drop shadow. A panel with a thin border and a wide soft shadow is not part of this world.
+**The Paper Not Plastic Rule.** Shadows belong to physical objects (a clipping, a chip on a photo, a turning page). Rows, banners, chips and sections are flat; separate them with rules, never with elevation. No hard offset shadows.
 
 ## Shapes
 
-The page uses six radii: 5px caps and badges ({rounded.cap}), 8px small keys, class chips and counts ({rounded.small}), 10px keys, menu rows and track segments ({rounded.key}), 12px large keys, skill slots and the film chip ({rounded.key-large}), 16px plates, panels, cards, the board and the toast ({rounded.panel}), and 22px for the contact plate ({rounded.plate}). Pips and the status dot are round ({rounded.dot}).
+Square corners throughout: banners, chips, image wells, carousels, the Contents panel, the resume dialog, the barcode box, the track segments. Structure comes from rules: 4px ink rules close department heads and open the contents, the letter, the highlights, the kit groups and the back cover's grid; 1px rule-gray hairlines divide rows; 2px ink borders outline banners.
 
-The board, the stage glyphs and the podium share one isometric projection (yaw 38°, pitch 35°). Their edges are 1px, solid when explored and dashed 3 on 3 when not. The selection cursor is a small right-pointing triangle cut with a clip-path; it marks the current row of the pause menu.
+Only two things are round: the flash (a round sticker rotated -10deg, straightening to -3deg on hover) and the club marks (official logos cropped in a 6.5rem disc). The feature cutaway draws a stack as a building: 2px walls, 3px floor lines, a 7px foundation, a triangular roof and a hatched ground.
+
+### Named Rules
+**The Square Corner Rule.** Corner radius is 0 everywhere except the flash and the club marks. A rounded rectangle is never correct.
 
 ## Components
 
-### Key-caps (buttons)
-- **Shape:** 10px corners ({rounded.key}), 2.5rem tall (2.875rem large, 2.1rem small), with a 1px outline border and the lip at the foot.
-- **Default:** key face, ink text, Geist 500 at 14px. Hover firms the border to decor gray. Active presses the key down 1.5px and flattens the lip.
-- **Primary:** filled ink with ground-coloured text and no lip; one per view at most (Email Kim, Send an email, Watch the trailer).
-- **Quiet:** no border or face until hover, in text gray (Resume in the header, Source).
-- **Icon:** square, 2.5rem (2.875rem in the hero, 2.1rem small), with an authored SVG icon.
-- A running time or count rides inside the key in mono at 70% opacity ("Watch the trailer 0:57").
-
-### Caps (key legends)
-Small printed keys for keyboard hints (Esc, Enter, arrows): key face, 5px corners, a 1.5px lip, Geist Mono 500 at 11.5px in text gray.
-
-### Stage head (signature)
-The stage's own block from the board, drawn as an SVG glyph from the same projection with the prop that stands on it, its top filled with ink once the stage is explored (it hops when that first happens). Beside it the stage number in Geist Mono at title size, decor gray, then the title; under them a one-line intro in the lead style; on the right a key-face count ("34 skills", "5 shipped", "3 podiums", "6 collected") whose number is recounted from the page. A rule closes the head. The number earns its place because it is the block's number on the board and in the HUD.
-
-### Board
-An SVG drawn by a custom orthographic projection: faces sorted back to front, and only faces turned to the viewer drawn. A base plate with a dot grid; a dotted trail that lights in ink between explored stages; one block per stage, each taller than the last, with its prop. The selected block's top fills with ink; hover lifts a block and greys its top; unexplored blocks are ghosts in dashed outline. Drag turns the board with inertia, double-click resets it, arrow keys choose and Enter travels. A tag above the marker names the stage, and a live region announces it. Behind it a faint grid runs along the board's two axes and fades out away from it.
-
-### Marker
-An octahedron with four facet tones lit from upper left. It drops in on load, hops between stages in an arc with squash on landing, spins slowly, bobs, and casts a soft shadow on the block below. Smaller copies stand over the podium's first place and mark "now" on the year track, bobbing. Under reduced motion they hold still.
-
-### Player and tally
-The hero's left column: avatar and status line, the name, the roles as class chips (key face, 8px corners, 2px lip), the lead, the actions, and the tally: four ways in (projects shipped, podium finishes, internships and trainings, certificates), each an icon, a mono count and a label, all recounted from the page.
-
-### Year track
-A rail for August 2021 to mid-2027 with a key-face segment per school, hatched up to today; a "now" pin set by script; mono years underneath. The schools sit under their own segments. Decorative to assistive tech, since the entries carry the same facts.
-
-### Inventory
-One key-face panel with a shelf per kind of skill: the shelf name and a mono count, then slots. A slot is a 12px well in ground colour holding a 26px logo above its name; the logo is grayscale until hover, when it takes its own colour and the slot rises 2px. Systems skills are wide slots with an authored line icon.
-
-### Level
-A project: a 16px plate carousel (images contained on a blurred copy of themselves, a tally in mono and small prev/next keys underneath), then the body: the level title with its badge (6-1 to 6-5), the category in label gray, a one-line description, fact rows (label, value) with the build as stack items, and actions. With a fine pointer the plate leans up to 3° toward the pointer with a soft sheen; it stays still for touch, reduced motion and a playing film. Films are slides with a white chip in the poster's bottom-left corner ("Play trailer · 0:57", "Play launch film · 2:54"), the same place for every film, that play where they sit.
-
-### Level trail
-On wide screens a dotted path runs from under each project's plate, across the gap, into the next plate: down, across, down, with rounded corners, 15px between dots. Dots fill in ink as they pass 62% of the viewport. Decorative.
-
-### Podium
-The three placings as one 3D podium (second, first, third) from the board's projection, numbered on the front faces, the marker over first place. Beside it a legend of key-face rows, each a mono place in a ground well, the award and the event; a row links to its trophy. Pointing at a row lifts its step and fills its top; pointing at a step heats its row, and a step goes to its trophy.
-
-### Highlights
-A key-face panel of rows, each an icon in a ground well (podium or medal), the highlight in Geist 500 and its context in label gray, linking to where it is shown.
-
-### Certificate card
-A key-face card with a 3px lip: the certificate whole in a gray-50 frame, standing off it with the paper shadow, then title, issuer and a mono year. Hover lifts the card 3px and turns the paper slightly. It opens the viewer.
-
-### Contact plate
-The last stage as a plate of its own: 22px corners, a 4px lip, 3rem of padding from 960px (2.25rem from 640px, 1.4rem on phones), the floor grid fading in from its corner, the finish block with its flag, the line, the address at up to 2.25rem, the keys, and the contact rows.
-
-### Navigation
-- **HUD:** the stage readout (mono number, Geist name) animates in like a level card on every change, between previous and next icon keys. Ten pips fill as stages are explored, beside the mono count "04/10".
-- **Pause menu** (Esc or Menu): a blurred overlay with a 16px key-face panel, the ten stages as rows with the selection cursor, explored state and the current stage marked, and the contact keys, theme key and reset underneath.
-- **Minimap:** a small copy of the board that slides in for three seconds at each new stage once the hero is gone, so the marker's hop stays visible.
-- **Phone header:** the brand gives way to the current stage's number and short name once the board has scrolled away.
+### Banners
+Solid or ruled rectangles set like a cover banner; every action in the issue is one.
+- **Shape:** square (0), 2px ink border, min height 2.75rem; small 2.375rem; large 3.25rem; icon-only banners are square.
+- **Ink banner:** filled ink, ground-coloured text. The primary action of a screen ("Email Kim", "Watch the trailer", "Contents"). Hover fills soft text gray.
+- **Ruled banner:** transparent with an ink border; hover fills ink and flips the text to ground.
+- **Quiet banner:** borderless until hover, when the ink border appears ("Source", the running head's Resume).
+- **Press:** 1px drop on `:active`; 180ms colour transitions.
+- **Icons:** authored SVG from the sprite, 24 grid, 1.75 stroke, sized to about 1.05rem. A `meta` span carries running times in tabular figures at 0.72 opacity.
+- **In the viewer:** banners always sit on the viewer's dark ground (near-black fill, white 85% border, white hover).
 
 ### Chips
-Class chips (roles) and stage counts are key-face chips with a lip. Stack items are flat key-face chips without one. Entry tags ("Internship") are outlined only.
+- **Stack chip:** ground fill, 1.5px outline border, Libre Franklin 600 at 0.9375rem. Used in fact rows and cutaway floors.
+- **Honour chip:** filled ink with ground text, the list of what an award was won for.
+- **Tag:** Big Shoulders 700 at 0.8125rem in a 1.5px label-gray border, inline beside a title.
+
+### Fact rows
+A label column (7.5rem, Big Shoulders label, label gray) and a value column (Libre Franklin, text gray), each row between 1px rules. Links inside values are 600 ink.
+
+### Navigation
+- **Running head:** fixed, 3.5rem, ground at 0.94 with a blur and a 1px rule. Left: the small masthead "KIM Nº 01"; centre: the live folio (Bodoni 800) and the department (Big Shoulders); right: Resume (quiet), the edition toggle (icon banner) and Contents (ink banner). Over the cover it steps back: transparent, masthead and folio hidden, only the actions showing. Below 720px the issue tag and Resume drop; below 381px the department drops.
+- **Contents overlay:** a right-hand panel up to 36rem wide over a 0.62 veil, sliding in 2rem over 420ms. A Bodoni title closed by a 4px rule; the contents list; a footer with Email Kim, Resume, the edition toggle and socials.
+- **Contents list:** page number in Bodoni 900 (2.25rem, 1.75rem in the overlay), department name in Big Shoulders 800, a one-line description in secondary gray, rows between hairlines. Hover and the current department take a 3px underline and nudge the number 0.3rem right. The projects entry lists its five features with their page numbers.
+- **Back to the cover:** a square icon banner fixed bottom right, shown after the cover.
+
+### The cover
+- **Masthead** behind the portrait, unselectable, hidden from assistive tech.
+- **Portrait:** the 1000px cutout, contained and anchored bottom centre, masked to transparent at its foot so the suit dissolves into the page.
+- **Cover lines:** each a link into the issue: Big Shoulders 900 headline, a Libre Franklin deck (wide screens only), a Bodoni page reference ("p. 22"). Hover underlines the headline at 3px. Every count in them is recounted from the page by script.
+- **Flash:** a round ink sticker on his shoulder with a Bodoni numeral and a Big Shoulders line ("podium finishes in 2026"); it links to the honours. Under 600px tall the short-window flash (`clamp(6.25rem, 30%, 8.5rem)`) moves up beside his head onto the masthead's corner.
+- **Barcode:** the site's address in Code 128, printed in a white box with a 1px outline; on the cover's foot and again in the colophon.
+
+### Media plates
+- **Carousel:** 16:10 (4:3 in the honours), square cut, contained images on deep stock; slides move over 620ms. A bar underneath carries the count (Bodoni "01 / 09"), the caption (Big Shoulders label) and two small icon banners.
+- **Film chip:** one play control in the poster's bottom-left corner for every film: a film-black bar with a white play square and the label and running time in Big Shoulders. On phones the square stands alone. Films play in place; the slide turns black while playing.
+- **Clippings:** certificates as tilted papers with a clipping shadow, or as listing rows (thumbnail, Bodoni title, issuer, Bodoni year) between hairlines; both open the viewer.
+- **Viewer:** one dark viewer for every image, film and certificate: a 0.92 veil, the media with a deep shadow, a caption line, a thumbnail strip (current thumb outlined white), square banners for close and arrows.
+
+### The cutaway
+Each feature's stack drawn as a building, floor by floor: 3F interface, 2F services, 1F data, each floor a label column and stack chips, under a solid roof and over a hatched ground.
+
+### The hinge (signature)
+With scripts and motion, the cover is sticky while the first 72svh of scroll swings it open on its left spine: `perspective(2400px) rotateY(--open × -88deg)`, `--open` eased by smoothstep, the contents page rising underneath. `has-hinge` turns it on and `is-open` hides the cover once it has fallen open. It runs only when the whole cover fits the window (and the window is at least 340 × 520), and never under reduced motion; otherwise the pages simply follow one another.
+
+### Secondary play
+- **Drifting layers:** with a mouse, the masthead, portrait and flash sit at three depths and drift up to 10, 14 and 16px against the pointer, easing over 700ms.
+- **The folio readout:** the running head's folio and department follow the page in view; side-by-side pages are named by the left-hand one.
+- **Edition switch:** a 420ms view-transition crossfade between night and day.
+- **Kuro:** the oneko pixel cat roams the page under the running head; his speech bubble is ink on ground in Libre Franklin 600. Kuro's sprite and behaviour are fixed and outside this system.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give any new section a stage: a block with a prop on the board, its glyph and number in the head, a row in the pause menu, and a count if it holds a collection.
-- **Do** alternate sides for anything that repeats as a long list of media and text, and join the items when order matters.
-- **Do** make every new button a key-cap from the existing sizes, with at most one primary per view.
-- **Do** let the page count itself: every number in the tally and the stage counts comes from the entries on the page.
-- **Do** keep mono to numbers, counters, dates, places, legends and level codes.
-- **Do** keep colour inside photographs, films and official marks.
-- **Do** honour reduced motion: the board, the markers, the tilt, the trail, the readouts and the theme crossfade all fall back to a still page.
+- **Do** lead the first screen with Kim's portrait, large, in front of the masthead.
+- **Do** keep every colour on the one gray ramp and write it as a role (`rgb(var(--ink))`), so night, day and `.inverse` all work.
+- **Do** set every action as a square banner in Big Shoulders, uppercase, tracking at most 0.05em, with an authored SVG icon from the sprite.
+- **Do** give every page after the cover its running feet and every department its 4px heading rule.
+- **Do** alternate project features left and right, with the media bleeding off the outer edge.
+- **Do** put every film's play chip in the poster's bottom-left corner.
+- **Do** compute counts from the page itself, never type them in twice.
+- **Do** make every playful device optional: the hinge, drift and transitions switch off under reduced motion and scrolling alone reads everything.
 
 ### Don't:
-- **Don't** set any type larger than the 4.4rem name, in capitals, in an expanded width or in a display face.
-- **Don't** leave a stage as a narrow column of small type in an empty width; give it its own picture of the content.
-- **Don't** bring in bryllim.com's sidebar rail, pixel display face or halftone dots.
-- **Don't** add an accent colour to the interface.
-- **Don't** put a small label or kicker above a heading.
-- **Don't** give panels a thin border with a wide soft shadow; depth is the lip.
-- **Don't** theme the site on Kim's hometown or region; place names appear only as facts.
+- **Don't** introduce a hue; colour lives only in photographs, films and official marks.
+- **Don't** set heavy expanded display capitals, or stretch Big Shoulders with wide tracking.
+- **Don't** go sparse: no big empty fields and no text below 0.9375rem for reading copy.
+- **Don't** round a corner other than the flash's and the club marks'.
+- **Don't** let a playful device cover or delay a fact.
+- **Don't** theme the issue on Kim's hometown or region; place names appear only as facts.
+- **Don't** copy bryllim.com's structure or signature devices: no sidebar rail, no pixel display font, no halftone dots.
+- **Don't** use emoji anywhere; icons are authored SVG only.
+- **Don't** change Kuro's sprite or behaviour.
+- **Don't** use hard offset shadows or float sections as cards.

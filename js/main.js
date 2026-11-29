@@ -1,8 +1,9 @@
 /* Adrian Kim P. De Guzman — portfolio
-   Media (carousels and films), the viewer, certificates, day and night
-   modes, the pause menu, resume viewer, copy button, back to start.
-   The stage board, the HUD and explored stages live in js/stages.js; image
-   and film lists in js/images.js (loaded first).
+   KIM, Nº 01. Media (carousels and films), the viewer, certificates, the
+   day and night editions, the contents overlay, the resume viewer, the copy
+   button, back to the cover, the cover's hinge and drifting layers, and the
+   running head's folio readout. Image and film lists live in js/images.js
+   (loaded first).
    No dependencies. The page reads fine without this file. */
 
 (function () {
@@ -74,11 +75,11 @@
     var rail = el("div", "lightbox__thumbs", { role: "tablist", "aria-label": "Choose image" });
     stage.appendChild(rail);
 
-    var close = el("button", "key key--icon lightbox__close", { type: "button", "aria-label": "Close viewer" });
+    var close = el("button", "btn btn--icon lightbox__close", { type: "button", "aria-label": "Close viewer" });
     close.appendChild(iconSvg("i-close"));
-    var prev = el("button", "key key--icon lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "btn btn--icon lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "key key--icon lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next" });
+    var next = el("button", "btn btn--icon lightbox__btn lightbox__btn--next", { type: "button", "aria-label": "Next" });
     next.appendChild(iconSvg("i-arrow-right"));
 
     node.appendChild(backdrop);
@@ -351,7 +352,6 @@
         }
         var img = el("img", null, attrs);
         if (it.pos) img.style.objectPosition = it.pos;
-        slide.style.setProperty("--shot", 'url("' + new URL(still, document.baseURI).href + '")');
         slide.appendChild(placeholder());
         slide.appendChild(img);
         if (it.type === "film") {
@@ -476,9 +476,9 @@
     host.setAttribute("aria-roledescription", "carousel");
     host.setAttribute("aria-label", altBase + ", " + count + " images and films");
 
-    var prev = el("button", "key key--icon key--sm plate__btn", { type: "button", "aria-label": "Previous" });
+    var prev = el("button", "btn btn--icon btn--sm plate__btn", { type: "button", "aria-label": "Previous" });
     prev.appendChild(iconSvg("i-arrow-left"));
-    var next = el("button", "key key--icon key--sm plate__btn", { type: "button", "aria-label": "Next" });
+    var next = el("button", "btn btn--icon btn--sm plate__btn", { type: "button", "aria-label": "Next" });
     next.appendChild(iconSvg("i-arrow-right"));
     if (bar) {
       var nav = el("span", "plate__nav");
@@ -590,8 +590,8 @@
     })(papers[pa]);
   }
 
-  /* ------------------------------------------------------- day and night */
-  // Night (dark) by default; the choice is kept under "theme".
+  /* ------------------------------------------------ the day and night editions */
+  // The night edition (dark) by default; the choice is kept under "theme".
   var toggles = document.querySelectorAll("[data-theme-toggle]");
   var themeLabels = document.querySelectorAll("[data-theme-label]");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -602,9 +602,9 @@
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0c0c0f" : "#f0f0ed");
-    var label = theme === "dark" ? "Switch to day mode" : "Switch to night mode";
+    var label = theme === "dark" ? "Switch to the day edition" : "Switch to the night edition";
     for (var i = 0; i < toggles.length; i++) toggles[i].setAttribute("aria-label", label);
-    for (var j = 0; j < themeLabels.length; j++) themeLabels[j].textContent = theme === "dark" ? "Day mode" : "Night mode";
+    for (var j = 0; j < themeLabels.length; j++) themeLabels[j].textContent = theme === "dark" ? "Day edition" : "Night edition";
   }
   function applyTheme(theme, animate) {
     if (!animate || reduceMotion.matches) return setTheme(theme);
@@ -636,7 +636,7 @@
   }
   applyTheme(currentTheme(), false);
 
-  /* ------------------------------------------------------------ pause menu */
+  /* ------------------------------------------------------ contents overlay */
   var menu = document.getElementById("menu");
   var openers = document.querySelectorAll("[data-menu-open]");
   var closeBtn = menu && menu.querySelector("[data-menu-close]");
@@ -654,7 +654,7 @@
     document.body.style.overflow = open ? "hidden" : "";
     if (open) {
       lastFocus = document.activeElement;
-      var here = menu.querySelector(".menu__link[aria-current]") || menu.querySelector(".menu__link") || closeBtn;
+      var here = menu.querySelector(".toc__link[aria-current]") || menu.querySelector(".toc__link") || closeBtn;
       if (here) here.focus({ preventScroll: true });
     } else if (lastFocus && typeof lastFocus.focus === "function") {
       lastFocus.focus({ preventScroll: true });
@@ -678,21 +678,16 @@
       var a = e.target.closest ? e.target.closest("a[href^='#'], a[href^='mailto:']") : null;
       if (a) setMenu(false);
     });
-    // Esc pauses and resumes, as in any game; it closes the viewer or the
-    // resume first when one of those is open
+    // Esc closes the contents; the viewer and the resume handle their own
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
-      if (document.body.classList.contains("is-lightboxed")) return;
-      if (resume && resume.open) return;
-      var t = e.target;
-      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      if (e.key !== "Escape" || e.defaultPrevented || !menuOpen()) return;
       e.preventDefault();
-      setMenu(!menuOpen());
+      setMenu(false);
     });
     menu.addEventListener("keydown", function (e) {
       if (!menuOpen()) return;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        var links = Array.prototype.slice.call(menu.querySelectorAll(".menu__link"));
+        var links = Array.prototype.slice.call(menu.querySelectorAll(".toc__link"));
         var at = links.indexOf(document.activeElement);
         if (at < 0) return;
         e.preventDefault();
@@ -778,7 +773,7 @@
     });
   }
 
-  /* ---------------------------------------------------------- back to start */
+  /* ------------------------------------------------------- back to the cover */
   var toTop = document.querySelector("[data-to-top]");
   if (toTop) {
     var topTicking = false;
@@ -804,14 +799,14 @@
 
   /* ------------------------------------------------------------ the tallies */
   // Every count on the page is recounted from the page itself, so adding a
-  // project or a certificate keeps the hero and the stage readouts true.
+  // project or a certificate keeps the cover lines and the contents true.
   var counted = {
-    projects: document.querySelectorAll("#projects .level").length,
-    podiums: document.querySelectorAll("#achievements .trophy").length,
-    internships: document.querySelectorAll("#internships .log__entry").length,
-    organizations: document.querySelectorAll("#organizations .org").length,
+    projects: document.querySelectorAll("#projects .feature").length,
+    podiums: document.querySelectorAll("#achievements .honour").length,
+    internships: document.querySelectorAll("#internships .job").length,
+    organizations: document.querySelectorAll("#organizations .club").length,
     certificates: document.querySelectorAll("#certificates .cert").length,
-    skills: document.querySelectorAll("#skills .slot").length
+    skills: document.querySelectorAll("#skills .kit__item").length
   };
   var countEls = document.querySelectorAll("[data-count]");
   for (var ce = 0; ce < countEls.length; ce++) {
@@ -820,8 +815,8 @@
   }
   var bagCounts = document.querySelectorAll("[data-bag-count]");
   for (var bc = 0; bc < bagCounts.length; bc++) {
-    var bag = bagCounts[bc].closest(".bag");
-    var items = bag ? bag.querySelectorAll(".slot").length : 0;
+    var bag = bagCounts[bc].closest(".kit__group");
+    var items = bag ? bag.querySelectorAll(".kit__item").length : 0;
     if (items) bagCounts[bc].textContent = pad2(items);
   }
 
@@ -836,199 +831,179 @@
     track.classList.add("is-live");
   }
 
-  /* ---------------------------------------------- project media, held up */
-  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
-  var tilters = document.querySelectorAll(".level .carousel");
-  for (var ti = 0; ti < tilters.length; ti++) {
-    (function (card) {
-      var raf = 0;
-      var last = null;
-      function apply() {
-        raf = 0;
-        if (!last) return;
-        var r = card.getBoundingClientRect();
-        var px = Math.max(0, Math.min(1, (last.x - r.left) / r.width));
-        var py = Math.max(0, Math.min(1, (last.y - r.top) / r.height));
-        card.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
-        card.style.setProperty("--rx", ((0.5 - py) * 4.5).toFixed(2) + "deg");
-        card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
-      }
-      function rest() {
-        last = null;
-        card.classList.remove("is-tilting");
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-      }
-      card.addEventListener("pointermove", function (e) {
-        // Still for touch, reduced motion, and while a film is playing
-        if (e.pointerType !== "mouse" || !fineHover.matches || reduceMotion.matches || card.querySelector(".is-playing")) return rest();
-        last = { x: e.clientX, y: e.clientY };
-        card.classList.add("is-tilting");
-        if (!raf) raf = window.requestAnimationFrame(apply);
-      });
-      card.addEventListener("pointerleave", rest);
-    })(tilters[ti]);
+  /* ------------------------------------------------------------- the hinge */
+  // The cover is pinned while the first stretch of scroll swings it open on
+  // its left spine, and the contents page rises underneath. Only when the
+  // whole cover fits the screen, and never under reduced motion: otherwise
+  // the pages simply follow one another.
+  var opening = document.querySelector("[data-opening]");
+  var cover = document.querySelector(".cover");
+  var topbar = document.querySelector("[data-topbar]");
+  var svhProbe = el("div", null, { "aria-hidden": "true" });
+  svhProbe.style.cssText = "position:absolute;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(svhProbe);
+
+  var hinge = { on: false, dist: 1, shown: -1 };
+  function headH() {
+    return topbar ? topbar.offsetHeight : 56;
   }
-
-  /* ------------------------------------------------- the trail of levels */
-  // On wide screens the projects alternate sides; a dotted trail, like the
-  // board's, runs from each one down to the next and fills in as you scroll.
-  var levels = document.querySelector(".levels");
-  var projectsStage = levels && levels.closest(".stage");
-  if (levels && projectsStage) {
-    var NS = "http://www.w3.org/2000/svg";
-    var trail = document.createElementNS(NS, "svg");
-    trail.setAttribute("class", "levels__trail");
-    trail.setAttribute("aria-hidden", "true");
-    trail.setAttribute("focusable", "false");
-    projectsStage.insertBefore(trail, levels);
-    var wideTrail = window.matchMedia("(min-width: 960px)");
-    var trailDots = [];
-    var trailSize = "";
-
-    var layoutTrail = function () {
-      var box0 = projectsStage.getBoundingClientRect();
-      var key = Math.round(box0.width) + "x" + Math.round(box0.height) + (wideTrail.matches ? "w" : "n");
-      if (key === trailSize) return;
-      trailSize = key;
-      while (trail.firstChild) trail.removeChild(trail.firstChild);
-      trailDots = [];
-      if (!wideTrail.matches) return;
-      trail.setAttribute("viewBox", "0 0 " + Math.round(box0.width) + " " + Math.round(box0.height));
-      var lv = levels.querySelectorAll(".level");
-      for (var i = 0; i < lv.length - 1; i++) {
-        var pa = lv[i].querySelector(".plate");
-        var pb = lv[i + 1].querySelector(".plate");
-        if (!pa || !pb) continue;
-        var a = pa.getBoundingClientRect();
-        var b = pb.getBoundingClientRect();
-        var la = lv[i].getBoundingClientRect();
-        var lb = lv[i + 1].getBoundingClientRect();
-        var x0 = a.left + a.width / 2 - box0.left;
-        var y0 = a.bottom - box0.top + 16;
-        var x1 = b.left + b.width / 2 - box0.left;
-        var y1 = b.top - box0.top - 16;
-        var ym = (la.bottom + lb.top) / 2 - box0.top;
-        var dir = x1 > x0 ? 1 : -1;
-        var rr = Math.max(0, Math.min(36, Math.abs(x1 - x0) / 2, ym - y0, y1 - ym));
-        // Down, across, down, with rounded corners
-        var pts = [[x0, y0], [x0, ym - rr]];
-        for (var k = 1; k <= 8; k++) {
-          var q = (k / 8) * (Math.PI / 2);
-          pts.push([x0 + dir * rr * (1 - Math.cos(q)), ym - rr + rr * Math.sin(q)]);
-        }
-        pts.push([x1 - dir * rr, ym]);
-        for (var k2 = 1; k2 <= 8; k2++) {
-          var q2 = (k2 / 8) * (Math.PI / 2);
-          pts.push([x1 - dir * rr + dir * rr * Math.sin(q2), ym + rr * (1 - Math.cos(q2))]);
-        }
-        pts.push([x1, y1]);
-        // A dot every 15px along the way
-        var step = 15;
-        var carry = 0;
-        for (var j = 0; j < pts.length - 1; j++) {
-          var sx = pts[j][0];
-          var sy = pts[j][1];
-          var dx = pts[j + 1][0] - sx;
-          var dy = pts[j + 1][1] - sy;
-          var len = Math.sqrt(dx * dx + dy * dy);
-          var d = carry;
-          while (d <= len) {
-            var cx = sx + (dx * d) / (len || 1);
-            var cy = sy + (dy * d) / (len || 1);
-            var dot = document.createElementNS(NS, "circle");
-            dot.setAttribute("class", "lt-dot");
-            dot.setAttribute("cx", cx.toFixed(1));
-            dot.setAttribute("cy", cy.toFixed(1));
-            dot.setAttribute("r", "2.2");
-            trail.appendChild(dot);
-            trailDots.push({ el: dot, y: cy });
-            d += step;
-          }
-          carry = d - len;
-        }
-      }
-      fillTrail();
-    };
-    var fillTrail = function () {
-      if (!trailDots.length) return;
-      var top = projectsStage.getBoundingClientRect().top;
-      var line = window.innerHeight * 0.62 - top;
-      for (var i = 0; i < trailDots.length; i++) trailDots[i].el.classList.toggle("is-on", trailDots[i].y < line);
-    };
-    var trailTick = false;
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (trailTick) return;
-        trailTick = true;
-        window.requestAnimationFrame(function () {
-          trailTick = false;
-          fillTrail();
-        });
-      },
-      { passive: true }
-    );
-    if ("ResizeObserver" in window) new ResizeObserver(layoutTrail).observe(projectsStage);
-    window.addEventListener("resize", layoutTrail);
-    window.addEventListener("load", function () {
-      trailSize = "";
-      layoutTrail();
+  function hingeWanted() {
+    if (!opening || !cover || reduceMotion.matches) return false;
+    if (window.innerWidth < 340 || window.innerHeight < 520) return false;
+    var was = root.classList.contains("has-hinge");
+    if (was) root.classList.remove("has-hinge");
+    var natural = cover.offsetHeight;
+    if (was) root.classList.add("has-hinge");
+    return natural <= Math.min(window.innerHeight, svhProbe.offsetHeight) + 2;
+  }
+  function setHinge(on) {
+    hinge.on = on;
+    root.classList.toggle("has-hinge", on);
+    hinge.shown = -1;
+    if (!on) {
+      opening && opening.style.removeProperty("--open");
+      opening && opening.classList.remove("is-open");
+      return;
+    }
+    // The cover opens over 72svh of scroll, the page's rise in the CSS
+    hinge.dist = Math.max(1, svhProbe.offsetHeight * 0.72 - headH() - 8);
+    tickHinge();
+  }
+  function tickHinge() {
+    if (!hinge.on) return;
+    var o = Math.max(0, Math.min(1, window.scrollY / hinge.dist));
+    // The open state follows the scroll itself, not the eased angle: near
+    // the end the easing moves too little per frame to be trusted with it
+    opening.classList.toggle("is-open", o >= 1);
+    var e = o * o * (3 - 2 * o); // a page turns slowly, then falls open
+    // Skip changes too small to see, but always land both ends exactly
+    if (e === hinge.shown || (e > 0 && e < 1 && Math.abs(e - hinge.shown) < 0.0004)) return;
+    hinge.shown = e;
+    opening.style.setProperty("--open", e.toFixed(4));
+  }
+  if (opening && cover) {
+    setHinge(hingeWanted());
+    var hingeResize = 0;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(hingeResize);
+      hingeResize = window.setTimeout(function () {
+        setHinge(hingeWanted());
+      }, 160);
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
-        trailSize = "";
-        layoutTrail();
+        setHinge(hingeWanted());
       });
     }
-    layoutTrail();
+    var onMotionPref = function () {
+      setHinge(hingeWanted());
+    };
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionPref);
   }
 
-  /* ------------------------------------------------------------ the podium */
-  // The legend and the drawing answer each other: point at a place in either
-  // and that step rises; a step goes to its trophy like the legend link does.
-  var podium = document.querySelector("[data-podium]");
-  if (podium) {
-    var steps = podium.querySelectorAll(".pd-step");
-    var pods = document.querySelectorAll(".pod[data-place]");
-    var heat = function (place) {
-      for (var i = 0; i < steps.length; i++) steps[i].classList.toggle("is-hot", steps[i].getAttribute("data-place") === place);
-      for (var j = 0; j < pods.length; j++) pods[j].classList.toggle("is-hot", pods[j].getAttribute("data-place") === place);
+  /* ---------------------------------------------- the cover's layers drift */
+  // With a mouse, the masthead, the portrait and the flash sit at three
+  // depths and drift apart a little as the pointer moves across the cover.
+  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (cover) {
+    var drift = { x: 0, y: 0, raf: 0 };
+    var applyDrift = function () {
+      drift.raf = 0;
+      cover.style.setProperty("--l1x", (drift.x * -10).toFixed(1) + "px");
+      cover.style.setProperty("--l1y", (drift.y * -6).toFixed(1) + "px");
+      cover.style.setProperty("--l2x", (drift.x * 14).toFixed(1) + "px");
+      cover.style.setProperty("--l2y", (drift.y * 7).toFixed(1) + "px");
+      cover.style.setProperty("--l3x", (drift.x * 16).toFixed(1) + "px");
+      cover.style.setProperty("--l3y", (drift.y * 10).toFixed(1) + "px");
     };
-    for (var si = 0; si < steps.length; si++) {
-      (function (stepEl) {
-        var place = stepEl.getAttribute("data-place");
-        stepEl.addEventListener("pointerenter", function () {
-          heat(place);
-        });
-        stepEl.addEventListener("pointerleave", function () {
-          heat("");
-        });
-        stepEl.addEventListener("click", function () {
-          var target = document.getElementById(stepEl.getAttribute("data-target"));
-          if (target) target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-        });
-      })(steps[si]);
+    cover.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !fineHover.matches || reduceMotion.matches) return;
+      var r = cover.getBoundingClientRect();
+      drift.x = (e.clientX - r.left) / r.width - 0.5;
+      drift.y = (e.clientY - r.top) / r.height - 0.5;
+      if (!drift.raf) drift.raf = window.requestAnimationFrame(applyDrift);
+    });
+    cover.addEventListener("pointerleave", function () {
+      drift.x = drift.y = 0;
+      if (!drift.raf) drift.raf = window.requestAnimationFrame(applyDrift);
+    });
+  }
+
+  /* ------------------------------------------------------ the running head */
+  // The head reads out the department and folio of the page you are on,
+  // marks it in the contents, and steps back while the cover is showing.
+  var marks = Array.prototype.slice.call(document.querySelectorAll("main [data-dept]"));
+  var deptOut = topbar && topbar.querySelector("[data-dept]");
+  var folioOut = topbar && topbar.querySelector("[data-folio]");
+  var sectionLinks = document.querySelectorAll("#menu [data-section-link]");
+  var spied = null;
+  function spy() {
+    if (!marks.length) return;
+    var line = window.scrollY + headH() + window.innerHeight * 0.25;
+    var cur = marks[0];
+    var doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      cur = marks[marks.length - 1];
+    } else {
+      // Two pages side by side share a top: the left-hand one names the spread
+      var prevTop = null;
+      for (var i = 1; i < marks.length; i++) {
+        var t = marks[i].getBoundingClientRect().top + window.scrollY;
+        var beside = prevTop !== null && Math.abs(t - prevTop) <= 2;
+        prevTop = t;
+        if (t <= line && !beside) cur = marks[i];
+      }
     }
-    for (var pi = 0; pi < pods.length; pi++) {
-      (function (podEl) {
-        var place = podEl.getAttribute("data-place");
-        podEl.addEventListener("pointerenter", function () {
-          heat(place);
-        });
-        podEl.addEventListener("pointerleave", function () {
-          heat("");
-        });
-        podEl.addEventListener("focus", function () {
-          heat(place);
-        });
-        podEl.addEventListener("blur", function () {
-          heat("");
-        });
-      })(pods[pi]);
+    if (topbar) topbar.classList.toggle("is-cover", cur === marks[0]);
+    if (cur === spied) return;
+    spied = cur;
+    if (deptOut) deptOut.textContent = cur.getAttribute("data-dept") || "";
+    if (folioOut) folioOut.textContent = cur.getAttribute("data-folio") || "";
+    var host = cur.closest("section[id], article[id]");
+    var id = host ? host.id : "";
+    for (var j = 0; j < sectionLinks.length; j++) {
+      if (sectionLinks[j].getAttribute("data-section-link") === id) sectionLinks[j].setAttribute("aria-current", "true");
+      else sectionLinks[j].removeAttribute("aria-current");
     }
   }
+
+  /* ------------------------------------------------------------ the gutters */
+  // On wide screens each department folds down the middle; the fold starts
+  // under the department's heading rule.
+  var depts = document.querySelectorAll(".dept");
+  function measureGutters() {
+    for (var i = 0; i < depts.length; i++) {
+      var head = depts[i].querySelector(".dept__head");
+      if (!head) continue;
+      var mb = parseFloat(window.getComputedStyle(head).marginBottom) || 0;
+      depts[i].style.setProperty("--head-end", Math.round(head.offsetTop + head.offsetHeight + mb * 0.6) + "px");
+    }
+  }
+  measureGutters();
+  window.addEventListener("resize", measureGutters);
+  window.addEventListener("load", measureGutters);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureGutters);
+
+  var scrollTick = false;
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(function () {
+        scrollTick = false;
+        tickHinge();
+        spy();
+      });
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", function () {
+    spied = null;
+    spy();
+  });
+  window.addEventListener("load", spy);
+  spy();
 
   /* -------------------------------------------------------------- footer year */
   var year = document.querySelector("[data-year]");
