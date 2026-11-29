@@ -881,18 +881,53 @@
   function pad2(n) {
     return (n < 10 ? "0" : "") + n;
   }
-  function startTour() {
+  // The tour is about what Kim does: who he is, his kit, his internships,
+  // then each project in turn (Kuro sits on the card and says what it is),
+  // the awards, and how to get in touch.
+  var PROJECT_LINES = [
+    ["Pieces of Home", "Pieces of Home: a 3D co-op space game. NASA Space Apps Grand Champion!"],
+    ["DevTayo", "DevTayo: Kim leads this BU builder community. Watch its launch film!"],
+    ["SARO", "SARO: emergency reporting and dispatch for Legazpi City. 3rd at Ibalong!"],
+    ["ARGUSPH", "ARGUSPH: crime and incident reporting for PNP Polangui."],
+    ["Book Collection", "Kim's capstone: a library system you can ask questions."]
+  ];
+  function tourStops() {
     var stops = [];
-    var secs = document.querySelectorAll("main section[id]");
-    for (var i = 0; i < secs.length; i++) if (SECTION_LINES[secs[i].id]) stops.push(secs[i]);
+    function section(id, line) {
+      var el = document.getElementById(id);
+      if (el) stops.push({ el: el, card: false, line: line });
+    }
+    section("about", "Meet Kim: a full-stack dev who builds AI-integrated web and mobile apps.");
+    section("skills", SECTION_LINES.skills());
+    section("internships", "Internships in Quezon City and Singapore. Kim led a remote team.");
+    var cards = document.querySelectorAll("#projects .project");
+    for (var i = 0; i < cards.length; i++) {
+      var titleEl = cards[i].querySelector(".project__title");
+      var title = titleEl ? titleEl.textContent : "";
+      var line = title.split(":")[0].trim() + ".";
+      for (var k = 0; k < PROJECT_LINES.length; k++) {
+        if (title.indexOf(PROJECT_LINES[k][0]) >= 0) {
+          line = PROJECT_LINES[k][1];
+          break;
+        }
+      }
+      stops.push({ el: cards[i], card: true, line: line });
+    }
+    section("achievements", SECTION_LINES.achievements());
+    section("contact", "Last stop: say hi to Kim! The email copies in one click.");
+    return stops;
+  }
+  function startTour() {
+    var stops = tourStops();
     if (!stops.length) return;
     clearTricks();
-    tour = { stops: stops, i: -1, target: null, state: "talking", nextAt: performance.now() + 2000, line: "" };
+    var now = performance.now();
+    tour = { stops: stops, i: -1, target: null, state: "talking", nextAt: now + (inView() ? 1800 : 150), line: "" };
     mode = "tour";
     wanderTarget = null;
     moving = false;
     idleTime = 0;
-    say("Follow me! Scroll any time to stop.", 2000, true);
+    if (inView()) say("Follow me! Scroll any time to stop.", 1800, true);
   }
   function tourTick(now) {
     if (tour.state === "talking" && now > tour.nextAt) {
@@ -901,13 +936,20 @@
         endTour("That's the tour! Say hi to Kim.");
         return true;
       }
-      var sec = tour.stops[tour.i];
+      var stop = tour.stops[tour.i];
       hideBubble();
       tour.state = "scrolling";
       tour.target = null;
-      tour.line = pad2(tour.i + 1) + "/" + pad2(tour.stops.length) + "  " + SECTION_LINES[sec.id]();
-      tour.nextAt = now + 950;
-      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      tour.line = pad2(tour.i + 1) + "/" + pad2(tour.stops.length) + "  " + stop.line;
+      tour.nextAt = now + 1000;
+      if (stop.card) {
+        // a project card: its top edge low enough that Kuro sits on it with his
+        // line above him, clear of the card's title
+        var top = stop.el.getBoundingClientRect().top + window.scrollY - topInset() - CELL - 96;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      } else {
+        stop.el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       return true;
     }
     if (tour.state === "scrolling") {
@@ -923,13 +965,20 @@
     }
     return false;
   }
-  // Sitting on the section's heading row, between the title and its note
-  function tourSpot(sec) {
-    var head = sec.querySelector(".section__head") || sec;
-    var r = head.getBoundingClientRect();
-    var x = r.left + r.width * (mobile ? 0.74 : 0.58) + window.scrollX;
-    var y = r.bottom - HALF + 6 + window.scrollY;
-    return clampTo({ x: x, y: y }, viewBounds());
+  // A section: sitting on its heading row, between the title and its note.
+  // A project: sitting on the top edge of its card, toward the right.
+  function tourSpot(stop) {
+    var x, y, r;
+    if (stop.card) {
+      r = stop.el.getBoundingClientRect();
+      x = r.left + r.width * (mobile ? 0.78 : 0.82);
+      y = r.top - HALF + 6;
+    } else {
+      r = (stop.el.querySelector(".section__head") || stop.el).getBoundingClientRect();
+      x = r.left + r.width * (mobile ? 0.74 : 0.58);
+      y = r.bottom - HALF + 6;
+    }
+    return clampTo({ x: x + window.scrollX, y: y + window.scrollY }, viewBounds());
   }
   function endTour(line) {
     if (mode !== "tour") return;
@@ -1417,11 +1466,19 @@
     },
     true
   );
+  root.classList.add("kuro-ready"); // the hero's tour button shows only when he can give it
   document.addEventListener(
     "click",
     function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      if (t.closest("[data-kuro-tour]")) {
+        e.preventDefault();
+        closeMenu();
+        if (mode === "tour") endTour("Okay, explore on your own!");
+        else startTour();
+        return;
+      }
       if (t.closest("[data-theme-toggle]")) {
         window.setTimeout(function () {
           react(root.getAttribute("data-theme") === "light" ? "Lights on! I can see you." : "Lights off. Cozy.", 2400);

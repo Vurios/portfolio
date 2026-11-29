@@ -47,9 +47,6 @@
   --portrait-coarse: 0.24;
   --shadow-rest: 0 1px 2px rgb(15 18 25 / 0.05), 0 10px 26px -16px rgb(15 18 25 / 0.16);
   --shadow-hover: 0 2px 4px rgb(15 18 25 / 0.06), 0 22px 40px -22px rgb(15 18 25 / 0.26);
-  /* Around a contained image: a pale wash of the picture, not a dark smudge */
-  --shot-filter: blur(30px) saturate(0.85) brightness(1.1);
-  --shot-opacity: 0.42;
 
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -85,8 +82,6 @@
   --portrait-coarse: 0.18;
   --shadow-rest: 0 8px 22px -14px rgb(0 0 0 / 0.5);
   --shadow-hover: 0 18px 36px -20px rgb(0 0 0 / 0.6);
-  --shot-filter: blur(28px) brightness(0.45) saturate(1.1);
-  --shot-opacity: 1;
 }
 
 :root[data-theme="light"] {
@@ -129,6 +124,13 @@
 }
 :root[data-theme="light"] .pill:hover {
   background: rgb(var(--ink));
+  border-color: rgb(var(--ink));
+  color: rgb(var(--bg));
+}
+:root[data-theme="light"] .social-btn:hover,
+:root[data-theme="light"] .copy-btn:hover {
+  color: rgb(var(--ink));
+  border-color: rgb(var(--ink));
 }
 :root[data-theme="light"] .pill,
 :root[data-theme="light"] .social-btn,
@@ -1452,28 +1454,16 @@ a.ext:hover::after {
   object-fit: contain;
   object-position: center;
 }
-/* The gap around a contained image is filled by the image itself: same URL,
-   so no extra download, blurred and dimmed, scaled past the edges so the
-   blur's soft border never shows. Set by main.js as --shot on the slide. */
-.carousel__slide::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background-image: var(--shot);
-  background-size: cover;
-  background-position: center;
-  filter: var(--shot-filter);
-  opacity: var(--shot-opacity);
-  transform: scale(1.18);
+/* The space around a contained image takes the picture's own edge colours,
+   flat (sampled by main.js into --edge-a / --edge-b along the side the bands
+   fall on): a logo on navy sits on one navy field, a screenshot continues
+   its own margins. No blur, no glow. Until sampled: the frame's neutral. */
+.carousel__slide {
+  background: linear-gradient(var(--edge-dir, to bottom), rgb(var(--edge-a, var(--gray-100))) 0 50%, rgb(var(--edge-b, var(--gray-100))) 50% 100%);
 }
-.carousel__slide--plain::before {
-  /* Certificates: a flat neutral, so document text is not smeared behind the
-     scan. */
-  background-image: none;
-  background-color: rgb(var(--gray-100));
-  filter: none;
-  transform: none;
+.carousel__slide--plain {
+  /* Certificates: a flat neutral behind the scan */
+  background: rgb(var(--gray-100));
 }
 /* The dotted placeholder is only for a slide with no image at all. */
 .carousel__slide .thumb__ph {
@@ -1585,6 +1575,18 @@ a.ext:hover::after {
     pointer-events: auto;
   }
 }
+/* Narrow frames: a film's play key owns the bottom edge, so its dots move up
+   to the top-right corner, a little tighter */
+@media (max-width: 560px) {
+  .carousel:has(.film__play) .carousel__dots {
+    top: 0.45rem;
+    bottom: auto;
+    gap: 0.1rem;
+  }
+  .carousel:has(.film__play) .carousel__dot {
+    width: 1.25rem;
+  }
+}
 
 /* The whole frame opens the lightbox. It sits above the image and below the
    arrows, dots and chips so those keep their own clicks. */
@@ -1642,9 +1644,6 @@ a.ext:hover::after {
 }
 .carousel__slide.is-playing {
   background: #000;
-}
-.carousel__slide.is-playing::before {
-  display: none;
 }
 .carousel__video {
   position: relative;
@@ -1964,16 +1963,13 @@ body.is-lightboxed {
     grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
     align-items: stretch;
   }
-  /* The image column is its own flex track, full card height, with the 16/10
-     frame centred in it. The frame cannot be stretched by a taller text
-     column (which is what aspect-ratio: auto + height: 100% used to allow),
-     and the column still paints edge to edge behind it. */
+  /* The image column is its own track, full card height, and the frame
+     fills all of it: the picture stays whole (contain) and the space around
+     it takes the picture's own edge colour (see .carousel__slide), so the
+     column never shows a second background. */
   .project .carousel-col {
     display: flex;
-    align-items: center;
-    justify-content: center;
     min-width: 0;
-    background: rgb(var(--gray-100));
     border-right: 1px solid rgb(var(--gray-200));
   }
   .project:nth-child(even) .carousel-col {
@@ -1982,10 +1978,21 @@ body.is-lightboxed {
     border-left: 1px solid rgb(var(--gray-200));
   }
   .project .carousel {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
+    min-height: 100%;
     height: auto;
     width: 100%;
     border-right: 0;
+  }
+  .project .carousel__track {
+    position: absolute;
+    inset: 0;
+  }
+  .project .carousel::before {
+    /* keeps at least a 16/10 frame when the text beside it is short */
+    content: "";
+    display: block;
+    padding-top: 62.5%;
   }
 
   .project__body {
@@ -2269,16 +2276,6 @@ body.is-lightboxed {
 .kuro.is-ready .kuro__sprite {
   opacity: 1;
 }
-/* A soft halo so the black cat never vanishes into a dark page */
-.kuro__sprite {
-  filter: drop-shadow(0 0 5px var(--kuro-glow));
-}
-:root {
-  --kuro-glow: rgb(15 18 25 / 0.16);
-}
-:root[data-theme="dark"] {
-  --kuro-glow: rgb(255 255 255 / 0.22);
-}
 /* He can be picked up: the cursor says so */
 html.kuro-hover,
 html.kuro-hover * {
@@ -2287,6 +2284,29 @@ html.kuro-hover * {
 html.kuro-held,
 html.kuro-held * {
   cursor: grabbing !important;
+}
+/* The hero's invitation to his tour: filled, so it is the one you notice */
+.kuro-tour-item {
+  display: none;
+}
+html.kuro-ready .kuro-tour-item {
+  display: block;
+}
+button.social-btn {
+  cursor: pointer;
+  background: none;
+}
+.social-btn.social-btn--kuro,
+:root[data-theme="light"] .social-btn.social-btn--kuro {
+  border-color: rgb(var(--ink));
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+}
+.social-btn.social-btn--kuro:hover,
+:root[data-theme="light"] .social-btn.social-btn--kuro:hover {
+  border-color: rgb(var(--gray-700));
+  background: rgb(var(--gray-700));
+  color: rgb(var(--bg));
 }
 /* Name tag under him while the cursor rests on him */
 .kuro-tag {

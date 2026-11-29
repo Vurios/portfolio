@@ -292,6 +292,68 @@
     };
   }
 
+  /* The bands around a contained picture take the picture's own edge
+     colours: the average of its top and bottom rows when it is wider than
+     the frame (bands above and below), of its left and right columns when
+     it is taller (bands at the sides). Flat colour, no blur. */
+  var edgeCanvas = document.createElement("canvas");
+  function edgeColours(img) {
+    var w = 48;
+    var h = Math.max(4, Math.round((w * img.naturalHeight) / img.naturalWidth));
+    edgeCanvas.width = w;
+    edgeCanvas.height = h;
+    var g = edgeCanvas.getContext("2d", { willReadFrequently: true });
+    g.clearRect(0, 0, w, h);
+    g.drawImage(img, 0, 0, w, h);
+    var d;
+    try {
+      d = g.getImageData(0, 0, w, h).data;
+    } catch (e) {
+      return null;
+    }
+    function avg(x0, y0, x1, y1) {
+      var r = 0, gr = 0, b = 0, n = 0;
+      for (var y = y0; y < y1; y++) {
+        for (var x = x0; x < x1; x++) {
+          var i = (y * w + x) * 4;
+          if (d[i + 3] < 16) continue; // transparent edge: keep the frame's own colour
+          r += d[i];
+          gr += d[i + 1];
+          b += d[i + 2];
+          n++;
+        }
+      }
+      return n ? Math.round(r / n) + " " + Math.round(gr / n) + " " + Math.round(b / n) : "";
+    }
+    return { top: avg(0, 0, w, 2), bottom: avg(0, h - 2, w, h), left: avg(0, 0, 2, h), right: avg(w - 2, 0, w, h) };
+  }
+  function paintEdges(slide, img) {
+    if (!img.naturalWidth || !slide.clientWidth || !slide.clientHeight) return;
+    var e = img.__edges || (img.__edges = edgeColours(img));
+    if (!e) return;
+    var wide = img.naturalWidth / img.naturalHeight > slide.clientWidth / slide.clientHeight;
+    slide.style.setProperty("--edge-dir", wide ? "to bottom" : "to right");
+    var a = wide ? e.top : e.left;
+    var b = wide ? e.bottom : e.right;
+    if (a) slide.style.setProperty("--edge-a", a);
+    else slide.style.removeProperty("--edge-a");
+    if (b) slide.style.setProperty("--edge-b", b);
+    else slide.style.removeProperty("--edge-b");
+  }
+  // A frame that changes shape (the window, the text beside it) repaints
+  var edgeWatch =
+    typeof ResizeObserver === "function"
+      ? new ResizeObserver(function (entries) {
+          entries.forEach(function (en) {
+            var slides = en.target.querySelectorAll(".carousel__slide");
+            for (var i = 0; i < slides.length; i++) {
+              var im = slides[i].querySelector("img");
+              if (im && im.complete) paintEdges(slides[i], im);
+            }
+          });
+        })
+      : null;
+
   function buildCarousel(host, item) {
     var initials = host.getAttribute("data-initials") || "";
     var altBase = host.getAttribute("data-alt") || "Image";
@@ -353,12 +415,10 @@
         }
         var img = el("img", null, attrs);
         if (it.pos) img.style.objectPosition = it.pos; // keep the key line inside the crop
-        // The slide fills the space around a contained image with the image
-        // itself, blurred (see .carousel__slide::before). Same URL, so the
-        // browser reuses the one it already has: no second download. It must
-        // be absolute: a relative url() inside a custom property resolves
-        // against the stylesheet's folder (/css/), not the page.
-        slide.style.setProperty("--shot", 'url("' + new URL(still, document.baseURI).href + '")');
+        // The bands around the contained picture take its own edge colours
+        img.addEventListener("load", function () {
+          paintEdges(slide, img);
+        });
         slide.appendChild(placeholder(initials));
         slide.appendChild(img);
         if (it.type === "film") {
@@ -379,7 +439,9 @@
         }
         track.appendChild(slide);
         slides.push(slide);
+        if (img.complete) paintEdges(slide, img);
       });
+      if (edgeWatch) edgeWatch.observe(host);
 
       function startFilm(slide, it) {
         var v = slide.querySelector("video");

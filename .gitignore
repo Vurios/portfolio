@@ -33,3 +33,7 @@ DeGuzman_Photo.jpg
 .env*
 
 DeGuzman_Photo.png
+
+# Resume sources and the private photo resume: kept on this machine, never deployed
+resumes/
+developer-resume-template.docx
