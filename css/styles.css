@@ -2061,54 +2061,110 @@ body.is-lightboxed {
   margin-top: 0.4rem;
 }
 
+/* Certificates: a wall of framed prints. Each scan is shown whole on a mat
+   with a hairline edge (the same frame as the internship certificates), big
+   enough to read the name and issuer at a glance; click opens the lightbox. */
 .certs {
-  border-top: 1px solid rgb(var(--gray-200));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
 }
 @media (min-width: 900px) {
   .certs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
   }
 }
 .cert {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgb(var(--gray-200));
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "frame frame"
+    "body year";
+  align-items: start;
+  align-content: start;
+  column-gap: 0.75rem;
+  row-gap: 0.85rem;
+}
+.cert > .thumb--cert {
+  grid-area: frame;
+}
+.cert__body {
+  grid-area: body;
+}
+.cert__year {
+  grid-area: year;
+  padding-top: 0.15rem;
 }
 .thumb--cert {
-  /* All five scans measure between 1.37 and 1.42, so 7/5 leaves ~1% empty. */
+  /* All six scans measure between 1.29 and 1.48, so 7/5 shows each whole
+     with only a sliver of mat to spare. */
   aspect-ratio: 7 / 5;
-  width: 4.75rem;
-  padding: 3px;
-  border-radius: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 12px;
   border: 1px solid rgb(var(--gray-300));
   background: rgb(var(--surface-top));
   box-shadow: var(--shadow-rest);
+  transition: box-shadow 300ms var(--ease-out), border-color 200ms ease, transform 300ms var(--ease-out);
 }
-/* A certificate is a document: show all of it, never a crop. */
+.thumb--cert:hover {
+  border-color: rgb(var(--gray-400));
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+/* A certificate is a document: show all of it, never a crop. The mat
+   colour fills round it and covers the placeholder dots underneath. */
 .thumb--cert img {
   object-fit: contain;
-  border-radius: 5px;
-  background: transparent;
+  border-radius: 6px;
+  background: rgb(var(--surface-top));
+}
+.thumb--cert .thumb__ph {
+  display: none;
+}
+.thumb--cert.thumb--missing .thumb__ph {
+  display: flex;
 }
 .thumb--cert .thumb__ph::after {
-  font-size: 0.75rem;
-  padding: 0.2rem 0.4rem;
-  border-radius: 5px;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
 }
 .cert__title {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .cert__issuer {
+  margin-top: 0.15rem;
   font-size: 13px;
+  line-height: 1.45;
   color: rgb(var(--gray-500));
+}
+@media (max-width: 520px) {
+  .cert {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "frame"
+      "body"
+      "year";
+    row-gap: 0.6rem;
+  }
+  .cert__year {
+    padding-top: 0;
+  }
+  .thumb--cert {
+    padding: 5px;
+    border-radius: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb--cert:hover {
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2284,29 +2340,6 @@ html.kuro-hover * {
 html.kuro-held,
 html.kuro-held * {
   cursor: grabbing !important;
-}
-/* The hero's invitation to his tour: filled, so it is the one you notice */
-.kuro-tour-item {
-  display: none;
-}
-html.kuro-ready .kuro-tour-item {
-  display: block;
-}
-button.social-btn {
-  cursor: pointer;
-  background: none;
-}
-.social-btn.social-btn--kuro,
-:root[data-theme="light"] .social-btn.social-btn--kuro {
-  border-color: rgb(var(--ink));
-  background: rgb(var(--ink));
-  color: rgb(var(--bg));
-}
-.social-btn.social-btn--kuro:hover,
-:root[data-theme="light"] .social-btn.social-btn--kuro:hover {
-  border-color: rgb(var(--gray-700));
-  background: rgb(var(--gray-700));
-  color: rgb(var(--bg));
 }
 /* Name tag under him while the cursor rests on him */
 .kuro-tag {

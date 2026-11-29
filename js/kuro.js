@@ -1,8 +1,7 @@
 /* Adrian Kim P. De Guzman — portfolio
    Kuro: a black cat who lives on the page. He sits on the page itself, so
-   he scrolls with it. Clicking (tapping) him opens his tricks: a guided
-   tour of the page, a ball to play with, a nap, and his three ways of
-   being around: roam (strolls to quiet spots on his own, never onto text
+   he scrolls with it. Clicking (tapping) him opens his tricks: a ball to
+   play with, a nap, and his three ways of being around: roam (strolls to quiet spots on his own, never onto text
    or links, and catches up when you scroll away from him), follow (chases
    the cursor) and stay (sits put). Dropping him after a drag also means
    "stay here". Rest the cursor on him to pet him, fling it past him to
@@ -55,7 +54,6 @@
   var canFollow = !mobile && !reduceMotion; // following needs a hovering cursor
   var WANDER_SPEED = mobile ? 90 : 135; // px per second
   var FOLLOW_SPEED = 200;
-  var TOUR_SPEED = mobile ? 260 : 380;
   var PLAY_SPEED = mobile ? 220 : 290;
   var BALL_R = mobile ? 9 : 10;
   var HOLD_MS = 450; // press and hold this long: pick him up (mouse) or pet him (touch)
@@ -157,7 +155,6 @@
   var holdTimer = 0;
   var settling = false;
   var base = mode; // roam / follow / stay: what he goes back to after a trick
-  var tour = null; // the guided tour, while it runs
   var ball = null; // the ball, once he has one
   var pounceTicks = 0;
   var napUntil = 0;
@@ -302,13 +299,11 @@
   function currentTarget() {
     if (mode === "follow" && cursor.x !== null) return clampTo(cursorPage(), pageBounds());
     if (mode === "wander") return wanderTarget;
-    if (mode === "tour" && tour) return tour.target;
     if (mode === "play" && ball) return { x: ball.x, y: ball.y };
     return null;
   }
   function speedNow() {
     if (mode === "follow") return FOLLOW_SPEED;
-    if (mode === "tour") return TOUR_SPEED;
     if (mode === "play") return PLAY_SPEED;
     return WANDER_SPEED;
   }
@@ -387,7 +382,6 @@
       setSprite(ticks % 40 < 8 ? "tired" : "sleeping", Math.floor(ticks / 5));
       return;
     }
-    if (mode === "tour" && tour && tourTick(now)) return;
     if (mode === "wander" && catchUp(now)) return;
 
     var t = currentTarget();
@@ -399,11 +393,6 @@
       pounceTicks = 6;
       setSprite("alert", 0);
       return;
-    }
-    if (t && dist < arrive && mode === "tour" && tour.state === "walking") {
-      tour.state = "talking";
-      tour.nextAt = now + 4600;
-      say(tour.line, 4300, true);
     }
 
     if (!t || dist < arrive) {
@@ -438,7 +427,7 @@
 
     resetIdleAnimation();
 
-    if (idleTime > 1 && mode !== "play" && mode !== "tour") {
+    if (idleTime > 1 && mode !== "play") {
       setSprite("alert", 0);
       // count down after being alerted before moving
       idleTime = Math.min(idleTime, 7);
@@ -484,7 +473,6 @@
   var MESSAGES = [
     "Hi, I'm Kuro!",
     mobile ? "Tap me for tricks!" : "Click me for tricks!",
-    "Want a tour? Click me.",
     "Nice to meet you :)",
     "Drag me anywhere!",
     mobile ? "Nice view from here." : "Pet me, I purr.",
@@ -495,8 +483,8 @@
   var bubbleUntil = 0;
   var nextChatter = performance.now() + 12000;
 
-  // What he says about each part of the page: on the tour, and when you
-  // reach that part on your own. Counts come from the page itself.
+  // What he says about each part of the page when you reach it. Counts
+  // come from the page itself.
   function count(sel) {
     return document.querySelectorAll(sel).length;
   }
@@ -592,7 +580,7 @@
     bubble.style.setProperty("--tail-x", Math.max(10, Math.min(bw - 10, pos.x - x)) + "px");
     bubble.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(side.below ? below : above) + "px, 0)";
   }
-  // forced: a line you asked for (the tour, a trick) shows even over text
+  // forced: a line you asked for (a trick) shows even over text
   function say(text, ms, forced) {
     bubble.textContent = text;
     bubble.classList.toggle("is-forced", !!forced);
@@ -608,7 +596,7 @@
   // The part of the page you have just reached gets a line of its own (once
   // each, a few seconds apart); otherwise a new line every 12-20s
   function maybeChatter() {
-    if (mode === "tour" || mode === "play" || mode === "nap") return;
+    if (mode === "play" || mode === "nap") return;
     var now = performance.now();
     if (bubbleUntil || !inView()) return;
     var id = sectionInView();
@@ -778,8 +766,6 @@
   /* ------------------------------------------------- tricks menu ---- */
   function menuItems() {
     var items = [];
-    if (mode === "tour") items.push(["end the tour", function () { endTour("Okay, explore on your own!"); }]);
-    else items.push(["show me around", startTour]);
     if (mode === "play") items.push(["stop playing", function () { endPlay("Good game!"); }]);
     else items.push(["play ball", startPlay]);
     if (canFollow && (base !== "follow" || mode !== "follow")) {
@@ -870,125 +856,8 @@
   }
 
   function clearTricks() {
-    tour = null;
     pounceTicks = 0;
     if (ball) ball.el.classList.remove("is-on");
-  }
-
-  /* -------------------------------------------------- the tour ---- */
-  // He walks you through the page: each part scrolls into view, he runs to
-  // its heading and says what is there. Scrolling yourself ends it.
-  function pad2(n) {
-    return (n < 10 ? "0" : "") + n;
-  }
-  // The tour is about what Kim does: who he is, his kit, his internships,
-  // then each project in turn (Kuro sits on the card and says what it is),
-  // the awards, and how to get in touch.
-  var PROJECT_LINES = [
-    ["Pieces of Home", "Pieces of Home: a 3D co-op space game. NASA Space Apps Grand Champion!"],
-    ["DevTayo", "DevTayo: Kim leads this BU builder community. Watch its launch film!"],
-    ["SARO", "SARO: emergency reporting and dispatch for Legazpi City. 3rd at Ibalong!"],
-    ["ARGUSPH", "ARGUSPH: crime and incident reporting for PNP Polangui."],
-    ["Book Collection", "Kim's capstone: a library system you can ask questions."]
-  ];
-  function tourStops() {
-    var stops = [];
-    function section(id, line) {
-      var el = document.getElementById(id);
-      if (el) stops.push({ el: el, card: false, line: line });
-    }
-    section("about", "Meet Kim: a full-stack dev who builds AI-integrated web and mobile apps.");
-    section("skills", SECTION_LINES.skills());
-    section("internships", "Internships in Quezon City and Singapore. Kim led a remote team.");
-    var cards = document.querySelectorAll("#projects .project");
-    for (var i = 0; i < cards.length; i++) {
-      var titleEl = cards[i].querySelector(".project__title");
-      var title = titleEl ? titleEl.textContent : "";
-      var line = title.split(":")[0].trim() + ".";
-      for (var k = 0; k < PROJECT_LINES.length; k++) {
-        if (title.indexOf(PROJECT_LINES[k][0]) >= 0) {
-          line = PROJECT_LINES[k][1];
-          break;
-        }
-      }
-      stops.push({ el: cards[i], card: true, line: line });
-    }
-    section("achievements", SECTION_LINES.achievements());
-    section("contact", "Last stop: say hi to Kim! The email copies in one click.");
-    return stops;
-  }
-  function startTour() {
-    var stops = tourStops();
-    if (!stops.length) return;
-    clearTricks();
-    var now = performance.now();
-    tour = { stops: stops, i: -1, target: null, state: "talking", nextAt: now + (inView() ? 1800 : 150), line: "" };
-    mode = "tour";
-    wanderTarget = null;
-    moving = false;
-    idleTime = 0;
-    if (inView()) say("Follow me! Scroll any time to stop.", 1800, true);
-  }
-  function tourTick(now) {
-    if (tour.state === "talking" && now > tour.nextAt) {
-      tour.i += 1;
-      if (tour.i >= tour.stops.length) {
-        endTour("That's the tour! Say hi to Kim.");
-        return true;
-      }
-      var stop = tour.stops[tour.i];
-      hideBubble();
-      tour.state = "scrolling";
-      tour.target = null;
-      tour.line = pad2(tour.i + 1) + "/" + pad2(tour.stops.length) + "  " + stop.line;
-      tour.nextAt = now + 1000;
-      if (stop.card) {
-        // a project card: its top edge low enough that Kuro sits on it with his
-        // line above him, clear of the card's title
-        var top = stop.el.getBoundingClientRect().top + window.scrollY - topInset() - CELL - 96;
-        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      } else {
-        stop.el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      return true;
-    }
-    if (tour.state === "scrolling") {
-      moving = false;
-      setSprite("idle", 0);
-      if (now < tour.nextAt) return true;
-      tour.target = tourSpot(tour.stops[tour.i]);
-      // Too far to walk: he pops in at the edge of the content and dashes over
-      if (!inView() || Math.hypot(pos.x - tour.target.x, pos.y - tour.target.y) > 700) enterAt(tour.target.y);
-      tour.state = "walking";
-      idleTime = 0;
-      return false;
-    }
-    return false;
-  }
-  // A section: sitting on its heading row, between the title and its note.
-  // A project: sitting on the top edge of its card, toward the right.
-  function tourSpot(stop) {
-    var x, y, r;
-    if (stop.card) {
-      r = stop.el.getBoundingClientRect();
-      x = r.left + r.width * (mobile ? 0.78 : 0.82);
-      y = r.top - HALF + 6;
-    } else {
-      r = (stop.el.querySelector(".section__head") || stop.el).getBoundingClientRect();
-      x = r.left + r.width * (mobile ? 0.74 : 0.58);
-      y = r.bottom - HALF + 6;
-    }
-    return clampTo({ x: x + window.scrollX, y: y + window.scrollY }, viewBounds());
-  }
-  function endTour(line) {
-    if (mode !== "tour") return;
-    tour = null;
-    setMode(base);
-    if (line) say(line, 2600, true);
-  }
-  // Your own scrolling (wheel, touch, keys, the nav) takes over from the tour
-  function userScrolled() {
-    if (mode === "tour" && !press && !held) endTour("Okay, explore on your own!");
   }
 
   /* -------------------------------------------------- the ball ---- */
@@ -1451,12 +1320,12 @@
   // He sits and says hello, then explains how to play with him, then
   // goes about his day
   var INTRO = canFollow
-    ? ["Hi, I'm Kuro!", "Click me for tricks: a tour, a ball, a nap.", "Drag me anywhere. Rest your cursor on me to pet me."]
-    : ["Hi, I'm Kuro!", "Tap me for tricks: a tour, a ball, a nap.", "Hold me and I'll purr."];
+    ? ["Hi, I'm Kuro!", "Click me for tricks: a ball, a nap and more.", "Drag me anywhere. Rest your cursor on me to pet me."]
+    : ["Hi, I'm Kuro!", "Tap me for tricks: a ball and a nap.", "Hold me and I'll purr."];
 
   // Reactions to what you do on the page, when he can see you do it
   function react(line, ms) {
-    if (held || press || menuOpen || mode === "tour" || mode === "nap" || !inView()) return;
+    if (held || press || menuOpen || mode === "nap" || !inView()) return;
     say(line, ms || 2600);
   }
   document.addEventListener(
@@ -1466,19 +1335,11 @@
     },
     true
   );
-  root.classList.add("kuro-ready"); // the hero's tour button shows only when he can give it
   document.addEventListener(
     "click",
     function (e) {
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
-      if (t.closest("[data-kuro-tour]")) {
-        e.preventDefault();
-        closeMenu();
-        if (mode === "tour") endTour("Okay, explore on your own!");
-        else startTour();
-        return;
-      }
       if (t.closest("[data-theme-toggle]")) {
         window.setTimeout(function () {
           react(root.getAttribute("data-theme") === "light" ? "Lights on! I can see you." : "Lights off. Cozy.", 2400);
@@ -1487,8 +1348,6 @@
         react("Copied! Kim's inbox awaits.", 2400);
       } else if (t.closest("[data-resume-open]")) {
         react("Good call. Take your time.", 2400);
-      } else if (t.closest(".nav-link, a[href^='#']")) {
-        userScrolled();
       }
     },
     true
@@ -1501,11 +1360,7 @@
     },
     { passive: true }
   );
-  ["wheel", "touchmove"].forEach(function (type) {
-    window.addEventListener(type, userScrolled, { passive: true });
-  });
   window.addEventListener("keydown", function (e) {
-    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) && !menu.contains(e.target)) userScrolled();
     if (e.key === "Escape") closeMenu();
   });
   msgIndex = 1;
