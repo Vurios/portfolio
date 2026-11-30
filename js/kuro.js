@@ -1343,12 +1343,13 @@
   }
 
   /* ------------------------------------------------------ start ---- */
-  // Somewhere on screen: where he was on screen last time. On a first visit
-  // he sits on top of Kim TV in the hero; if the set is not on screen,
-  // bottom right of the first screen.
+  // Somewhere on screen: where he was on screen last time, if he was on
+  // screen then. Otherwise (a first visit, or the page had scrolled away
+  // from him) he sits on top of Kim TV in the hero, or, if the set is not
+  // on screen, at the bottom right.
   function placeInView() {
     var v = viewBounds();
-    if (typeof saved.vx === "number" && typeof saved.vy === "number") {
+    if (typeof saved.vx === "number" && typeof saved.vy === "number" && saved.vy > 0 && saved.vy < 1) {
       pos = clampTo({ x: saved.vx * pageW, y: window.scrollY + saved.vy * window.innerHeight }, v);
       return;
     }
