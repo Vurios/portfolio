@@ -39,10 +39,11 @@ KIM_AT = (20, 4)
 EYE_AT = [(199, 172), (282, 172)]
 MOUTH_AT = (243, 251)
 NOSE_Y = 222
+CHIN_Y = 311
 COLLAR_Y = 352
 
 # What the page draws on top (js/pixel.js keeps the same numbers)
-CURSOR = (20, 42, 2, 5)  # after the code on the desk monitor
+CURSOR = (11, 47, 1, 3)  # after the closing brace on the desk monitor
 MAST = (87, 13)  # the red light on top of the radio mast
 GLINT = (82, 43)  # where the trophy's rim catches the light
 
@@ -105,6 +106,13 @@ FONT = {
     "G": [".##", "#..", "#.#", "#.#", ".##"],
     "S": [".##", "#..", ".#.", "..#", "##."],
     ".": [".", ".", ".", ".", "#"],
+    # for the projects' lines
+    "M": ["#.#", "###", "###", "#.#", "#.#"],
+    "C": [".##", "#..", "#..", "#..", ".##"],
+    "H": ["#.#", "#.#", "###", "#.#", "#.#"],
+    "B": ["##.", "#.#", "##.", "#.#", "##."],
+    "K": ["#.#", "#.#", "##.", "#.#", "#.#"],
+    "L": ["#..", "#..", "#..", "#..", "###"],
 }
 
 
@@ -215,27 +223,26 @@ def studio():
 
 def props(c):
     """In front of Kim: the monitor and the trophy, standing on the desk."""
-    # the monitor, its back to the window, code on its screen
+    # the monitor: an editor filling the screen, a few lines of code in
+    # colour, the cursor (drawn by the page) after the closing brace
     bx, by, bw, bh = 5, 39, 22, 12
     c.rect(bx, by, bw, bh, "#05070f")
     sx, sy, sw, sh = bx + 1, by + 1, bw - 2, bh - 2
-    top, bottom = rgb("#3b2f86"), rgb("#1b5d93")
-    for y in range(sh):
-        t = y / (sh - 1)
-        row = tuple(round(top[k] + (bottom[k] - top[k]) * t) for k in range(3))
-        shade = 0.86 if y % 2 else 1.0  # its own scanlines
-        for x in range(sw):
-            c.set(sx + x, sy + y, tuple(int(v * shade) for v in row) + (255,))
-    c.rect(sx, sy, sw, 1, "#5b55b8")  # the lit top edge
+    c.rect(sx, sy, sw, sh, "#111a3a")
+    c.rect(sx, sy, sw, 1, "#27305e")  # the title bar, with its three dots
+    for i, col in enumerate(("#ff5f57", "#febc2e", "#28c840")):
+        c.set(sx + 1 + i * 2, sy, col)
+    kw, name, plain, text, brace = "#ff7ab2", "#5cdbc4", "#c9cbe0", "#9be38a", "#ffd452"
     code = [
-        "..#...#.#..",
-        ".#....#..#.",
-        "#....#....#",
-        ".#..#....#.",
-        "..#.#...#..",
+        (2, [(3, 4, kw), (8, 3, name), (12, 1, plain), (14, 1, brace)]),  # const kim = {
+        (4, [(5, 4, plain), (10, 7, text)]),  # build: 'web, mobile'
+        (6, [(5, 3, plain), (9, 4, kw)]),  # ship: true
+        (8, [(3, 1, brace)]),  # }
     ]
-    c.sprite(sx + 3, sy + 3, code, {"#": "#0c2440"})
-    c.sprite(sx + 2, sy + 2, code, {"#": "#5cdbc4"})
+    for row, tokens in code:
+        c.set(sx + 1, sy + row, "#3a4472")  # the line number
+        for x, n, col in tokens:
+            c.rect(sx + x, sy + row, n, 1, col)
     c.rect(bx + 9, by + bh, 4, 2, "#141a36")  # its neck
     c.rect(bx + 6, by + bh + 2, 10, 1, "#252b48")  # and foot, on the desk
 
@@ -281,7 +288,7 @@ def desk(c):
 # Kim's palette: every pixel of the portrait is one of these
 HAIR = ["#0c0809", "#191214", "#2a1f21", "#47302f"]
 SKIN = ["#6f4139", "#a0675a", "#c08676", "#d6a192"]
-MOUTH = ["#8a4a40", "#9c5a4e"]
+MOUTH = ["#8f4a42", "#c27d72"]  # the smile, the lower lip
 SHIRT = ["#fafcff", "#dcdde6", "#a9abbb"]
 SUIT = ["#0d0c10", "#17161c", "#24232c", "#36343f"]
 KIM_PAL = HAIR + SKIN + MOUTH + SHIRT + SUIT
@@ -305,116 +312,114 @@ def lab(c):
     return (116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z)))
 
 
-def luma(c):
-    return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000
-
-
-def despeckle(im):
-    """A lone pixel unlike all four neighbours takes their most common colour."""
-    px = im.load()
-    for y in range(1, im.height - 1):
-        for x in range(1, im.width - 1):
-            c = px[x, y]
-            if not c[3]:
-                continue
-            around = [px[x - 1, y], px[x + 1, y], px[x, y - 1], px[x, y + 1]]
-            if all(n[3] for n in around) and c not in around:
-                common = max(set(around), key=around.count)
-                if around.count(common) >= 3:
-                    px[x, y] = common
-
-
-def smooth(im, colours):
-    """Inside the skin, a pixel outvoted by its eight neighbours joins them,
-    so the face shades in broad, calm areas instead of a speckle."""
-    px = im.load()
-    snap = im.copy().load()
-    for y in range(1, im.height - 1):
-        for x in range(1, im.width - 1):
-            if snap[x, y] not in colours:
-                continue
-            nb = [snap[x + dx, y + dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
-            nb = [n for n in nb if n in colours]
-            if len(nb) >= 6:
-                m = max(set(nb), key=nb.count)
-                if nb.count(m) >= 5:
-                    px[x, y] = m
-
-
 def kim_cutout():
+    """Kim, redrawn: each pixel of the shrunken photo is sorted into hair,
+    skin, shirt or suit, the regions are tidied, and each is painted in its
+    own few tones by rule (shade under the fringe, along the far cheek, the
+    jaw and the neck). The eyes, brows, nose and smile are drawn on, so the
+    face reads clearly at three screen pixels a dot."""
     src = Image.open(ROOT / "assets" / "profile" / "kim.png").convert("RGBA")
-    # clarity first, so the eyes, brows and mouth survive the shrink
     clear = src.convert("RGB").filter(ImageFilter.UnsharpMask(radius=6, percent=60, threshold=0))
     size = round(src.width * KIM_SCALE)
-    small = clear.resize((size, size), Image.BOX)
-    alpha = src.getchannel("A").resize((size, size), Image.BOX).point(lambda a: 255 if a >= 140 else 0)
+    small = clear.resize((size, size), Image.BOX).load()
+    alpha = src.getchannel("A").resize((size, size), Image.BOX).point(lambda a: 255 if a >= 140 else 0).load()
+    light = src.convert("L").filter(ImageFilter.GaussianBlur(6)).resize((size, size), Image.BOX).load()
 
-    pal = [(rgb(h), lab(rgb(h))) for h in KIM_PAL]
-    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    sp, ap, op = small.load(), alpha.load(), out.load()
+    # 1. what each pixel is: the nearest colour of each kind decides
+    kinds = {"hair": HAIR, "skin": SKIN + MOUTH, "shirt": SHIRT, "suit": SUIT}
+    pal = [(k, lab(rgb(h)), rgb(h)) for k, hs in kinds.items() for h in hs]
+    kind = [[None] * size for _ in range(size)]
+    tone = [[None] * size for _ in range(size)]
     for y in range(size):
         for x in range(size):
-            if not ap[x, y]:
-                continue
-            L = lab(sp[x, y])
-            best = min(pal, key=lambda p: (p[1][0] - L[0]) ** 2 + (p[1][1] - L[1]) ** 2 + (p[1][2] - L[2]) ** 2)
-            op[x, y] = best[0]
-    despeckle(out)
+            if alpha[x, y]:
+                L = lab(small[x, y])
+                k, _, c = min(pal, key=lambda p: sum((p[1][i] - L[i]) ** 2 for i in range(3)))
+                kind[y][x], tone[y][x] = k, c
 
-    # the skin, cel-shaded: three tones from a softened map of the light on
-    # the face, so it shades in calm bands instead of a speckle
-    skin_set = {rgb(h) for h in SKIN}
-    light = src.convert("L").filter(ImageFilter.GaussianBlur(9)).resize((size, size), Image.BOX).load()
-    cells = [(x, y) for y in range(size) for x in range(size) if op[x, y] in skin_set]
-    levels = sorted(light[x, y] for x, y in cells)
-    lo, hi = levels[int(len(levels) * 0.2)], levels[int(len(levels) * 0.55)]
-    for x, y in cells:
-        v = light[x, y]
-        op[x, y] = rgb(SKIN[1] if v < lo else SKIN[2] if v < hi else SKIN[3])
-    # under the chin the photo's shadow is as dark as hair: it is skin in shade
-    hair_set = {rgb(h) for h in HAIR}
-    chin0, chin1 = round((MOUTH_AT[1] + 20) * KIM_SCALE), round(COLLAR_Y * KIM_SCALE)
-    for y in range(chin0, chin1):
+    # 2. tidy the regions: a pixel outvoted by its neighbours joins them
+    for _ in range(2):
+        nxt = [row[:] for row in kind]
+        for y in range(1, size - 1):
+            for x in range(1, size - 1):
+                if kind[y][x] is None:
+                    continue
+                nb = [kind[y + dy][x + dx] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
+                nb = [n for n in nb if n]
+                best = max(set(nb), key=nb.count) if nb else None
+                if best and best != kind[y][x] and nb.count(best) >= 6:
+                    nxt[y][x] = best
+        kind = nxt
+    chin, collar = round(CHIN_Y * KIM_SCALE), round(COLLAR_Y * KIM_SCALE)
+    mx = round(MOUTH_AT[0] * KIM_SCALE)
+    for y in range(size):
         for x in range(size):
-            if op[x, y] in hair_set:
-                op[x, y] = rgb(SKIN[0])
-    smooth(out, skin_set)
+            if kind[y][x] == "suit" and y < chin:
+                kind[y][x] = "hair"  # no jacket above the chin
+            if chin - 1 <= y <= collar and abs(x - mx) <= 6 and kind[y][x] in ("hair", "suit"):
+                kind[y][x] = "skin"  # the neck in its own shadow
 
-    # the eyes, drawn: a lash line, the iris under it, white at the corners
-    for ex, ey in EYE_AT:
-        x, y = round(ex * KIM_SCALE) - 2, round(ey * KIM_SCALE) - 1
-        for i in range(4):
-            op[x + i, y] = rgb(LASH)
-        op[x, y + 1] = op[x + 3, y + 1] = rgb(EYE_WHITE)
-        op[x + 1, y + 1] = op[x + 2, y + 1] = rgb(IRIS)
-    # the nose: two soft shadows under it
-    nx, ny = round(MOUTH_AT[0] * KIM_SCALE), round(NOSE_Y * KIM_SCALE)
+    # 3. paint each region by rule
+    at = lambda x, y: kind[y][x] if 0 <= x < size and 0 <= y < size else None
+    face = [light[x, y] for y in range(chin) for x in range(size) if kind[y][x] == "skin"]
+    dark = sorted(face)[int(len(face) * 0.12)]
+    locks = sorted(light[x, y] for y in range(size) for x in range(size) if kind[y][x] == "hair")
+    sheen = locks[int(len(locks) * 0.86)]
+    right = {y: max(x for x in range(size) if kind[y][x] == "skin") for y in range(size) if any(kind[y][x] == "skin" for x in range(size))}
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    op = out.load()
+    for y in range(size):
+        for x in range(size):
+            k = kind[y][x]
+            if k == "skin":
+                c = SKIN[3]
+                if y >= chin:
+                    c = SKIN[1] if at(x, y - 1) != "skin" or at(x, y - 2) != "skin" else SKIN[2]
+                elif at(x, y - 1) == "hair":
+                    c = SKIN[2]  # under the fringe
+                elif at(x - 1, y) is None or at(x + 1, y) is None:
+                    c = SKIN[1]  # the ears' edges
+                elif at(x - 1, y) != "skin" or at(x + 1, y) != "skin" or at(x, y + 1) != "skin":
+                    c = SKIN[2] if at(x, y + 1) == "skin" else SKIN[1]  # face edge, jaw
+                elif x >= right[y] - 2 or light[x, y] < dark:
+                    c = SKIN[2]  # the far cheek, and the hollows
+                op[x, y] = rgb(c)
+            elif k == "hair":
+                c = HAIR[1]
+                if light[x, y] >= sheen:
+                    c = HAIR[3]
+                elif at(x, y + 1) == "skin":
+                    c = HAIR[0]
+                op[x, y] = rgb(c)
+            elif k:
+                op[x, y] = tone[y][x]
+    # a rim of light along the top and sides of the hair and the shoulders
+    for y in range(size):
+        for x in range(size):
+            k = kind[y][x]
+            if k in ("hair", "suit") and any(at(x + dx, y + dy) is None for dx, dy in ((-1, 0), (1, 0), (0, -1))):
+                op[x, y] = rgb(RIM_HAIR if k == "hair" else RIM_SUIT)
+
+    # 4. the face, drawn on
+    for i, (ex, ey) in enumerate(EYE_AT):
+        x0, y0 = round(ex * KIM_SCALE) - 2, round(ey * KIM_SCALE) - 1
+        for j in range(4):
+            op[x0 + j, y0] = rgb(LASH)
+        op[x0, y0 + 1] = op[x0 + 3, y0 + 1] = rgb(EYE_WHITE)
+        op[x0 + 1, y0 + 1] = op[x0 + 2, y0 + 1] = rgb(IRIS)
+        for j in range(4):  # the brow, a little to the outside
+            bx = x0 + j + (1 if i == 0 else -1)
+            if kind[y0 - 2][bx] == "skin":
+                op[bx, y0 - 2] = rgb(SKIN[1])
+    nx, ny = mx, round(NOSE_Y * KIM_SCALE)
     op[nx - 1, ny] = op[nx + 1, ny] = rgb(SKIN[1])
-    # the smile, drawn: a short line with its corners turned up
-    mx, my = round(MOUTH_AT[0] * KIM_SCALE), round(MOUTH_AT[1] * KIM_SCALE)
+    op[nx + 1, ny - 1] = rgb(SKIN[2])
+    my = round(MOUTH_AT[1] * KIM_SCALE)
     for x in range(mx - 2, mx + 3):
         op[x, my] = rgb(MOUTH[0])
-    op[mx - 3, my - 1] = op[mx + 3, my - 1] = rgb(MOUTH[1])
-
-    # a rim of light along the top and sides of the hair and the shoulders,
-    # and a darker edge where skin meets the night
-    hair, suit, skin = {rgb(h) for h in HAIR}, {rgb(h) for h in SUIT}, {rgb(h) for h in SKIN}
-    edge = []
-    for y in range(size):
-        for x in range(size):
-            if not op[x, y][3]:
-                continue
-            outside = [(dx, dy) for dx, dy in ((-1, 0), (1, 0), (0, -1)) if not (0 <= x + dx < size and 0 <= y + dy < size) or not op[x + dx, y + dy][3]]
-            if outside:
-                edge.append((x, y))
-    for x, y in edge:
-        c = op[x, y]
-        if c in hair:
-            op[x, y] = rgb(RIM_HAIR)
-        elif c in suit:
-            op[x, y] = rgb(RIM_SUIT)
-        elif c in skin:
-            op[x, y] = rgb(SKIN[0])
+    op[mx - 3, my - 1] = op[mx + 3, my - 1] = rgb(SKIN[1])
+    for x in range(mx - 1, mx + 2):
+        op[x, my + 1] = rgb(MOUTH[1])
     return out
 
 
@@ -444,22 +449,6 @@ def portrait():
 # ------------------------------------------------------------ channels
 def quantize(rgb_im, colors):
     return rgb_im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-
-
-def logo_card(src, bg=None, fill=0.86):
-    """A logo on its own colour, as large as the picture above the lower
-    third allows, centred in it."""
-    im = Image.open(src).convert("RGB")
-    bg = bg or im.getpixel((4, 4))
-    # where the picture is not the background colour
-    mask = Image.new("L", im.size, 0)
-    mp, ip = mask.load(), im.load()
-    for y in range(0, im.height, 2):
-        for x in range(0, im.width, 2):
-            p = ip[x, y]
-            if abs(p[0] - bg[0]) + abs(p[1] - bg[1]) + abs(p[2] - bg[2]) > 60:
-                mp[x, y] = 255
-    return centred(im.crop(mask.getbbox()), bg, W * fill, VISIBLE * 0.8)
 
 
 def centred(art, bg, max_w, max_h):
@@ -518,13 +507,46 @@ def devtayo():
     return c.im.convert("RGB")
 
 
+def stack_card(src, mark_x, word_x, line, line_colour):
+    """A title card in a centred stack: the project's mark, its name under
+    it and one line about it in pixel type, all centred above the lower
+    third. mark_x and word_x are the columns (source px) of each part; the
+    name's can carry its rows too, to leave a subtitle out."""
+    im = Image.open(src).convert("RGB")
+    bg = im.getpixel((4, 4))
+    px = im.load()
+
+    def part(x0, x1, y0=0, y1=None):
+        y1 = y1 or im.height
+        ys = [y for y in range(y0, y1) for x in range(x0, x1, 3) if sum(abs(px[x, y][k] - bg[k]) for k in range(3)) > 60]
+        return im.crop((x0, min(ys), x1, max(ys) + 1))
+
+    def fit(art, h, max_w):
+        k = min(h / art.height, max_w / art.width)
+        return art.resize((max(1, round(art.width * k)), max(1, round(art.height * k))), Image.LANCZOS)
+
+    mark = fit(part(*mark_x), 18, 40)
+    word = fit(part(*word_x), 9, 64)
+    line_w = sum(len(FONT[ch][0]) + 1 for ch in line) - 1
+    total = mark.height + 4 + word.height + 5 + 5
+    top = (VISIBLE - total) // 2
+    card = Image.new("RGB", (W, H), bg)
+    card.paste(mark, ((W - mark.width) // 2, top))
+    card.paste(word, ((W - word.width) // 2, top + mark.height + 4))
+    c = Canvas(W, H, "#000000")
+    c.im = card.convert("RGBA")
+    c.px = c.im.load()
+    c.text((W - line_w) // 2, top + mark.height + 4 + word.height + 5, line, line_colour)
+    return c.im.convert("RGB")
+
+
 CHANNELS = [
     # the title screen, centred on its title, the little planet under it
     ("pieces-of-home", lambda: window_card(P / "pieces-of-home/01-title-screen.webp", 817, 20, 720)),
     ("devtayo", devtayo),
-    ("saro", lambda: logo_card(P / "saro/01-logo.webp")),
-    ("argusph", lambda: logo_card(P / "argusph/01-logo.webp")),
-    ("library-assistant", lambda: logo_card(P / "library-assistant/01-logo.webp")),
+    ("saro", lambda: stack_card(P / "saro/01-logo.webp", (213, 496), (614, 1392), "EMERGENCY DISPATCH", "#9fb3ff")),
+    ("argusph", lambda: stack_card(P / "argusph/01-logo.webp", (282, 493), (562, 1361), "INCIDENT REPORTING", "#f5c542")),
+    ("library-assistant", lambda: stack_card(P / "library-assistant/01-logo.webp", (307, 709), (777, 1297, 236, 350), "AI BOOK COLLECTION", "#ffa65c")),
 ]
 
 

@@ -384,12 +384,16 @@
     loaded.forEach(function (it, n) {
       var slide = el("div", "carousel__slide", { role: "group", "aria-roledescription": "slide" });
       slide.setAttribute("aria-label", n + 1 + " of " + loaded.length);
+      var file = it.type === "film" ? it.poster : it.src;
       var attrs = {
-        src: it.type === "film" ? it.poster : it.src,
         alt: it.alt,
         loading: "lazy",
         decoding: "async"
       };
+      // the first two pictures load with the card; the rest wait until they
+      // are next to the one showing, so a card does not fetch and decode a
+      // whole gallery nobody may open
+      attrs[n < 2 ? "src" : "data-src"] = file;
       if (it.w && it.h) {
         attrs.width = it.w;
         attrs.height = it.h;
@@ -505,9 +509,21 @@
         function (n) {
           pauseFilms();
           syncSlide(n);
+          near(n);
         },
         strip
       );
+    }
+
+    // Give the pictures either side of slide n their files
+    function near(n) {
+      for (var d = -1; d <= 1; d++) {
+        var im = slides[(n + d + slides.length) % slides.length].querySelector("img[data-src]");
+        if (im) {
+          im.src = im.getAttribute("data-src");
+          im.removeAttribute("data-src");
+        }
+      }
     }
 
     host.__playFilm = function () {
@@ -520,6 +536,12 @@
       }
       return false;
     };
+  }
+
+  // A thumbnail's own small file (tools/thumbs.py): assets/x/y.jpg is
+  // assets/thumbs/x/y.webp
+  function thumbOf(src) {
+    return src.replace(/^assets\//, "assets/thumbs/").replace(/\.(jpe?g|png)$/i, ".webp");
   }
 
   function enableControls(host, track, items, altBase, onChange, strip) {
@@ -545,9 +567,11 @@
           "aria-label": (it.caption || "Image " + (i + 1)) + ", " + (i + 1) + " of " + count
         });
         b.setAttribute("data-index", String(i));
-        var im = el("img", null, { src: it.type === "film" ? it.poster : it.src, alt: "", loading: "lazy", decoding: "async" });
+        var full = it.type === "film" ? it.poster : it.src;
+        var im = el("img", null, { src: thumbOf(full), alt: "", loading: "lazy", decoding: "async" });
         im.addEventListener("error", function () {
-          im.remove();
+          if (im.getAttribute("src") !== full) im.setAttribute("src", full);
+          else im.remove();
         });
         b.appendChild(im);
         if (it.type === "film") b.appendChild(iconSvg("i-play"));
@@ -875,7 +899,10 @@
     if (node && sections.indexOf(node) === -1) sections.push(node);
   }
 
+  var activeId = null;
   function setActive(id) {
+    if (id === activeId) return; // scrolling inside a section changes nothing
+    activeId = id;
     for (var i = 0; i < navLinks.length; i++) {
       if (navLinks[i].getAttribute("href") === "#" + id) navLinks[i].setAttribute("aria-current", "true");
       else navLinks[i].removeAttribute("aria-current");
@@ -1037,6 +1064,21 @@
     window.setTimeout(tick, 250);
   }
 
+  /* ------------------------------------------------ rest what is off screen */
+  // Endless decorations (the ON AIR light, the typing cursor, the trophy's
+  // rays, channel 07's number) and the typing itself pause while their
+  // part of the page is off screen
+  if ("IntersectionObserver" in window) {
+    var restIO = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) entries[i].target.classList.toggle("is-resting", !entries[i].isIntersecting);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    var restOn = document.querySelectorAll(".hero, main section");
+    for (var rs = 0; rs < restOn.length; rs++) restIO.observe(restOn[rs]);
+  }
+
   /* ------------------------------------------------------------- typed roles */
   // The line under the name types each role, holds it, and backspaces it
   var roles = document.querySelector("[data-roles]");
@@ -1045,7 +1087,10 @@
     var ri = 0;
     var rn = list[0].length;
     var deleting = false;
+    var hero = roles.closest(".hero");
     var step = function () {
+      // nobody is watching: try again in a moment instead of typing
+      if (hero && hero.classList.contains("is-resting")) return window.setTimeout(step, 600);
       var word = list[ri];
       if (!deleting) {
         rn += 1;

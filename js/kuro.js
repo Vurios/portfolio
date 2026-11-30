@@ -168,12 +168,16 @@
   // He lives in page coordinates, so he scrolls with the page and stays
   // where he was left; only following makes him chase the viewport.
   var pageW = 0, pageH = 0;
+  // Sizes are read when they change (a ResizeObserver, a resize), never
+  // every frame: a read after a write forces the browser to lay the page out
+  var inset = 0;
   function measure() {
     pageW = document.documentElement.clientWidth;
     pageH = Math.max(document.body.offsetHeight, window.innerHeight);
+    inset = topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0;
   }
   function topInset() {
-    return topbar ? Math.max(0, topbar.getBoundingClientRect().bottom) : 0;
+    return inset;
   }
   function pageBounds() {
     return { x0: HALF, x1: pageW - HALF, y0: HALF, y1: pageH - HALF };
@@ -227,6 +231,11 @@
     return node === bubble || el.contains(node) || (node.classList && node.classList.contains("kuro-heart"));
   }
   function firstUnder(x, y) {
+    // His sprite, bubble and hearts let the pointer through, so the single
+    // topmost element is usually the answer; the full list (much slower) is
+    // needed only when that is his menu or his tag
+    var top = document.elementFromPoint(x, y);
+    if (!top || !isKuro(top)) return top;
     var els = document.elementsFromPoint(x, y);
     for (var i = 0; i < els.length; i++) if (!isKuro(els[i])) return els[i];
     return null;
@@ -345,11 +354,15 @@
       cand[k] = cand[j];
       cand[j] = t;
     }
-    for (var n = 0; n < cand.length; n++) {
+    // hit-testing a spot is the costly part: a few tries per look, and he
+    // looks again in a moment if none was free
+    var tries = 0;
+    for (var n = 0; n < cand.length && tries < 6; n++) {
       var c = cand[n];
       var inside = clampTo(c, v);
       if (inside.x !== c.x || inside.y !== c.y) continue;
       if (Math.hypot(c.x - pos.x, c.y - pos.y) < 90) continue;
+      tries++;
       if (spotBusy(c)) continue;
       return c;
     }
@@ -365,11 +378,13 @@
     var b = viewBounds();
     var cp = cursor.x === null ? null : cursorPage();
     var reach = mobile ? 320 : 600;
-    for (var i = 0; i < 24; i++) {
+    var tries = 0;
+    for (var i = 0; i < 24 && tries < 6; i++) {
       var p = { x: b.x0 + Math.random() * (b.x1 - b.x0), y: b.y0 + Math.random() * (b.y1 - b.y0) };
       var d = Math.hypot(p.x - pos.x, p.y - pos.y);
       if (d < 100 || d > reach) continue;
       if (cp && Math.hypot(p.x - cp.x, p.y - cp.y) < 180) continue;
+      tries++;
       if (spotBusy(p)) continue;
       return p;
     }
@@ -400,7 +415,7 @@
   function tick() {
     if (window.__themeTransitioning) return;
     ticks += 1;
-    if (ticks % 10 === 0) measure();
+    if (ticks % 50 === 0) measure(); // a slow check; resizes report at once
     if (held || settling || press || menuOpen) return;
     var now = performance.now();
 
@@ -595,14 +610,21 @@
     return false;
   }
 
-  var side = { at: 0, below: false, hidden: false };
+  var side = { at: 0, below: false, hidden: false, seen: "" };
   // Above him by default; below him near the top of the screen or when the
   // upper spot would sit on text. If both would, it stays hidden rather
   // than cover what you are reading. Always kept 6px inside the page width
   // so the border is never cut off.
+  var shown = { on: false, below: null, tail: "", transform: "" };
+  var bubbleSize = { w: 0, h: 0 };
+  function showBubble(on) {
+    if (shown.on === on) return;
+    shown.on = on;
+    bubble.classList.toggle("is-on", on);
+  }
   function placeBubble() {
-    var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-    var forced = bubble.classList.contains("is-forced");
+    var bw = bubbleSize.w, bh = bubbleSize.h;
+    var forced = bubbleForced;
     var margin = 6;
     var sx = window.scrollX, sy = window.scrollY;
     var x = Math.max(margin, Math.min(pageW - bw - margin, pos.x - bw / 2));
@@ -611,8 +633,12 @@
     var top = sy + topInset() + margin;
     var bottom = sy + window.innerHeight - margin;
     var now = performance.now();
-    if (now >= side.at) {
+    // which side is clear of text: looked at again only when he, the page or
+    // the line has moved since the last look
+    var seen = Math.round(pos.x) + "," + Math.round(pos.y) + "," + Math.round(sy) + "," + bw + "x" + bh;
+    if (now >= side.at && seen !== side.seen) {
       side.at = now + 250;
+      side.seen = seen;
       side.hidden = false;
       side.below = above < top || (!forced && coversText(x - sx, above - sy, bw, bh));
       if (!forced && side.below && (below + bh > bottom || coversText(x - sx, below - sy, bw, bh))) {
@@ -622,25 +648,42 @@
       }
     }
     if (side.hidden) {
-      bubble.classList.remove("is-on");
+      showBubble(false);
       return;
     }
-    bubble.classList.add("is-on");
-    bubble.classList.toggle("is-below", side.below);
-    bubble.style.setProperty("--tail-x", Math.max(10, Math.min(bw - 10, pos.x - x)) + "px");
-    bubble.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(side.below ? below : above) + "px, 0)";
+    if (shown.below !== side.below) {
+      shown.below = side.below;
+      bubble.classList.toggle("is-below", side.below);
+    }
+    var tail = Math.round(Math.max(10, Math.min(bw - 10, pos.x - x))) + "px";
+    if (tail !== shown.tail) {
+      shown.tail = tail;
+      bubble.style.setProperty("--tail-x", tail);
+    }
+    var transform = "translate3d(" + Math.round(x) + "px, " + Math.round(side.below ? below : above) + "px, 0)";
+    if (transform !== shown.transform) {
+      shown.transform = transform;
+      bubble.style.transform = transform;
+    }
+    showBubble(true);
   }
   // forced: a line you asked for (a trick) shows even over text
+  var bubbleForced = false;
   function say(text, ms, forced) {
     bubble.textContent = text;
-    bubble.classList.toggle("is-forced", !!forced);
+    bubbleForced = !!forced;
+    bubble.classList.toggle("is-forced", bubbleForced);
+    bubbleSize.w = bubble.offsetWidth; // once per line, not every frame
+    bubbleSize.h = bubble.offsetHeight;
     bubbleUntil = performance.now() + (ms || 3000);
     side.at = 0;
+    side.seen = "";
     placeBubble();
+    wake();
   }
   function hideBubble() {
     bubbleUntil = 0;
-    bubble.classList.remove("is-on");
+    showBubble(false);
   }
   // A new line every 12-20s while he sits idle on screen
   // The part of the page you have just reached gets a line of its own (once
@@ -761,13 +804,21 @@
       root.classList.toggle("kuro-hover", over);
     }
     var show = over && !menuOpen && !bubbleUntil;
-    tag.classList.toggle("is-on", show);
+    if (show !== tagShown) {
+      tagShown = show;
+      tag.classList.toggle("is-on", show);
+      tagWidth = show ? tag.offsetWidth : tagWidth;
+    }
     if (show) {
-      var tw = tag.offsetWidth;
-      var x = Math.max(6, Math.min(pageW - tw - 6, pos.x - tw / 2));
-      tag.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(pos.y + HALF + 6) + "px, 0)";
+      var x = Math.max(6, Math.min(pageW - tagWidth - 6, pos.x - tagWidth / 2));
+      var transform = "translate3d(" + Math.round(x) + "px, " + Math.round(pos.y + HALF + 6) + "px, 0)";
+      if (transform !== tagTransform) {
+        tagTransform = transform;
+        tag.style.transform = transform;
+      }
     }
   }
+  var tagShown = false, tagWidth = 0, tagTransform = "";
   function checkPetting(dt) {
     if (mobile || held || press || moving || menuOpen || mode === "nap" || cursor.x === null) {
       hoverMs = 0;
@@ -1450,15 +1501,37 @@
 
   var last = performance.now();
   var tickAcc = 0;
+  var sleeping = 0;
+  // Every frame while he moves, is held, chases the ball, talks or is under
+  // the pointer; ten times a second otherwise, which the idle animations
+  // need and nothing more
+  function busy() {
+    return moving || held || settling || press || hovering || !!bubbleUntil || (ball && ball.el.classList.contains("is-on"));
+  }
+  function wake() {
+    if (!sleeping) return;
+    window.clearTimeout(sleeping);
+    sleeping = 0;
+    window.requestAnimationFrame(loop);
+  }
+  function next() {
+    if (busy()) window.requestAnimationFrame(loop);
+    else
+      sleeping = window.setTimeout(function () {
+        sleeping = 0;
+        window.requestAnimationFrame(loop);
+      }, 100);
+  }
   function loop(now) {
     if (window.__themeTransitioning) {
       last = now;
-      window.requestAnimationFrame(loop);
+      next();
       return;
     }
-    var dt = Math.min(0.05, (now - last) / 1000);
+    var raw = (now - last) / 1000;
+    var dt = Math.min(0.05, raw);
     last = now;
-    tickAcc += dt;
+    tickAcc += Math.min(0.25, raw);
     if (tickAcc >= 0.1) {
       tickAcc = 0;
       tick();
@@ -1471,7 +1544,18 @@
       if (now > bubbleUntil) hideBubble();
       else placeBubble();
     }
-    window.requestAnimationFrame(loop);
+    next();
   }
   window.requestAnimationFrame(loop);
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+  // a press, a key, or the pointer coming near him wakes the loop at once
+  window.addEventListener("pointerdown", wake, { passive: true });
+  window.addEventListener("keydown", wake);
+  window.addEventListener(
+    "pointermove",
+    function (e) {
+      if (sleeping && Math.hypot(e.clientX + window.scrollX - pos.x, e.clientY + window.scrollY - pos.y) < 160) wake();
+    },
+    { passive: true }
+  );
 })();

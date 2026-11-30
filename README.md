@@ -41,9 +41,11 @@ assets/
   films/                # Pieces of Home trailer (0:57) and DevTayo launch film (2:54), with posters and subtitles
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
   tv/                   # Kim TV's 96 x 72 frames: Kim at the anchor desk (and a blink), one per project
+  thumbs/               # 208px copies of the project pictures for the thumbnail strips (tools/thumbs.py)
 tools/                # authoring tools, run by hand; the site never needs them
   tv-frames.py          # makes assets/tv/ from the portrait and the project pictures (needs Pillow)
   make-phone-slide.mjs  # composes portrait app screenshots into one landscape gallery slide
+  thumbs.py             # makes assets/thumbs/; run it after adding project pictures (needs Pillow)
 PRODUCT.md            # who the site is for, what it must do, its look (read by the impeccable design skill)
 .impeccable/          # impeccable's notes on the page
 .claude/              # the impeccable skill and its helper agents, for Claude Code
@@ -74,12 +76,17 @@ Kuro, the black cat, is built on [oneko.js](https://github.com/adryd325/oneko.js
 }
 ```
 
+After adding or changing project pictures, run `python -I tools/thumbs.py`
+so the thumbnail strip has small copies to show (without them it falls back
+to the full pictures, which is slower).
+
 Files live one folder per item, named with the order prefix that is their
 display order: `01-`, `02-`, `03-`. The first image is the cover, and it is
 the one the card shows. Order the rest as a story — the finished thing, then
 the moment, then the details.
 
-Every listed file becomes a slide at once and loads as it nears the screen.
+Every listed file becomes a slide at once. The first two pictures load with
+the card; the others load when they are next to the one showing.
 A file that fails to load leaves its slide on the initials plate, so a card
 can be listed before its screenshots exist. With two or more images, the
 `1 / n` tally shows at all times and the arrows come up on hover; project
@@ -151,7 +158,7 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio with every light on, white as a cyclorama, for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
 
-The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk of a late-night show: a pixel portrait redrawn from Kim's photo in a fixed palette (cel-shaded skin, drawn eyes and smile, a rim of light), blinking now and then. Behind is the studio window with the city at night and a radio mast whose light blinks; on the desk, a monitor with code and a blinking cursor, and a small trophy that glints. The lower third flips through who Kim is. Channels 02 to 06 are the projects, made from their own pictures by [tools/tv-frames.py](tools/tv-frames.py) and centred in the picture above the lower third: Pieces of Home on its title screen, DevTayo as its mark, its line and its address bar. The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
+The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk of a late-night show: a pixel portrait redrawn from Kim's photo in a fixed palette (cel-shaded skin, drawn eyes and smile, a rim of light), blinking now and then. Behind is the studio window with the city at night and a radio mast whose light blinks; on the desk, a monitor with an editor full of code and a blinking cursor, and a small trophy that glints. The lower third flips through who Kim is. Channels 02 to 06 are the projects, made from their own pictures by [tools/tv-frames.py](tools/tv-frames.py) and centred in the picture above the lower third: Pieces of Home on its title screen, DevTayo as its mark, its line and its address bar, and SARO, ARGUSPH and the library system as a centred stack of their mark, their name and one line in pixel type. The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
 
 The NASA Space Apps win is on the page without being the headline: the About trophy card, the Pieces of Home awards and the Achievements section carry it, and the set itself shows no award.
 

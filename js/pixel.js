@@ -763,7 +763,7 @@
     // same numbers); the page adds the cursor after the code on the monitor,
     // the light on the radio mast going on and off, and now and then a glint
     // on the trophy
-    var CURSOR = [20, 42, 2, 5];
+    var CURSOR = [11, 47, 1, 3];
     var MAST = [87, 13];
     var GLINT = [82, 43];
     var cursorOn = true;
