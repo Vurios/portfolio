@@ -492,6 +492,9 @@
     about: function () {
       return "This is Kim: BSIT at Bicol University Polangui.";
     },
+    services: function () {
+      return "Pick a service and email Kim. I'll do the QA.";
+    },
     education: function () {
       return "President's & Dean's Lister since 2023.";
     },
@@ -612,11 +615,28 @@
     nextChatter = now + 12000 + Math.random() * 8000;
   }
 
-  // fig. 1 under the hero (js/pixel.js) says when a bug gets out at TEST;
-  // he remarks on it once, if he is on screen and not busy
+  // The launch site in the hero (js/pixel.js) says when a bug gets out at
+  // TEST, and where it is heading. Sitting close by, he swats it (head of
+  // QA); further off he remarks on it, once.
   var sawBug = false;
-  document.addEventListener("pixelline:bug", function () {
-    if (sawBug || mode === "play" || mode === "nap" || bubbleUntil || !inView()) return;
+  var swats = 0;
+  document.addEventListener("pixelline:bug", function (e) {
+    if (mode === "play" || mode === "nap" || held || press || !inView()) return;
+    var d = e.detail;
+    var near = d && !moving && Math.hypot(d.x - pos.x, d.y - pos.y) < 6 * CELL;
+    if (near) {
+      // face the bug: it comes from the left
+      idleAnimation = d.x < pos.x ? "scratchWallW" : "scratchWallE";
+      idleAnimationFrame = 0;
+      swats += 1;
+      if (!bubbleUntil && (swats === 1 || swats % 4 === 0)) {
+        window.setTimeout(function () {
+          say(swats === 1 ? "Got it! Bug squashed." : "Another bug. Squashed.", 2200);
+        }, 1300);
+      }
+      return;
+    }
+    if (sawBug || bubbleUntil) return;
     sawBug = true;
     say("A bug at TEST! Kim's QA side is on it.", 2800);
   });
@@ -1268,25 +1288,20 @@
 
   /* ------------------------------------------------------ start ---- */
   // Somewhere on screen: where he was on screen last time. On a first visit
-  // he sits perched right above the Academics card (below the portrait);
-  // on phones, where the hero is packed tight, bottom right of the first screen.
+  // he sits at his post in the hero's launch site, beside TEST (head of QA);
+  // on phones, where the picture pans, bottom right of the first screen.
   function placeInView() {
     var v = viewBounds();
     if (typeof saved.vx === "number" && typeof saved.vy === "number") {
       pos = clampTo({ x: saved.vx * pageW, y: window.scrollY + saved.vy * window.innerHeight }, v);
       return;
     }
-    var academics = document.querySelector(".highlights") || document.querySelector(".highlight");
-    var ar = academics && academics.getBoundingClientRect();
-    var portrait = document.querySelector(".hero__portrait");
-    var pr = portrait && portrait.getBoundingClientRect();
-    if (!mobile && ar && ar.width > 0 && ar.top < window.innerHeight) {
-      var x = pr && pr.width > 0 ? (pr.left + pr.width / 2) : (ar.left + ar.width * 0.75);
-      x = Math.min(ar.right - HALF - 8, Math.max(ar.left + HALF + 8, x)) + window.scrollX;
-      var y = ar.top + window.scrollY - Math.round(13.5 * SCALE);
-      pos = clampTo({ x: x, y: y }, v);
-    } else if (!mobile && pr && pr.width > 0) {
-      pos = clampTo({ x: pr.left + pr.width / 2 + window.scrollX, y: pr.bottom + HALF + 24 + window.scrollY }, v);
+    var perch = document.querySelector("[data-kuro-perch]");
+    var hero = perch && perch.closest(".hero");
+    var pr = perch && perch.getBoundingClientRect();
+    if (!mobile && pr && hero && !hero.classList.contains("is-panning") && pr.top > 0 && pr.top < window.innerHeight - 8) {
+      // his feet on the deck: the cat fills the bottom of his 32px cell
+      pos = clampTo({ x: pr.left + window.scrollX, y: pr.top + window.scrollY - HALF + Math.round(1.5 * SCALE) }, v);
     } else {
       pos = clampTo({ x: pageW - (mobile ? 64 : 180), y: window.scrollY + window.innerHeight - (mobile ? 150 : 130) }, v);
     }

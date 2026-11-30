@@ -701,7 +701,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0c0c0f" : "#f2f3f5");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0b1029" : "#f4efe3");
     var next = theme === "dark" ? "light" : "dark";
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");
@@ -882,7 +882,7 @@
   // Section content fades up as it enters; items that arrive together are
   // staggered a little. Nothing moves under prefers-reduced-motion.
   var revealSelector =
-    ".section__head, .prose, .highlight, .tl, .skill-group, .card, .cert, .contact > *, .footer";
+    ".section__head, .prose, .crew, .highlight, .service, .tl, .skill-group, .card, .patches, .cert, .organization, .contact > *, .footer";
   var revealItems = document.querySelectorAll(revealSelector);
   if (revealItems.length && !reduceMotion.matches && "IntersectionObserver" in window) {
     for (var ri = 0; ri < revealItems.length; ri++) revealItems[ri].classList.add("reveal");
@@ -969,17 +969,25 @@
   }
 
   /* -------------------------------------------------------------- typed name */
+  // "|" in data-type is a line break
   var typed = document.querySelector("[data-type]");
   if (typed && !reduceMotion.matches) {
     var full = typed.getAttribute("data-type");
-    typed.textContent = "";
+    var showTyped = function (text) {
+      typed.textContent = "";
+      text.split("|").forEach(function (line, i) {
+        if (i) typed.appendChild(document.createElement("br"));
+        typed.appendChild(document.createTextNode(line));
+      });
+    };
+    showTyped("");
     typed.classList.add("is-typing");
     var n = 0;
     var tick = function () {
       n += 1;
-      typed.textContent = full.slice(0, n);
+      showTyped(full.slice(0, n));
       if (n < full.length) {
-        window.setTimeout(tick, 32 + Math.random() * 28);
+        window.setTimeout(tick, 40 + Math.random() * 30);
       } else {
         window.setTimeout(function () {
           typed.classList.remove("is-typing");
@@ -987,6 +995,56 @@
       }
     };
     window.setTimeout(tick, 250);
+  }
+
+  /* ------------------------------------------------------------- typed roles */
+  // The line under the name types each role, holds it, and backspaces it
+  var roles = document.querySelector("[data-roles]");
+  if (roles && !reduceMotion.matches) {
+    var list = roles.getAttribute("data-roles").split("|");
+    var ri = 0;
+    var rn = list[0].length;
+    var deleting = false;
+    var step = function () {
+      var word = list[ri];
+      if (!deleting) {
+        rn += 1;
+        roles.textContent = word.slice(0, rn);
+        if (rn >= word.length) {
+          deleting = true;
+          return window.setTimeout(step, 2200);
+        }
+        return window.setTimeout(step, 75);
+      }
+      rn -= 1;
+      roles.textContent = word.slice(0, Math.max(0, rn));
+      if (rn <= 0) {
+        deleting = false;
+        ri = (ri + 1) % list.length;
+        return window.setTimeout(step, 400);
+      }
+      window.setTimeout(step, 35);
+    };
+    // the first role is already typed out when the page arrives
+    deleting = true;
+    window.setTimeout(step, 3200);
+  }
+
+  /* ------------------------------------------------------------ local time */
+  // Kim's time of day in the sidebar, so a client knows when a reply comes
+  var clock = document.querySelector("[data-clock]");
+  if (clock && typeof Intl !== "undefined") {
+    var fmt = null;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hour12: false });
+    } catch (e) {}
+    var showTime = function () {
+      if (!fmt) return;
+      clock.textContent = fmt.format(new Date()) + " gmt+8";
+      clock.setAttribute("datetime", new Date().toISOString());
+    };
+    showTime();
+    window.setInterval(showTime, 30000);
   }
 
   /* ------------------------------------------------------------- copy button */

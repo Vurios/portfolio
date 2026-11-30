@@ -26,7 +26,8 @@ Then visit <http://localhost:8000>.
 index.html            # the whole site
 css/styles.css        # tokens, layout, components, motion
 js/images.js          # the image lists: one entry per project / achievement
-js/main.js            # carousels, lightbox, theme, mobile menu, active nav, reveals
+js/main.js            # carousels, lightbox, theme, mobile menu, active nav, reveals, typed name and roles, clock
+js/pixel.js           # the pixel art, drawn in code: the launch-site hero (fig. 1), section glyphs, service icons
 js/kuro.js            # Kuro, the cat: oneko.js sprites/idle logic (MIT) with smooth movement, wander / follow / stay modes, petting, drag, speech bubble, favicon
 assets/
   images/projects/      # one folder per project, numbered in display order
@@ -38,7 +39,8 @@ assets/
   profile/              # portrait (kim.png), Open Graph card
   films/                # Pieces of Home trailer (0:57) and DevTayo launch film (2:54), with posters and subtitles
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
-  fonts/                # Geist Pixel (self-hosted, SIL OFL)
+  fonts/                # Departure Mono (self-hosted, SIL OFL)
+  pixel/patches.svg     # the mission patches in Achievements, drawn by the GitHub profile's scripts
 resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones.
                       # Exported from the developer resume source in resumes/ (gitignored, kept on this machine only,
                       # together with the private photo version, which never ships with the site)
@@ -135,4 +137,8 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 ## Design
 
-Visual language follows the [bryl-minimal-design](https://github.com/bryllim/bryl-minimal-design) skill: monochrome palette, Geist / Geist Mono / Geist Pixel typography, light and dark themes.
+Pixel-art mission control, the same world as the [GitHub profile](https://github.com/Vurios): a navy night sky with amber light (dark theme, the default) and a warm paper day (light theme). Departure Mono on an 11px grid for display and labels, Space Grotesk for reading. Cards are frames with pixel corner brackets; buttons are keycaps.
+
+The hero, fig. 1, is a little launch site drawn in code by [js/pixel.js](js/pixel.js): a paper plane labelled "your idea" lands on a conveyor, goes through design, build and test (where Kuro swats a bug), and leaves on a rocket. Each 28-second loop ships one real project, its screen on the app, and lights that project's star in a constellation of shipped work; the stars link to the projects. On narrow screens the camera pans along the line; with reduced motion it is one complete still picture. The pause key stops it.
+
+The earlier monochrome design (bryl-minimal) is kept on the `bryl-design` branch.

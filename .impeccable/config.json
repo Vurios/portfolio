@@ -58,6 +58,12 @@
         ],
         "createdAt": "2026-11-28T16:57:58.089Z",
         "reason": "Agent: PRODUCT.md binds the bryl-minimal-design skill, which specifies small uppercase mono labels (11px pills, labels, meta across css/styles.css); flagged text is mono metadata, not body copy"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-11-30T06:01:19.805Z",
+        "reason": "Kim asked for the whole portfolio to be designed like the GitHub profile README (Vurios/Vurios), whose type is Space Grotesk + Departure Mono (scripts/lib/svg.mjs SANS/MONO)"
       }
     ]
   }

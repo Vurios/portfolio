@@ -13,18 +13,18 @@ Audience and job: recruiters, internship coordinators, hackathon organizers veri
 
 Proof/content: real content from TASK.md only — education, five skill groups, three roles, three projects, five certifications, contact links. No images yet; placeholders at final asset paths.
 
-Constraints: plain HTML/CSS/JS, zero build, Vercel static. Visual world pinned to the bryl-minimal-design skill (monochrome, Geist/Geist Mono/Geist Pixel, numbered section headers, mono micro-labels, halftone dots, soft shadows, fade-up entrance, light/dark/system theme). Only its language, none of bryllim.com's content or extra features.
+Constraints: plain HTML/CSS/JS, zero build, Vercel static. Visual world: pixel-art mission control shared with the GitHub profile README (Vurios/Vurios), requested by Kim on 2026-11-30 as a whole-site redesign. The earlier bryl-minimal build is kept on the `bryl-design` branch.
 
 ## Direction contract
 
-THESIS: A quiet technical zine about one student's shipped work. Refuses the hero-metric template and the icon-card grid; hierarchy comes from font role switches and hairlines, not size or color.
+THESIS: A launch site for ideas. The page is mission control for one developer who ships: an idea comes in, gets designed, built and tested, and leaves on a rocket. Refuses the generic dev-portfolio template; the pixel world carries the personality, the copy and the real work carry the proof.
 
-OWN-WORLD: pure white / #0a0a0a ink (dark: #0c0c0f / #f4f4f5) with a nine-step gray ramp, no accent. Geist body 15px, Geist Mono 9–11px uppercase tracked labels, Geist Pixel Square lowercase display. Hairline gray-200 borders, 16/12/8/6 radius ladder, low-alpha ground-contact shadows, one halftone field dissolving out of the hero corner and inside every image placeholder. Inverted ink chip reserved for award badges.
+OWN-WORLD: night (default) navy #0b1029 / surface #0f1536 / ink #eef0ff, amber accent #ffc861, mint live #5ef2a6; day paper #f4efe3 / ink #141a3a / burnt orange #b8460f. Departure Mono on an 11px grid (11/22/33/44/55) for display, labels and section heads; Space Grotesk for reading. Frames with eight-step pixel corner brackets, keycap buttons with a hard bottom edge, star dust (night) and paper dots (day) as texture. Two-tone pixel glyphs on every section head, all drawn in code.
 
-STORY: visitor reads the name and role, scans numbered sections down a narrow column, recognizes real projects and awards, and leaves via a contact link believing Kim ships end to end.
+STORY: visitor watches the launch line ship one of Kim's real projects, reads the name and roles, scans numbered sections, recognizes the NASA Space Apps win and real projects, and leaves through the email keycap ("send it down the line").
 
-FIRST VIEWPORT: fixed 14rem left sidebar nav (≥1024px) with numbered anchors and theme toggle; content column 42rem. Hero: mono label "ligao city, albay · philippines", pixel-font "kim de guzman" ~3rem, role line, two-sentence intro, then a mono link row (email, phone, GitHub ↗, LinkedIn ↗, Facebook ↗) and a halftone field fading from the top-right corner. Primary action: the email link.
+FIRST VIEWPORT: fixed sidebar nav (>=1024px) with status, Philippine clock and numbered anchors. Hero: fig. 1 launch-site scene across the frame (constellation of shipped work in the sky, stage keys idea / design / build / test / launch, pause key), with the status pill, typed name, typed roles, intro, email keycap, resume keycap and social keys over it. On phones the camera pans along the line. Reduced motion: one complete still picture.
 
-FORM: the numbered-section long scroll of the pinned world; chosen by brief, no candidate list was generated. Seed: brief-pinned.
+FORM: numbered long scroll inside the pixel world. Kuro the cat perches at TEST on a first desktop visit and swats the bug.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+FINISH: unreviewed and undocumented is unfinished.
