@@ -312,9 +312,56 @@
     if (mode === "play") return 18;
     return 4;
   }
+  // His feet on a top edge: the cat fills the bottom of his 32px cell
+  function onEdge(x, top) {
+    return { x: x + window.scrollX, y: top + window.scrollY - HALF + Math.round(1.5 * SCALE) };
+  }
+  // The top of Kim TV, when it is on screen with room above it for him
+  function perchSpot() {
+    var perch = document.querySelector("[data-kuro-perch]");
+    if (!perch) return null;
+    var pr = perch.getBoundingClientRect();
+    if (pr.top < topInset() + CELL || pr.top > window.innerHeight - 8 || pr.left < HALF || pr.left > window.innerWidth - HALF) return null;
+    return onEdge(pr.left, pr.top);
+  }
+  // Cats sit on things. Often he heads for a top edge (a frame, a card, a
+  // framed certificate) or back to the set, instead of open floor; never
+  // where he would cover something to read.
+  var LEDGES = ".frame, .card, .highlight, .service, .thumb--cert";
+  function pickLedge() {
+    var v = viewBounds();
+    var cand = [];
+    var p = perchSpot();
+    if (p) cand.push(p, p, p); // his favourite
+    var els = document.querySelectorAll(LEDGES);
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.width < CELL * 1.5 || r.top < topInset() + CELL || r.top > window.innerHeight - 24) continue;
+      cand.push(onEdge(r.left + HALF + Math.random() * (r.width - CELL), r.top));
+    }
+    for (var k = cand.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = cand[k];
+      cand[k] = cand[j];
+      cand[j] = t;
+    }
+    for (var n = 0; n < cand.length; n++) {
+      var c = cand[n];
+      var inside = clampTo(c, v);
+      if (inside.x !== c.x || inside.y !== c.y) continue;
+      if (Math.hypot(c.x - pos.x, c.y - pos.y) < 90) continue;
+      if (spotBusy(c)) continue;
+      return c;
+    }
+    return null;
+  }
   // A stroll to a quiet spot on screen: not on text, links or images, and
   // not near your cursor. Null when there is nowhere good right now.
   function pickWander() {
+    if (Math.random() < 0.6) {
+      var ledge = pickLedge();
+      if (ledge) return ledge;
+    }
     var b = viewBounds();
     var cp = cursor.x === null ? null : cursorPage();
     var reach = mobile ? 320 : 600;
@@ -615,30 +662,39 @@
     nextChatter = now + 12000 + Math.random() * 8000;
   }
 
-  // The launch site in the hero (js/pixel.js) says when a bug gets out at
-  // TEST, and where it is heading. Sitting close by, he swats it (head of
-  // QA); further off he remarks on it, once.
-  var sawBug = false;
-  var swats = 0;
-  document.addEventListener("pixelline:bug", function (e) {
-    if (mode === "play" || mode === "nap" || held || press || !inView()) return;
-    var d = e.detail;
-    var near = d && !moving && Math.hypot(d.x - pos.x, d.y - pos.y) < 6 * CELL;
-    if (near) {
-      // face the bug: it comes from the left
-      idleAnimation = d.x < pos.x ? "scratchWallW" : "scratchWallE";
-      idleAnimationFrame = 0;
-      swats += 1;
-      if (!bubbleUntil && (swats === 1 || swats % 4 === 0)) {
-        window.setTimeout(function () {
-          say(swats === 1 ? "Got it! Bug squashed." : "Another bug. Squashed.", 2200);
-        }, 1300);
-      }
-      return;
-    }
-    if (sawBug || bubbleUntil) return;
-    sawBug = true;
-    say("A bug at TEST! Kim's QA side is on it.", 2800);
+  // Kim TV (js/pixel.js) says what is on. He has a word for each channel
+  // you pick (once each) when he can see the set, and an opinion about the
+  // power key.
+  var tvSaid = {};
+  var TV_LINES = {
+    kim: "That's Kim. Live!",
+    "pieces-of-home": "Pieces of Home! The Moon machines.",
+    devtayo: "DevTayo. Kim leads it.",
+    saro: "SARO took 3rd at Ibalong.",
+    argusph: "ARGUSPH: reports for the PNP.",
+    "library-assistant": "A library, with AI in it."
+  };
+  function seesTV() {
+    var set = document.querySelector("[data-tv-set]");
+    if (!set) return false;
+    var r = set.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+  function busyNow() {
+    return mode === "play" || mode === "nap" || held || press || menuOpen || !inView() || !seesTV();
+  }
+  document.addEventListener("kimtv:channel", function (e) {
+    var d = e.detail || {};
+    if (!d.user || tvSaid[d.id] || busyNow()) return;
+    tvSaid[d.id] = true;
+    window.setTimeout(function () {
+      if (!busyNow()) say(TV_LINES[d.id] || "Ooh, channel " + d.ch + ".", 2600);
+    }, 650);
+  });
+  document.addEventListener("kimtv:power", function (e) {
+    var d = e.detail || {};
+    if (!d.user || busyNow()) return;
+    say(d.on ? "We're back on air!" : "Hey, I was watching that.", 2400);
   });
 
   /* --------------------------------------- sprite alpha (hit test) ---- */
@@ -1288,23 +1344,17 @@
 
   /* ------------------------------------------------------ start ---- */
   // Somewhere on screen: where he was on screen last time. On a first visit
-  // he sits at his post in the hero's launch site, beside TEST (head of QA);
-  // on phones, where the picture pans, bottom right of the first screen.
+  // he sits on top of Kim TV in the hero; if the set is not on screen,
+  // bottom right of the first screen.
   function placeInView() {
     var v = viewBounds();
     if (typeof saved.vx === "number" && typeof saved.vy === "number") {
       pos = clampTo({ x: saved.vx * pageW, y: window.scrollY + saved.vy * window.innerHeight }, v);
       return;
     }
-    var perch = document.querySelector("[data-kuro-perch]");
-    var hero = perch && perch.closest(".hero");
-    var pr = perch && perch.getBoundingClientRect();
-    if (!mobile && pr && hero && !hero.classList.contains("is-panning") && pr.top > 0 && pr.top < window.innerHeight - 8) {
-      // his feet on the deck: the cat fills the bottom of his 32px cell
-      pos = clampTo({ x: pr.left + window.scrollX, y: pr.top + window.scrollY - HALF + Math.round(1.5 * SCALE) }, v);
-    } else {
-      pos = clampTo({ x: pageW - (mobile ? 64 : 180), y: window.scrollY + window.innerHeight - (mobile ? 150 : 130) }, v);
-    }
+    var perch = perchSpot();
+    if (perch) pos = clampTo(perch, v);
+    else pos = clampTo({ x: pageW - (mobile ? 64 : 180), y: window.scrollY + window.innerHeight - (mobile ? 150 : 130) }, v);
   }
   measure();
   if (mode === "stay" && typeof saved.px === "number" && typeof saved.py === "number") {

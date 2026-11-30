@@ -701,7 +701,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0b1029" : "#f4efe3");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#110e16" : "#e9ebef");
     var next = theme === "dark" ? "light" : "dark";
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");
@@ -882,7 +882,7 @@
   // Section content fades up as it enters; items that arrive together are
   // staggered a little. Nothing moves under prefers-reduced-motion.
   var revealSelector =
-    ".section__head, .prose, .crew, .highlight, .service, .tl, .skill-group, .card, .patches, .cert, .organization, .contact > *, .footer";
+    ".section__head, .prose, .crew, .highlight, .service, .tl, .skill-group, .card, .cert, .organization, .contact > *, .footer";
   var revealItems = document.querySelectorAll(revealSelector);
   if (revealItems.length && !reduceMotion.matches && "IntersectionObserver" in window) {
     for (var ri = 0; ri < revealItems.length; ri++) revealItems[ri].classList.add("reveal");
@@ -891,7 +891,7 @@
         var k = 0;
         for (var i = 0; i < entries.length; i++) {
           if (!entries[i].isIntersecting) continue;
-          entries[i].target.style.transitionDelay = Math.min(k * 70, 420) + "ms";
+          entries[i].target.style.animationDelay = Math.min(k * 70, 420) + "ms";
           entries[i].target.classList.add("is-visible");
           obs.unobserve(entries[i].target);
           k += 1;

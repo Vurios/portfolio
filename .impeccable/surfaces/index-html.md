@@ -13,18 +13,18 @@ Audience and job: recruiters, internship coordinators, hackathon organizers veri
 
 Proof/content: real content from TASK.md only — education, five skill groups, three roles, three projects, five certifications, contact links. No images yet; placeholders at final asset paths.
 
-Constraints: plain HTML/CSS/JS, zero build, Vercel static. Visual world: pixel-art mission control shared with the GitHub profile README (Vurios/Vurios), requested by Kim on 2026-11-30 as a whole-site redesign. The earlier bryl-minimal build is kept on the `bryl-design` branch.
+Constraints: plain HTML/CSS/JS, zero build, Vercel static. Visual world: Kim TV, a pixel broadcast, kept distinct from Kim's GitHub profile (requested 2026-11-30). The bryl-minimal build is kept on the `bryl-design` branch.
 
 ## Direction contract
 
-THESIS: A launch site for ideas. The page is mission control for one developer who ships: an idea comes in, gets designed, built and tested, and leaves on a rocket. Refuses the generic dev-portfolio template; the pixel world carries the personality, the copy and the real work carry the proof.
+THESIS: Kim TV. The developer is the show: channel 01 is Kim, live, and every other channel is something he shipped. Playful in the set and the motion, plain and readable in the content.
 
-OWN-WORLD: night (default) navy #0b1029 / surface #0f1536 / ink #eef0ff, amber accent #ffc861, mint live #5ef2a6; day paper #f4efe3 / ink #141a3a / burnt orange #b8460f. Departure Mono on an 11px grid (11/22/33/44/55) for display, labels and section heads; Space Grotesk for reading. Frames with eight-step pixel corner brackets, keycap buttons with a hard bottom edge, star dust (night) and paper dots (day) as texture. Two-tone pixel glyphs on every section head, all drawn in code.
+OWN-WORLD: night (default) plum-black #110e16 / surface #1a1621 / ink #f7f2eb, ON AIR red #ff644f, teal #5cdbc4, yellow #ffd452; day studio grey #e9ebef / white surfaces / ink #15121b / red #d43824 / teal #0a8070. Jersey 10 (10px grid) for titles, Silkscreen (8px grid) for on-screen labels and keys, Atkinson Hyperlegible Next for reading, Atkinson Hyperlegible Mono for labels. Square corners, 2px outlines, hard offset shadows, label tabs on frame edges, colour-bar rules, faint scanlines at night.
 
-STORY: visitor watches the launch line ship one of Kim's real projects, reads the name and roles, scans numbered sections, recognizes the NASA Space Apps win and real projects, and leaves through the email keycap ("send it down the line").
+STORY: visitor meets Kim's face on the set, reads the name and roles, flips through his projects on the remote (or watches it surf), recognises the NASA Space Apps win, and leaves through the email key ("Your project could be channel 07").
 
-FIRST VIEWPORT: fixed sidebar nav (>=1024px) with status, Philippine clock and numbered anchors. Hero: fig. 1 launch-site scene across the frame (constellation of shipped work in the sky, stage keys idea / design / build / test / launch, pause key), with the status pill, typed name, typed roles, intro, email keycap, resume keycap and social keys over it. On phones the camera pans along the line. Reduced motion: one complete still picture.
+FIRST VIEWPORT: fixed sidebar nav (>=1024px) with the ON AIR status, Philippine clock and numbered anchors. Hero: text left (ON AIR pill, typed name, typed roles, intro, email and resume keys, socials), the red set right with its guide and remote; on narrow screens the set comes first. Kuro sits on the set.
 
-FORM: numbered long scroll inside the pixel world. Kuro the cat perches at TEST on a first desktop visit and swats the bug.
+FORM: numbered long scroll; project cards carry their channel and a "watch on kim tv" key back to the set.
 
 FINISH: unreviewed and undocumented is unfinished.

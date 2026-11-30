@@ -9,7 +9,7 @@
       content="Adrian Kim P. De Guzman — full-stack developer, mobile developer, and QA tester from Ligao City, Albay, Philippines. BSIT student building web, mobile, and civic tech systems."
     />
     <meta name="author" content="Adrian Kim P. De Guzman" />
-    <meta name="theme-color" content="#0b1029" />
+    <meta name="theme-color" content="#110e16" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Adrian Kim P. De Guzman" />
@@ -49,9 +49,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Jersey+10&family=Silkscreen&display=swap"
     />
-    <link rel="preload" href="assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
@@ -205,7 +204,7 @@
       <!-- Sidebar: ≥ 1024px -->
       <aside class="sidebar">
         <div class="sidebar__group">
-          <a class="brand" href="#top">adrian kim p. de guzman</a>
+          <a class="brand" href="#top">adrian kim <span class="brand__line">p. de guzman</span></a>
           <p class="label sidebar__role">full-stack · mobile · qa</p>
         </div>
         <div class="sidebar__group sidebar__meta">
@@ -257,75 +256,82 @@
         <main class="main" id="main">
           <div class="content" id="top">
           <!-- ============================================================ Hero -->
-          <!-- The launch site is drawn by js/pixel.js into [data-launch]. It ships
-               the projects below one per loop, and each launch lights a star. -->
+          <!-- Kim TV: js/pixel.js draws the set into [data-tv-set] and plays the
+               channels on its canvas; tools/tv-frames.py makes the frames. -->
           <header class="hero" aria-labelledby="hero-name">
-            <div class="hero__scene">
-              <div class="hero__track" data-launch>
-                <ol class="launch__stages" aria-label="How a project travels">
-                  <li style="--x: 0.8%" class="is-first"><button type="button" data-stage="idea" data-note="It starts with your idea: a problem worth solving, told in your own words."><span class="launch__your">your </span>idea</button></li>
-                  <li style="--x: 13.8%"><button type="button" data-stage="design" data-note="Design: user flows, wireframes and screens, worked out before any code.">design</button></li>
-                  <li style="--x: 31.4%"><button type="button" data-stage="build" data-note="Build: the database, the API, and the web and mobile apps, with AI where it genuinely helps.">build</button></li>
-                  <li style="--x: 45.4%"><button type="button" data-stage="test" data-note="Test: test plans and bug hunts, so problems turn up before your users do.">test</button></li>
-                  <li style="--x: 74%"><button type="button" data-stage="launch" data-note="Launch: deployed, handed over and documented. Every launch leaves a star in the sky.">launch</button></li>
-                </ol>
-                <span class="launch__perch" data-kuro-perch aria-hidden="true"></span>
+            <div class="hero__grid">
+              <div class="hero__text">
+                <a class="hero__status fade-up" style="--d: 0" href="#contact"><span class="onair" aria-hidden="true">on air</span>Available for freelance &amp; internships</a>
+                <h1 class="hero__name" id="hero-name" data-type="Adrian Kim|P. De Guzman">Adrian Kim<br />P. De Guzman</h1>
+                <p class="hero__role fade-up" style="--d: 2">
+                  <span class="hero__prompt" aria-hidden="true">&gt;</span>
+                  <span class="hero__typed" data-roles="full-stack developer|mobile developer|qa tester" aria-hidden="true">full-stack developer</span>
+                  <span class="visually-hidden">Full-stack developer, mobile developer and QA tester</span>
+                </p>
+                <p class="hero__intro fade-up" style="--d: 3">
+                  I'm Adrian Kim P. De Guzman, a BSIT student at Bicol University Polangui. I build full-stack,
+                  AI-integrated platforms end to end, from the database to the interface, across web, mobile, and civic
+                  tech.
+                </p>
+                <div class="hero__links fade-up" style="--d: 4">
+                  <a class="btn btn--primary" href="mailto:deguzmanadriankim@gmail.com?subject=New%20project%20for%20Kim" data-px-plane>
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                    deguzmanadriankim@gmail.com
+                  </a>
+                  <a class="btn" href="resume.pdf" target="_blank" rel="noopener" data-resume-open>
+                    <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
+                    resume
+                  </a>
+                  <ul class="hero__social" aria-label="Social links">
+                    <li>
+                      <a class="icon-btn" href="https://github.com/Vurios" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+                        <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github" /></svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="icon-btn" href="https://www.linkedin.com/in/adrian-kim-de-guzman-2b3683367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                        <svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin" /></svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="icon-btn" href="https://www.facebook.com/kim.pdeguzman/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+                        <svg class="icon icon--fill" aria-hidden="true"><use href="#i-facebook" /></svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
               </div>
-            </div>
-            <p class="launch__tip" data-launch-tip hidden></p>
-            <div class="hero__text">
-              <a class="hero__status fade-up" style="--d: 0" href="#contact"><span class="status__dot" aria-hidden="true"></span>available for freelance &amp; internships</a>
-              <h1 class="hero__name" id="hero-name" data-type="Adrian Kim|P. De Guzman">Adrian Kim<br />P. De Guzman</h1>
-              <p class="hero__role fade-up" style="--d: 2">
-                <span class="hero__prompt" aria-hidden="true">&gt;</span>
-                <span class="hero__typed" data-roles="full-stack developer|mobile developer|qa tester" aria-hidden="true">full-stack developer</span>
-                <span class="visually-hidden">Full-stack developer, mobile developer and QA tester</span>
-              </p>
-              <p class="hero__intro fade-up" style="--d: 3">
-                I'm Adrian Kim P. De Guzman, a BSIT student at Bicol University Polangui. I build full-stack,
-                AI-integrated platforms end to end, from the database to the interface, across web, mobile, and civic
-                tech.
-              </p>
-              <div class="hero__links fade-up" style="--d: 4">
-                <a class="btn btn--primary" href="mailto:deguzmanadriankim@gmail.com?subject=New%20project%20for%20Kim" data-px-plane>
-                  <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
-                  deguzmanadriankim@gmail.com
-                </a>
-                <a class="btn" href="resume.pdf" target="_blank" rel="noopener" data-resume-open>
-                  <svg class="icon" aria-hidden="true"><use href="#i-file" /></svg>
-                  resume
-                </a>
-                <ul class="hero__social" aria-label="Social links">
-                  <li>
-                    <a class="icon-btn" href="https://github.com/Vurios" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-                      <svg class="icon icon--fill" aria-hidden="true"><use href="#i-github" /></svg>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="icon-btn" href="https://www.linkedin.com/in/adrian-kim-de-guzman-2b3683367/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-                      <svg class="icon icon--fill" aria-hidden="true"><use href="#i-linkedin" /></svg>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="icon-btn" href="https://www.facebook.com/kim.pdeguzman/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
-                      <svg class="icon icon--fill" aria-hidden="true"><use href="#i-facebook" /></svg>
-                    </a>
-                  </li>
-                </ul>
-              </div>
+              <figure class="tv fade-in" style="--d: 1" data-tv aria-labelledby="tv-name">
+                <div class="tv__set" data-tv-set>
+                  <canvas class="tv__glow" data-tv-glow aria-hidden="true"></canvas>
+                  <div class="tv__screen" data-tv-screen>
+                    <div class="tv__picture">
+                      <canvas class="tv__canvas" width="96" height="72" data-tv-canvas role="img" aria-label="Kim's pixel portrait, live on Kim TV, channel 1."></canvas>
+                      <div class="tv__ots" data-tv-ots aria-hidden="true"></div>
+                      <div class="tv__lower" aria-hidden="true">
+                        <span class="tv__tag" data-tv-tag>live</span>
+                        <span class="tv__line"><span class="tv__line-in" data-tv-line>Grand Champion</span></span>
+                      </div>
+                      <span class="tv__scan" aria-hidden="true"></span>
+                      <p class="tv__osd" data-tv-osd aria-hidden="true">ch 01</p>
+                    </div>
+                  </div>
+                  <span class="tv__perch" data-kuro-perch aria-hidden="true"></span>
+                </div>
+                <figcaption class="tv__guide">
+                  <p class="tv__now"><span class="visually-hidden" id="tv-name">Kim TV, now showing</span><span class="tv__ch" data-tv-ch>ch 01</span><span data-tv-title>Kim, live</span></p>
+                  <p class="tv__desc"><span data-tv-desc>Full-stack, mobile and QA. Grand Champion at NASA Space Apps Legazpi 2026.</span> <a class="tv__link" href="#about" data-tv-link>meet Kim</a></p>
+                  <div class="tv__remote" role="group" aria-label="Kim TV remote">
+                    <button class="key" type="button" data-tv-prev aria-label="Previous channel"><span data-px-key="prev"></span></button>
+                    <button class="key" type="button" data-tv-next aria-label="Next channel"><span data-px-key="next"></span></button>
+                    <button class="key" type="button" data-tv-power aria-label="Turn Kim TV off"><span data-px-key="power"></span></button>
+                    <button class="key key--wide" type="button" data-tv-pause><span data-px-key="pause"></span><span data-px-key="play" hidden></span><span data-pause-label>pause</span></button>
+                  </div>
+                  <p class="visually-hidden" aria-live="polite" data-tv-live></p>
+                </figcaption>
+              </figure>
             </div>
           </header>
-          <div class="hero__caption fade-up" style="--d: 5">
-            <p class="hero__note">
-              <span class="label hero__now" data-launch-now>fig. 1 · the launch line</span>
-              <span data-launch-note>Every project I ship becomes a star in that sky. Point at a stage, or at a star, to see more.</span>
-            </p>
-            <button class="hero__pause" type="button" data-launch-pause aria-pressed="false" aria-label="Pause the launch line" hidden>
-              <svg class="icon icon--fill icon--pause" aria-hidden="true"><use href="#i-pause" /></svg>
-              <svg class="icon icon--fill icon--play" aria-hidden="true"><use href="#i-play" /></svg>
-              <span data-pause-label>pause</span>
-            </button>
-          </div>
 
           <!-- ============================================================ About -->
           <section class="section" id="about" aria-labelledby="about-title">
@@ -335,7 +341,7 @@
             </div>
             <div class="about frame">
               <div class="about__text">
-                <p class="frame__label">crew profile</p>
+                <p class="frame__label">about kim</p>
                 <div class="prose">
                 <p>
                   Hi, I'm Kim! I like owning a product from the first sketch to launch day: planning it, designing the
@@ -361,7 +367,7 @@
                   <img src="assets/profile/kim.png" alt="Portrait of Adrian Kim P. De Guzman" width="500" height="500" loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="crew__card">
-                  <span class="label crew__id">crew id · kim-01</span>
+                  <span class="label crew__id">the host · ch 01</span>
                   <strong class="crew__name">Adrian Kim P. De Guzman</strong>
                   <span class="crew__role">Full-stack developer, mobile developer, QA tester</span>
                   <span class="crew__meta">BSIT · Bicol University Polangui</span>
@@ -442,7 +448,7 @@
                 </li>
               </ul>
               <p class="services__foot">
-                <span class="services__prompt">pick one to start a mission</span>
+                <span class="services__prompt">pick one: it opens an email</span>
                 <a class="services__mail" href="mailto:deguzmanadriankim@gmail.com?subject=New%20project%20for%20Kim">deguzmanadriankim@gmail.com &#8599;</a>
               </p>
             </div>
@@ -480,7 +486,7 @@
               <h2 class="section__title" id="skills-title"><span class="num">04</span><span class="section__name">skills</span></h2>
             </div>
             <div class="skills frame">
-              <p class="frame__label">payload manifest</p>
+              <p class="frame__label">the stack</p>
               <div class="skill-group">
                 <h3 class="label skill-group__label">Programming Languages</h3>
                 <ul class="pills">
@@ -688,7 +694,7 @@
               <li class="card project" id="project-pieces-of-home">
                 <div class="carousel-col"><div class="carousel" data-carousel="projects:pieces-of-home" data-initials="PH" data-alt="Pieces of Home screenshot"></div></div>
                 <div class="project__body">
-                  <p class="project__mission"><span>mission 01</span><span class="project__code">ph</span></p>
+                  <p class="project__channel"><span class="project__ch">ch 02</span><button class="project__tune" type="button" data-tv-tune="2"><span data-px-key="play"></span>watch on kim tv</button></p>
                   <h3 class="project__title"><span class="project__name">Pieces of Home</span><span class="visually-hidden">: </span><span class="project__tagline">A Cozy 3D Browser Game About the Machines Left on the Moon and Mars</span></h3>
                   <p class="meta">Game Development &amp; Science Storytelling · NASA Space Apps Challenge 2026</p>
                   <p class="project__desc">
@@ -733,7 +739,7 @@
               <li class="card project" id="project-devtayo">
                 <div class="carousel-col"><div class="carousel" data-carousel="projects:devtayo" data-initials="DT" data-alt="DevTayo screenshot"></div></div>
                 <div class="project__body">
-                  <p class="project__mission"><span>mission 02</span><span class="project__code">dt</span></p>
+                  <p class="project__channel"><span class="project__ch">ch 03</span><button class="project__tune" type="button" data-tv-tune="3"><span data-px-key="play"></span>watch on kim tv</button></p>
                   <h3 class="project__title"><span class="project__name">DevTayo</span><span class="visually-hidden">: </span><span class="project__tagline">Verified Builder Community and Teammate Matchmaker for Bicol University Students</span></h3>
                   <p class="meta">Community Platform · TechSystems Association, Bicol University Polangui</p>
                   <p class="project__desc">
@@ -762,7 +768,7 @@
               <li class="card project" id="project-saro">
                 <div class="carousel-col"><div class="carousel" data-carousel="projects:saro" data-initials="SA" data-alt="SARO screenshot"></div></div>
                 <div class="project__body">
-                  <p class="project__mission"><span>mission 03</span><span class="project__code">sr</span></p>
+                  <p class="project__channel"><span class="project__ch">ch 04</span><button class="project__tune" type="button" data-tv-tune="4"><span data-px-key="play"></span>watch on kim tv</button></p>
                   <h3 class="project__title"><span class="project__name">SARO</span><span class="visually-hidden">: </span><span class="project__tagline">Unified Geo-Reporting and Municipal Emergency Dispatch Ecosystem</span></h3>
                   <p class="meta">Web Development &amp; Civic Tech</p>
                   <p class="project__desc">
@@ -790,7 +796,7 @@
               <li class="card project" id="project-argusph">
                 <div class="carousel-col"><div class="carousel" data-carousel="projects:argusph" data-initials="AR" data-alt="ARGUSPH screenshot"></div></div>
                 <div class="project__body">
-                  <p class="project__mission"><span>mission 04</span><span class="project__code">ar</span></p>
+                  <p class="project__channel"><span class="project__ch">ch 05</span><button class="project__tune" type="button" data-tv-tune="5"><span data-px-key="play"></span>watch on kim tv</button></p>
                   <h3 class="project__title"><span class="project__name">ARGUSPH</span><span class="visually-hidden">: </span><span class="project__tagline">Crime and Incident Reporting Platform for PNP Polangui</span></h3>
                   <p class="meta">Civic Tech &amp; Public Safety · Independent Development</p>
                   <p class="project__desc">
@@ -812,7 +818,7 @@
               <li class="card project" id="project-library-assistant">
                 <div class="carousel-col"><div class="carousel" data-carousel="projects:library-assistant" data-initials="LA" data-alt="AI-Integrated Book Collection System With Data Analytics screenshot"></div></div>
                 <div class="project__body">
-                  <p class="project__mission"><span>mission 05</span><span class="project__code">lb</span></p>
+                  <p class="project__channel"><span class="project__ch">ch 06</span><button class="project__tune" type="button" data-tv-tune="6"><span data-px-key="play"></span>watch on kim tv</button></p>
                   <h3 class="project__title"><span class="project__name">Book Collection System</span><span class="visually-hidden">: </span><span class="project__tagline">AI-Integrated, With Data Analytics</span></h3>
                   <p class="meta">Capstone Project · Bicol University Polangui</p>
                   <p class="project__desc">
@@ -837,9 +843,6 @@
               <h2 class="section__title" id="achievements-title"><span class="num">08</span><span class="section__name">achievements</span></h2>
               <p class="label section__aside">hackathons &amp; competitions</p>
             </div>
-            <figure class="patches">
-              <img src="assets/pixel/patches.svg" width="1000" height="300" loading="lazy" decoding="async" alt="Four embroidered mission patches: NASA Space Apps Legazpi 2026, Grand Champion and Global Nominee; Ibalong Hackathon 2026, 3rd place for SARO; AI4AI Vibe Coding 2026, 1st runner-up for SafeTrack; President's and Dean's Lister since A.Y. 2023." />
-            </figure>
             <ul class="achievements">
               <li class="card achievement achievement--featured">
                 <div class="carousel" data-carousel="achievements:nasa-space-apps-2026" data-initials="GC" data-alt="NASA Space Apps Challenge 2026 award card"></div>
@@ -988,7 +991,7 @@
               <div class="contact__cta">
                 <span class="contact__plane" data-px-bigplane aria-hidden="true"></span>
                 <p class="frame__label">got an idea?</p>
-                <p class="contact__lead">Send it down the line.</p>
+                <p class="contact__lead">Your project could be channel 07.</p>
                 <p class="contact__sub">Open to internships, freelance work, and collaborations. Email is the fastest way to reach me.</p>
                 <a class="btn btn--primary btn--lg" href="mailto:deguzmanadriankim@gmail.com?subject=New%20project%20for%20Kim" data-px-plane>
                   <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
@@ -1032,7 +1035,7 @@
 
             <footer class="footer">
               <p class="footer__name">Adrian Kim P. De Guzman</p>
-              <p class="label">© <span data-year>2026</span> · drawn in code, pixel by pixel · <span class="only-night">Kuro is on night watch</span><span class="only-day">Kuro is napping in the sun</span></p>
+              <p class="label">© <span data-year>2026</span> · <span class="only-night">Kuro is on night watch</span><span class="only-day">Kuro is napping in the sun</span></p>
             </footer>
           </section>
           </div>

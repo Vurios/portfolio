@@ -32,7 +32,7 @@ A BSIT student who has already shipped full-stack, AI-integrated civic tech plat
 
 ## Capabilities and Constraints
 
-Sections, in order: Hero (fig. 1, the launch line), 01 About, 02 Services, 03 Education, 04 Skills, 05 Internships & Trainings, 06 Leadership & Organizations, 07 Projects, 08 Achievements, 09 Certificates, 10 Contact / Footer. Anchor navigation between numbered sections with smooth scroll.
+Sections, in order: Hero (Kim TV), 01 About, 02 Services, 03 Education, 04 Skills, 05 Internships & Trainings, 06 Leadership & Organizations, 07 Projects, 08 Achievements, 09 Certificates, 10 Contact / Footer. Anchor navigation between numbered sections with smooth scroll.
 
 Confirmed requirements: fully responsive from small phones to desktop; semantic HTML with sensible heading hierarchy and keyboard-navigable nav; light/dark theme toggle; fast load with no heavy dependencies beyond fonts; project and certification cards with image slots that fall back to a placeholder when the file is missing.
 
@@ -44,7 +44,7 @@ Undecided: whether a downloadable resume PDF will be added later (not in this pa
 
 ## Brand Commitments
 
-- Visual language: pixel-art mission control, shared with Kim's GitHub profile README (Vurios/Vurios). Night theme (default): navy #0b1029 with amber #ffc861 and a mint live dot; day theme: warm paper #f4efe3 with burnt orange #b8460f. Departure Mono on an 11px grid for display and labels, Space Grotesk for body. Frames with pixel corner brackets, keycap buttons, two-tone pixel glyphs drawn in code (js/pixel.js), and the launch-site hero. Requested by Kim on 2026-11-30 as a whole-site redesign; the earlier bryl-minimal monochrome design is kept on the `bryl-design` branch.
+- Visual language: Kim TV, a late-night broadcast in pixels, deliberately different from Kim's GitHub profile (navy mission control). Night (default): plum-black #110e16 studio, warm white ink, ON AIR red #ff644f, teal #5cdbc4; day: cool studio grey #e9ebef, ink #15121b, red #d43824. Jersey 10 display, Silkscreen for on-screen labels, Atkinson Hyperlegible Next/Mono to read. Square pixel corners, hard shadows, colour-bar rules. The hero is a pixel TV with Kim's portrait on channel 01 and his projects on 02 to 06 (js/pixel.js, tools/tv-frames.py). Requested by Kim on 2026-11-30; the monochrome bryl design is kept on the `bryl-design` branch.
 - Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".
 
 ## Evidence on Hand

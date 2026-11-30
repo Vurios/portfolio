@@ -27,7 +27,7 @@ index.html            # the whole site
 css/styles.css        # tokens, layout, components, motion
 js/images.js          # the image lists: one entry per project / achievement
 js/main.js            # carousels, lightbox, theme, mobile menu, active nav, reveals, typed name and roles, clock
-js/pixel.js           # the pixel art, drawn in code: the launch-site hero (fig. 1), section glyphs, service icons
+js/pixel.js           # the pixel art: Kim TV in the hero, section glyphs, service icons, paper planes, remote keys
 js/kuro.js            # Kuro, the cat: oneko.js sprites/idle logic (MIT) with smooth movement, wander / follow / stay modes, petting, drag, speech bubble, favicon
 assets/
   images/projects/      # one folder per project, numbered in display order
@@ -39,8 +39,8 @@ assets/
   profile/              # portrait (kim.png), Open Graph card
   films/                # Pieces of Home trailer (0:57) and DevTayo launch film (2:54), with posters and subtitles
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
-  fonts/                # Departure Mono (self-hosted, SIL OFL)
-  pixel/patches.svg     # the mission patches in Achievements, drawn by the GitHub profile's scripts
+  tv/                   # Kim TV's 96 x 72 frames: Kim's pixel portrait (and a blink), one per project
+tools/tv-frames.py    # makes assets/tv/ from the portrait and the project pictures (needs Pillow)
 resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones.
                       # Exported from the developer resume source in resumes/ (gitignored, kept on this machine only,
                       # together with the private photo version, which never ships with the site)
@@ -137,8 +137,8 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 ## Design
 
-Pixel-art mission control, the same world as the [GitHub profile](https://github.com/Vurios): a navy night sky with amber light (dark theme, the default) and a warm paper day (light theme). Departure Mono on an 11px grid for display and labels, Space Grotesk for reading. Cards are frames with pixel corner brackets; buttons are keycaps.
+Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio with the lights up for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
 
-The hero, fig. 1, is a little launch site drawn in code by [js/pixel.js](js/pixel.js): a paper plane labelled "your idea" lands on a conveyor, goes through design, build and test (where Kuro swats a bug), and leaves on a rocket. Each 28-second loop ships one real project, its screen on the app, and lights that project's star in a constellation of shipped work; the stars link to the projects. On narrow screens the camera pans along the line; with reduced motion it is one complete still picture. The pause key stops it.
+The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim, live: a pixel portrait made from his photo that blinks now and then, with a graphic over his shoulder and a headline that flips along the bottom. Channels 02 to 06 are the projects, pixelated from their own pictures by [tools/tv-frames.py](tools/tv-frames.py). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
 
-The earlier monochrome design (bryl-minimal) is kept on the `bryl-design` branch.
+The earlier designs are kept on branches: `bryl-design` (monochrome) and the pixel mission-control version in the history before this one.
