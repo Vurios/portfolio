@@ -464,58 +464,18 @@ def title_screen():
     return _TITLE[0].copy()
 
 
-GLOBE = [".###.", "#.#.#", "#####", "#.#.#", ".###."]
-ARROW = ["..###", "...##", "..#.#", ".#...", "#...."]  # opens elsewhere
-
-
-def address_bar(rect, url):
-    """A site's address as a pixel address bar that reads as a link: a
-    globe, the address in dark pixel type, underlined in coral, and the
-    arrow of a link that opens elsewhere, on a white rounded bar with a hard
-    shadow. rect(x, y, w, h, colour) fills in pixels from the bar's top
-    left. Gives the bar's size, its shadow included."""
-    tw = sum(len(FONT[ch][0]) + 1 for ch in url) - 1
-    w, h = tw + 22, 10
-    for d, colour in ((1, "#0b0d18"), (0, "#fbf9f5")):  # the shadow, then the bar
-        rect(d + 1, d, w - 2, h, colour)
-        rect(d, d + 1, w, h - 2, colour)
-
-    def dots(x0, y0, rows, colour):
-        for j, row in enumerate(rows):
-            for i, dot in enumerate(row):
-                if dot == "#":
-                    rect(x0 + i, y0 + j, 1, 1, colour)
-
-    dots(3, 2, GLOBE, "#5d6380")
-    x = 11
-    for ch in url:
-        dots(x, 2, FONT[ch], "#141826")
-        x += len(FONT[ch][0]) + 1
-    rect(11, 8, tw, 1, "#e5604f")  # underlined, as links are
-    dots(11 + tw + 3, 2, ARROW, "#e5604f")
-    return w + 1, h + 1
-
-
 def devtayo():
-    """DevTayo's mark and its line, Tara, build tayo., from the launch film's
-    poster, over its address bar, redrawn in pixels."""
+    """DevTayo's front page: its mark and its line, Tara, build tayo., from
+    the launch film's poster, centred above the lower third. The set shows
+    no address; the cover and the card carry the link."""
     im = Image.open(FILMS / "devtayo-launch-film-poster.webp").convert("RGB")
     bg = im.getpixel((4, 4))
     head = im.crop((338, 90, 927, 326))
     k = min(84 / head.width, 31 / head.height)
     head = head.resize((round(head.width * k), round(head.height * k)), Image.LANCZOS)
-    url = "DEVTAYO.PAGES.DEV"
-    bar_w, bar_h = address_bar(lambda *a: None, url)
-    gap = 4
-    top = (VISIBLE - (head.height + gap + bar_h)) // 2
     card = Image.new("RGB", (W, H), bg)
-    card.paste(head, ((W - head.width) // 2, top))
-    c = Canvas(W, H, "#000000")
-    c.im = card.convert("RGBA")
-    c.px = c.im.load()
-    x0, y0 = (W - bar_w) // 2, top + head.height + gap
-    address_bar(lambda x, y, w, h, colour: c.rect(x0 + x, y0 + y, w, h, colour), url)
-    return c.im.convert("RGB")
+    card.paste(head, ((W - head.width) // 2, (VISIBLE - head.height) // 2))
+    return card
 
 
 def stack_card(src, mark_x, word_x, line, line_colour):

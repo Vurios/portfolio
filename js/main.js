@@ -819,35 +819,23 @@
       var y = Math.round(r.top + r.height / 2);
       var radius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
 
+      // The circle's start is set before the switch, so the stylesheet's
+      // reveal clips the new view from its very first frame: started from
+      // script once the transition is ready, it let one frame of the whole
+      // new page through first, a flash.
+      root.style.setProperty("--reveal-x", x + "px");
+      root.style.setProperty("--reveal-y", y + "px");
+      root.style.setProperty("--reveal-r", radius + "px");
+      root.classList.add("is-revealing");
       window.__themeTransitioning = true;
       var transition = document.startViewTransition(function () {
         setTheme(theme);
       });
-
-      transition.ready.then(function () {
-        var anim = document.documentElement.animate(
-          {
-            clipPath: [
-              "circle(0px at " + x + "px " + y + "px)",
-              "circle(" + radius + "px at " + x + "px " + y + "px)"
-            ]
-          },
-          {
-            // Slow and even: the new edition washes across the page
-            duration: 1100,
-            easing: "cubic-bezier(0.45, 0, 0.25, 1)",
-            pseudoElement: "::view-transition-new(root)"
-          }
-        );
-        anim.finished.finally(function () {
-          window.__themeTransitioning = false;
-        });
-      }).catch(function () {
+      var done = function () {
+        root.classList.remove("is-revealing");
         window.__themeTransitioning = false;
-      });
-      transition.finished.finally(function () {
-        window.__themeTransitioning = false;
-      });
+      };
+      transition.finished.then(done, done);
       return;
     }
     root.classList.add("theme-transition");

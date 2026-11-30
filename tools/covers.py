@@ -110,19 +110,54 @@ class Line:
 
 
 class Address:
-    """A site's address bar in pixels, as on its channel
-    (tools/tv-frames.py address_bar), every pixel `unit` px square."""
+    """A site's address as a link: a light bar with a globe, the address
+    in Segoe UI Semibold underlined in coral, and the arrow of a link that
+    opens elsewhere, on the site's hard shadow. Drawn smooth, four times
+    over and scaled down, so the address reads at a card's size without
+    taking the cover over."""
 
-    def __init__(self, url, unit=10):
-        self.url, self.unit = url, unit
-        cols, rows = _tv.address_bar(lambda *a: None, url)
-        self.width, self.height = cols * unit, rows * unit
+    SS = 4  # drawn at four times the size, then scaled down
+
+    def __init__(self, url, size=52):
+        # every measure is for a 46 px address, scaled to the size asked for;
+        # 52 px keeps the address about 11 px tall on a phone's card
+        s = self.SS * size / 46
+        font = ImageFont.truetype(str(FONTS / "seguisb.ttf"), round(size * self.SS))
+        a, b, c, d = font.getbbox(url)
+        tw = c - a
+        pad, icon, gap, shadow = round(26 * s), round(30 * s), round(18 * s), round(6 * s)
+        bw, bh = pad + icon + gap + tw + gap + icon + pad, round(78 * s)
+        art = Image.new("RGBA", (bw + shadow, bh + shadow), (0, 0, 0, 0))
+        g = ImageDraw.Draw(art)
+        r = round(16 * s)
+        g.rounded_rectangle([shadow, shadow, bw + shadow - 1, bh + shadow - 1], r, fill="#0b0d18")
+        g.rounded_rectangle([0, 0, bw - 1, bh - 1], r, fill="#fbf9f5", outline="#0b0d18", width=round(3 * s))
+        cy = bh // 2
+        # the globe: a ring, its equator and one meridian
+        gx, gr, line = pad + icon // 2, icon // 2 - round(s), round(3 * s)
+        g.ellipse([gx - gr, cy - gr, gx + gr, cy + gr], outline="#5d6380", width=line)
+        g.ellipse([gx - gr // 2, cy - gr, gx + gr // 2, cy + gr], outline="#5d6380", width=line)
+        g.line([gx - gr, cy, gx + gr, cy], fill="#5d6380", width=line)
+        # the address and its underline, under the descenders, centred
+        # together on the bar
+        tx = pad + icon + gap
+        ascent, descent = font.getmetrics()
+        top = font.getbbox("d", anchor="ls")[1]  # the ascenders, above the baseline
+        under, rule = descent + round(2 * s), round(4 * s)  # the underline's top, below the baseline, and its weight
+        base = cy - (top + under + rule) // 2  # top is negative
+        g.text((tx - a, base), url, font=font, fill="#141826", anchor="ls")
+        g.rectangle([tx, base + under, tx + tw - 1, base + under + rule - 1], fill="#e5604f")
+        # the arrow out, up and to the right
+        ax, half, nib, stroke = tx + tw + gap + icon // 2, icon // 2 - round(4 * s), round(2 * s), round(5 * s)
+        g.line([ax - half, cy + half, ax + half, cy - half], fill="#e5604f", width=stroke)
+        g.line([ax - nib, cy - half, ax + half + nib, cy - half], fill="#e5604f", width=stroke)
+        g.line([ax + half, cy - half - nib, ax + half, cy + nib], fill="#e5604f", width=stroke)
+        self.art = art.resize((art.width // self.SS, art.height // self.SS), Image.LANCZOS)
+        self.width, self.height = self.art.size
 
     def draw(self, card, draw, y, x=None):
-        u = self.unit
         x = (W - self.width) // 2 if x is None else x
-        _tv.address_bar(lambda cx, cy, cw, ch, colour: draw.rectangle(
-            [x + cx * u, y + cy * u, x + (cx + cw) * u - 1, y + (cy + ch) * u - 1], fill=colour), self.url)
+        card.paste(self.art, (x, y), self.art)
 
 
 def crop(path, box):
@@ -214,7 +249,7 @@ def devtayo():
     line.paste(one, (0, 0))
     line.paste(two, (676 - 509, one.height - 6))
     line = fit(line, h=318)
-    return screen(bg, [logo, line, Address("DEVTAYO.PAGES.DEV", unit=12)], [64, 72])
+    return screen(bg, [logo, line, Address("devtayo.pages.dev")], [64, 72])
 
 
 def pieces_of_home():
@@ -244,8 +279,8 @@ def pieces_of_home():
     small = small.filter(ImageFilter.UnsharpMask(radius=1, percent=50, threshold=2))
     small = small.quantize(colors=64, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
     card = edges(small.convert("RGB").resize((W, H), Image.NEAREST), cell)
-    bar = Address("PIECESOFHOME.PAGES.DEV")  # where the game is played, as DevTayo's cover has its own
-    bar.draw(card, ImageDraw.Draw(card), H - bar.height - 50)
+    bar = Address("piecesofhome.pages.dev")  # where the game is played, as DevTayo's cover has its own
+    bar.draw(card, ImageDraw.Draw(card), H - bar.height - 64)
     return card
 
 
