@@ -331,7 +331,12 @@
     if (!img.naturalWidth || !slide.clientWidth || !slide.clientHeight) return;
     var e = img.__edges || (img.__edges = edgeColours(img));
     if (!e) return;
-    var wide = img.naturalWidth / img.naturalHeight > slide.clientWidth / slide.clientHeight;
+    var ia = img.naturalWidth / img.naturalHeight;
+    var fa = slide.clientWidth / slide.clientHeight;
+    // Close to the frame's shape: fill it (a sliver off the sides); otherwise
+    // show all of it on bands of its own edge colours
+    slide.classList.toggle("is-fill", Math.abs(ia - fa) / fa < 0.36);
+    var wide = ia > fa;
     slide.style.setProperty("--edge-dir", wide ? "to bottom" : "to right");
     var a = wide ? e.top : e.left;
     var b = wide ? e.bottom : e.right;
@@ -362,174 +367,163 @@
     var track = el("div", "carousel__track");
     host.appendChild(track);
 
-    var sources = [];
-    for (var s = 0; s < list.length; s++) sources.push(normalize(list[s], s, altBase));
-
-    // Probe every configured file; keep the ones that actually load, so a
-    // gallery can be listed before its screenshots exist.
+    // Every listed file ships with the site, so the slides are built at once
+    // and each picture loads as it nears the screen. One that fails to load
+    // falls back to the initials plate under it.
     var loaded = [];
-    var pending = sources.length;
-    if (!pending) return finish();
+    for (var s = 0; s < list.length; s++) loaded.push(normalize(list[s], s, altBase));
+    if (!loaded.length) {
+      var only = el("div", "carousel__slide");
+      only.appendChild(placeholder(initials));
+      track.appendChild(only);
+      host.setAttribute("aria-label", altBase + " (no images yet)");
+      return;
+    }
 
-    sources.forEach(function (entry, i) {
-      var probe = new Image();
-      probe.onload = function () {
-        entry.index = i;
-        loaded.push(entry);
-        done();
+    var slides = [];
+    loaded.forEach(function (it, n) {
+      var slide = el("div", "carousel__slide", { role: "group", "aria-roledescription": "slide" });
+      slide.setAttribute("aria-label", n + 1 + " of " + loaded.length);
+      var attrs = {
+        src: it.type === "film" ? it.poster : it.src,
+        alt: it.alt,
+        loading: "lazy",
+        decoding: "async"
       };
-      probe.onerror = done;
-      probe.src = entry.type === "film" ? entry.poster : entry.src; // a film by its poster
+      if (it.w && it.h) {
+        attrs.width = it.w;
+        attrs.height = it.h;
+      }
+      var img = el("img", null, attrs);
+      if (it.pos) img.style.objectPosition = it.pos; // keep the key line inside the crop
+      // The bands around the contained picture take its own edge colours
+      img.addEventListener("load", function () {
+        paintEdges(slide, img);
+      });
+      img.addEventListener("error", function () {
+        img.remove();
+      });
+      slide.appendChild(placeholder(initials));
+      slide.appendChild(img);
+      if (it.type === "film") {
+        // One play key per film, always in the poster's bottom-left corner
+        var play = el("button", "film__play", { type: "button", "aria-label": "Play " + (it.caption || "film") + ": " + title });
+        play.appendChild(iconSvg("i-play"));
+        var txt = el("span", "film__play-text");
+        txt.textContent = "play " + (it.caption ? it.caption.toLowerCase() : "film");
+        play.appendChild(txt);
+        play.addEventListener("click", function () {
+          startFilm(slide, it);
+        });
+        slide.appendChild(play);
+      } else if (it.caption) {
+        var cap = el("p", "carousel__caption");
+        cap.textContent = it.caption;
+        slide.appendChild(cap);
+      }
+      track.appendChild(slide);
+      slides.push(slide);
+      if (img.complete && img.naturalWidth) paintEdges(slide, img);
+    });
+    if (edgeWatch) edgeWatch.observe(host);
+
+    function startFilm(slide, it) {
+      var v = slide.querySelector("video");
+      if (!v) {
+        v = makeVideo(it);
+        var img = slide.querySelector("img");
+        if (img) img.replaceWith(v);
+        else slide.appendChild(v);
+        var play = slide.querySelector(".film__play");
+        if (play) play.remove();
+        slide.classList.add("is-playing");
+        host.classList.add("is-playing");
+      }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      v.focus({ preventScroll: true });
+    }
+
+    function pauseFilms() {
+      for (var i = 0; i < slides.length; i++) {
+        var v = slides[i].querySelector("video");
+        if (v && !v.paused) v.pause();
+      }
+    }
+
+    // The viewer shows pictures only; films play where they are.
+    var pics = loaded.filter(function (it) {
+      return it.type !== "film";
+    });
+    var index = 0;
+    var goTo = null; // set below when there is more than one slide
+    var zoom = el("button", "carousel__zoom", {
+      type: "button",
+      "aria-label": "Enlarge " + title + (pics.length > 1 ? ", " + pics.length + " images" : "")
+    });
+    host.appendChild(zoom);
+    function syncSlide(n) {
+      index = n;
+      var film = loaded[n].type === "film";
+      zoom.hidden = film;
+      host.classList.toggle("is-playing", film && slides[n].classList.contains("is-playing"));
+    }
+    syncSlide(0);
+    // Track how the button was reached. Chromium keeps :focus-visible on a
+    // clicked button, so after the popup closed the controls stayed up until
+    // the next click elsewhere. On a pointer click we hand focus back to the
+    // frame instead of the button, and the controls fade with the pointer.
+    var viaPointer = false;
+    zoom.addEventListener("pointerdown", function () {
+      viaPointer = true;
+    });
+    zoom.addEventListener("blur", function () {
+      viaPointer = false;
+    });
+    zoom.addEventListener("click", function () {
+      var byMouse = viaPointer;
+      var at = pics.indexOf(loaded[index]);
+      if (at < 0) return;
+      enlarge(pics, at, byMouse ? null : zoom, {
+        title: title,
+        onClose: function (n) {
+          // The card follows the viewer, so closing lands on what was seen.
+          if (goTo) goTo(loaded.indexOf(pics[n]));
+        }
+      });
     });
 
-    function done() {
-      pending -= 1;
-      if (pending === 0) finish();
-    }
-
-    function finish() {
-      loaded.sort(function (a, b) {
-        return a.index - b.index;
-      });
-      if (!loaded.length) {
-        var only = el("div", "carousel__slide");
-        only.appendChild(placeholder(initials));
-        track.appendChild(only);
-        host.setAttribute("aria-label", altBase + " (no images yet)");
-        return;
-      }
-      var slides = [];
-      loaded.forEach(function (it, n) {
-        var slide = el("div", "carousel__slide", { role: "group", "aria-roledescription": "slide" });
-        slide.setAttribute("aria-label", n + 1 + " of " + loaded.length);
-        var still = it.type === "film" ? it.poster : it.src;
-        var attrs = {
-          src: still,
-          alt: it.alt,
-          loading: n === 0 ? "eager" : "lazy",
-          decoding: "async"
-        };
-        if (it.w && it.h) {
-          attrs.width = it.w;
-          attrs.height = it.h;
-        }
-        var img = el("img", null, attrs);
-        if (it.pos) img.style.objectPosition = it.pos; // keep the key line inside the crop
-        // The bands around the contained picture take its own edge colours
-        img.addEventListener("load", function () {
-          paintEdges(slide, img);
-        });
-        slide.appendChild(placeholder(initials));
-        slide.appendChild(img);
-        if (it.type === "film") {
-          // One play key per film, always in the poster's bottom-left corner
-          var play = el("button", "film__play", { type: "button", "aria-label": "Play " + (it.caption || "film") + ": " + title });
-          play.appendChild(iconSvg("i-play"));
-          var txt = el("span", "film__play-text");
-          txt.textContent = "play " + (it.caption ? it.caption.toLowerCase() : "film");
-          play.appendChild(txt);
-          play.addEventListener("click", function () {
-            startFilm(slide, it);
-          });
-          slide.appendChild(play);
-        } else if (it.caption) {
-          var cap = el("p", "carousel__caption");
-          cap.textContent = it.caption;
-          slide.appendChild(cap);
-        }
-        track.appendChild(slide);
-        slides.push(slide);
-        if (img.complete) paintEdges(slide, img);
-      });
-      if (edgeWatch) edgeWatch.observe(host);
-
-      function startFilm(slide, it) {
-        var v = slide.querySelector("video");
-        if (!v) {
-          v = makeVideo(it);
-          var img = slide.querySelector("img");
-          if (img) img.replaceWith(v);
-          else slide.appendChild(v);
-          var play = slide.querySelector(".film__play");
-          if (play) play.remove();
-          slide.classList.add("is-playing");
-          host.classList.add("is-playing");
-        }
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-        v.focus({ preventScroll: true });
-      }
-
-      function pauseFilms() {
-        for (var i = 0; i < slides.length; i++) {
-          var v = slides[i].querySelector("video");
-          if (v && !v.paused) v.pause();
-        }
-      }
-
-      // The viewer shows pictures only; films play where they are.
-      var pics = loaded.filter(function (it) {
-        return it.type !== "film";
-      });
-      var index = 0;
-      var goTo = null; // set below when there is more than one slide
-      var zoom = el("button", "carousel__zoom", {
-        type: "button",
-        "aria-label": "Enlarge " + title + (pics.length > 1 ? ", " + pics.length + " images" : "")
-      });
-      host.appendChild(zoom);
-      function syncSlide(n) {
-        index = n;
-        var film = loaded[n].type === "film";
-        zoom.hidden = film;
-        host.classList.toggle("is-playing", film && slides[n].classList.contains("is-playing"));
-      }
-      syncSlide(0);
-      // Track how the button was reached. Chromium keeps :focus-visible on a
-      // clicked button, so after the popup closed the controls stayed up until
-      // the next click elsewhere. On a pointer click we hand focus back to the
-      // frame instead of the button, and the controls fade with the pointer.
-      var viaPointer = false;
-      zoom.addEventListener("pointerdown", function () {
-        viaPointer = true;
-      });
-      zoom.addEventListener("blur", function () {
-        viaPointer = false;
-      });
-      zoom.addEventListener("click", function () {
-        var byMouse = viaPointer;
-        var at = pics.indexOf(loaded[index]);
-        if (at < 0) return;
-        enlarge(pics, at, byMouse ? null : zoom, {
-          title: title,
-          onClose: function (n) {
-            // The card follows the viewer, so closing lands on what was seen.
-            if (goTo) goTo(loaded.indexOf(pics[n]));
-          }
-        });
-      });
-
-      if (loaded.length > 1) {
-        goTo = enableControls(host, track, loaded.length, altBase, function (n) {
+    if (loaded.length > 1) {
+      // A project shows every picture as a thumbnail under the frame; the
+      // smaller galleries keep their dots
+      var strip = !!host.closest(".project");
+      goTo = enableControls(
+        host,
+        track,
+        loaded,
+        altBase,
+        function (n) {
           pauseFilms();
           syncSlide(n);
-        });
-      }
-
-      host.__playFilm = function () {
-        for (var i = 0; i < loaded.length; i++) {
-          if (loaded[i].type === "film") {
-            if (goTo) goTo(i);
-            startFilm(slides[i], loaded[i]);
-            return true;
-          }
-        }
-        return false;
-      };
+        },
+        strip
+      );
     }
+
+    host.__playFilm = function () {
+      for (var i = 0; i < loaded.length; i++) {
+        if (loaded[i].type === "film") {
+          if (goTo) goTo(i);
+          startFilm(slides[i], loaded[i]);
+          return true;
+        }
+      }
+      return false;
+    };
   }
 
-  function enableControls(host, track, count, altBase, onChange) {
+  function enableControls(host, track, items, altBase, onChange, strip) {
+    var count = items.length;
     var index = 0;
     host.setAttribute("tabindex", "0");
     host.setAttribute("role", "region");
@@ -540,28 +534,64 @@
     prev.appendChild(iconSvg("i-arrow-left"));
     var next = el("button", "carousel__btn carousel__btn--next", { type: "button", "aria-label": "Next image" });
     next.appendChild(iconSvg("i-arrow-right"));
-    var dots = el("div", "carousel__dots", { role: "tablist", "aria-label": "Choose image" });
-    var dotEls = [];
-    for (var i = 0; i < count; i++) {
-      var d = el("button", "carousel__dot", { type: "button", role: "tab", "aria-label": "Image " + (i + 1) + " of " + count });
-      d.setAttribute("data-index", String(i));
-      dots.appendChild(d);
-      dotEls.push(d);
+    var picks = [];
+    var chooser;
+    if (strip) {
+      // Thumbnails: every picture in view without opening anything
+      chooser = el("div", "carousel__strip", { role: "group", "aria-label": "Choose image" });
+      items.forEach(function (it, i) {
+        var b = el("button", "carousel__thumb" + (it.type === "film" ? " carousel__thumb--film" : ""), {
+          type: "button",
+          "aria-label": (it.caption || "Image " + (i + 1)) + ", " + (i + 1) + " of " + count
+        });
+        b.setAttribute("data-index", String(i));
+        var im = el("img", null, { src: it.type === "film" ? it.poster : it.src, alt: "", loading: "lazy", decoding: "async" });
+        im.addEventListener("error", function () {
+          im.remove();
+        });
+        b.appendChild(im);
+        if (it.type === "film") b.appendChild(iconSvg("i-play"));
+        chooser.appendChild(b);
+        picks.push(b);
+      });
+      host.parentNode.insertBefore(chooser, host.nextSibling);
+    } else {
+      chooser = el("div", "carousel__dots", { role: "tablist", "aria-label": "Choose image" });
+      for (var i = 0; i < count; i++) {
+        var d = el("button", "carousel__dot", { type: "button", role: "tab", "aria-label": "Image " + (i + 1) + " of " + count });
+        d.setAttribute("data-index", String(i));
+        chooser.appendChild(d);
+        picks.push(d);
+      }
+      host.appendChild(chooser);
     }
     var tally = el("p", "carousel__count");
     host.appendChild(prev);
     host.appendChild(next);
-    host.appendChild(dots);
     host.appendChild(tally);
+
+    // Keep the chosen thumbnail inside the strip's view (the strip scrolls,
+    // never the page)
+    function reveal(b) {
+      var left = b.offsetLeft;
+      var right = left + b.offsetWidth;
+      var view = chooser.scrollLeft;
+      var w = chooser.clientWidth;
+      var to = null;
+      if (left < view + 8) to = left - 8;
+      else if (right > view + w - 8) to = right - w + 8;
+      if (to !== null) chooser.scrollTo({ left: Math.max(0, to), behavior: reduceMotion.matches ? "auto" : "smooth" });
+    }
 
     function go(n) {
       index = ((n % count) + count) % count; // wrap both ends
       track.style.transform = "translateX(-" + index * 100 + "%)";
       tally.textContent = index + 1 + " / " + count;
-      for (var k = 0; k < dotEls.length; k++) {
-        if (k === index) dotEls[k].setAttribute("aria-current", "true");
-        else dotEls[k].removeAttribute("aria-current");
+      for (var k = 0; k < picks.length; k++) {
+        if (k === index) picks[k].setAttribute("aria-current", "true");
+        else picks[k].removeAttribute("aria-current");
       }
+      if (strip) reveal(picks[index]);
       onChange(index);
     }
     go(0);
@@ -572,7 +602,7 @@
     next.addEventListener("click", function () {
       go(index + 1);
     });
-    dots.addEventListener("click", function (e) {
+    chooser.addEventListener("click", function (e) {
       var b = e.target.closest ? e.target.closest("[data-index]") : null;
       if (b) go(parseInt(b.getAttribute("data-index"), 10));
     });
@@ -701,7 +731,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#110e16" : "#e9ebef");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#110e16" : "#e2ecf8");
     var next = theme === "dark" ? "light" : "dark";
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");

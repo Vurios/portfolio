@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML, CSS, and JavaScript. No framework, no bundler, no npm install required to run. Deploy target is Vercel as a zero-config static site; source is pushed to GitHub. (Confirmed in the build brief, TASK.md.)
+Static HTML, CSS, and JavaScript. No framework, no bundler, no npm install required to run. Deploy target is Vercel as a zero-config static site; source is pushed to GitHub. `.vercelignore` limits the deploy to index.html, resume.pdf, css/, js/ and assets/.
 
 ## Users
 
@@ -34,24 +34,25 @@ A BSIT student who has already shipped full-stack, AI-integrated civic tech plat
 
 Sections, in order: Hero (Kim TV), 01 About, 02 Services, 03 Education, 04 Skills, 05 Internships & Trainings, 06 Leadership & Organizations, 07 Projects, 08 Achievements, 09 Certificates, 10 Contact / Footer. Anchor navigation between numbered sections with smooth scroll.
 
-Confirmed requirements: fully responsive from small phones to desktop; semantic HTML with sensible heading hierarchy and keyboard-navigable nav; light/dark theme toggle; fast load with no heavy dependencies beyond fonts; project and certification cards with image slots that fall back to a placeholder when the file is missing.
+Confirmed requirements: fully responsive from small phones to desktop; semantic HTML with sensible heading hierarchy and keyboard-navigable nav; light/dark theme toggle; fast load with no heavy dependencies beyond fonts; project and certification cards with image slots that fall back to a placeholder when the file is missing; project cards that show every picture as a thumbnail without a click.
 
 Confirmed exclusions: no blog, shop, consulting, collabs, gear, resources, recommendations/testimonials, affiliations, community chat, command-palette search, typing test, or GitHub contribution heatmap. No fake stats, testimonials, or numbers beyond the brief.
 
 Terminology: "Kim" is the preferred short name; full name is Adrian Kim P. De Guzman.
 
-Undecided: whether a downloadable resume PDF will be added later (not in this pass).
+Resume: resume.pdf ships with the site; its sources and the photo version stay in the gitignored private/ folder.
 
 ## Brand Commitments
 
-- Visual language: Kim TV, a late-night broadcast in pixels, deliberately different from Kim's GitHub profile (navy mission control). Night (default): plum-black #110e16 studio, warm white ink, ON AIR red #ff644f, teal #5cdbc4; day: cool studio grey #e9ebef, ink #15121b, red #d43824. Jersey 10 display, Silkscreen for on-screen labels, Atkinson Hyperlegible Next/Mono to read. Square pixel corners, hard shadows, colour-bar rules. The hero is a pixel TV with Kim's portrait on channel 01 and his projects on 02 to 06 (js/pixel.js, tools/tv-frames.py). Requested by Kim on 2026-11-30; the monochrome bryl design is kept on the `bryl-design` branch.
+- Visual language: Kim TV, a late-night broadcast in pixels, deliberately different from Kim's GitHub profile (navy mission control). Night (default): plum-black #110e16 studio, warm white ink, ON AIR red #ff644f, teal #5cdbc4; day: the same studio under a clear sky, #e2ecf8 page, white surfaces, ink #101421, red #d43824. Jersey 10 display, Silkscreen for on-screen labels, Atkinson Hyperlegible Next/Mono to read. Square pixel corners, hard shadows, colour-bar rules. The hero is a pixel TV: channel 01 is Kim at an anchor desk in a small studio (ON AIR sign, video wall, trophy on the shelf), channels 02 to 06 are the projects (js/pixel.js, tools/tv-frames.py), and Contact ends on channel 07. Requested by Kim on 2026-11-30; the monochrome first design is kept on the `bryl-design` branch, and its design skill was removed from the repo the same day.
+- NASA Space Apps: visible and proud (About trophy card, Pieces of Home awards, Achievements) but never the headline; the TV shows no award. Kim's call, 2026-11-30.
 - Voice: first-person, friendly but professional. Display name "Adrian Kim P. De Guzman".
 
 ## Evidence on Hand
 
-All content is real and supplied in TASK.md: education, skills, three internship/training experiences, three named projects with tech stacks, five certifications/achievements, and contact/social links.
+All content is real and supplied by Kim: education, skills, internships and trainings, the five projects with their stacks, films and screenshots, awards, certificates, and contact/social links.
 
-Absent, must not be fabricated: project screenshots (`assets/images/projects/`), certificate and event images (`assets/images/certifications/`), profile photo (`assets/profile/`). Placeholders only until Kim drops files in.
+Still absent, must not be fabricated: the two Cisco certificate scans (`assets/images/certificates/`). Their cards keep the placeholder until Kim drops the files in.
 
 ## Product Principles
 

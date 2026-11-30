@@ -2,17 +2,19 @@
    Pixel art, drawn in the browser.
 
    - Kim TV, the set in the hero. Its screen is a 96 x 72 canvas. Channel 01
-     is Kim, live: a pixel portrait made from his photo, blinking now and
-     then, with a graphic over his shoulder and a ticker along the bottom.
-     Channels 02 to 06 are his projects, pixelated from their own pictures
-     (tools/tv-frames.py makes the frames). Changing channel brings a burst
-     of static; the power key folds the picture into a line, then a dot. The
-     light of the screen spills onto the page in the colour of what is on.
-     The set surfs by itself until you pick up the remote, stops while it is
-     off screen, and holds still under prefers-reduced-motion.
+     is Kim at the anchor desk of the Kim TV set (ON AIR sign, a video wall
+     with code on it, a small trophy on a shelf), blinking now and then,
+     with headlines flipping in the lower third. Channels 02 to 06 are his
+     projects, as title cards cut from their own pictures. tools/tv-frames.py
+     makes all the frames; the page adds the cursor on the video wall and
+     the trophy's glint. Changing channel brings a burst of static; the power
+     key folds the picture into a line, then a dot. The light of the screen
+     spills onto the page in the colour of what is on. The set surfs by
+     itself until you pick up the remote, stops while it is off screen, and
+     holds still under prefers-reduced-motion.
    - a glyph beside every section title, the trophy in the About highlights,
-     the service icons, the remote's keys and the paper planes on the email
-     buttons.
+     the service icons, the remote's keys, the envelopes on the email buttons
+     and channel 07's small set in Contact.
 
    Sprites are text, one character per pixel. Pixels of one tone merge into
    rectangles and print as a single <path>. Tones are page classes (px-*)
@@ -291,73 +293,117 @@
     if (GLYPHS[gid] && !heads[hi].querySelector(".px-glyph")) heads[hi].insertBefore(icon(GLYPHS[gid], "px-glyph", 3, GLYPH_MAP), heads[hi].firstChild);
   }
 
-  /* ============================================ paper planes on email */
-  // Nose up and to the right: the lit wing on top, the fold and the keel in
-  // shade underneath
-  var PLANE_MAP = { K: "#16121c", W: "#fffaf2", L: "#e3dceb", S: "#a69db6" };
-  var PAPER_PLANE = art(`
-    ..............KK
-    ............KKWK
-    ..........KKWWLK
-    ........KKWWWLSK
-    ......KKWWWWLSSK
-    ....KKWWWWWLSSK.
-    ..KKWWWWWWLSSSK.
-    KKWWWWWWWLKKSSK.
-    .KKKKKKKKK.KSSK.
-    ...........KSK..
-    ............KK..
+  /* =================================================== envelopes on email */
+  // An envelope with its flap closed: the folds in ink, the lower half in
+  // the paper's own shade
+  var MAIL_MAP = { K: "#16121c", W: "#fffaf2", L: "#e3dceb" };
+  var MAIL = art(`
+    KKKKKKKKKKKKKKKK
+    KKWWWWWWWWWWWWKK
+    KWKWWWWWWWWWWKWK
+    KWWKWWWWWWWWKWWK
+    KWWWKKWWWWKKWWWK
+    KWWWWWKKKKWWWWWK
+    KWWWWKLLLLKWWWWK
+    KWWWKLLLLLLKWWWK
+    KWWKLLLLLLLLKWWK
+    KWKLLLLLLLLLLKWK
+    KKKKKKKKKKKKKKKK
   `);
-  var sends = document.querySelectorAll("[data-px-plane]");
-  for (var pj = 0; pj < sends.length; pj++) {
-    var old = sends[pj].querySelector(".icon");
-    var plane = icon(PAPER_PLANE, "icon px-plane", 2, PLANE_MAP);
-    if (old) sends[pj].replaceChild(plane, old);
-    else sends[pj].insertBefore(plane, sends[pj].firstChild);
+  var mails = document.querySelectorAll("[data-px-mail]");
+  for (var mj = 0; mj < mails.length; mj++) {
+    var old = mails[mj].querySelector(".icon");
+    var env = icon(MAIL, "icon px-mail", 2, MAIL_MAP);
+    if (old) mails[mj].replaceChild(env, old);
+    else mails[mj].insertBefore(env, mails[mj].firstChild);
   }
 
-  // The big one, for Contact, with its trail
-  var BIG_PLANE = art(`
-    ....................KK
-    ..................KKWK
-    ................KKWWLK
-    ..............KKWWWLSK
-    ............KKWWWWLSSK
-    ..........KKWWWWWLSSK.
-    ........KKWWWWWWLSSSK.
-    ......KKWWWWWWWLKKSSK.
-    .......KKKKKKKKK.KSSK.
-    .................KSK..
-    SS.SS.SS..........KK..
+  /* ====================================== channel 07, waiting for a project */
+  // A small set showing colour bars: nothing on yet. The channel number sits
+  // in its own group so it can blink like a set's on-screen display.
+  var TV07 = art(`
+    .......W................W.......
+    ........MM............MM........
+    ..........MM........MM..........
+    ............M......M............
+    ............KZZZZZZK............
+    ............KKKKKKKK............
+    KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+    KRhhhhhhhhhhhhhhhhhhhhhhhhhhhRRK
+    KhKKKKKKKKKKKKKKKKKKKKKKRssssssK
+    KhKwwwyyycccgkkkkkkkkkkKRssssssK
+    KhKwwwyyycccgkkkkkkkkkkKRsKKKssK
+    KhKwwwyyycccgkkkkkkkkkkKRsKMKssK
+    KhKwwwyyycccgkkkkkkkkkkKRsKKKssK
+    KhKwwwyyycccgkkkkkkkkkkKRssssssK
+    KhKwwwyyycccgkkkkkkkkkkKRssssssK
+    KhKwwwyyycccgkkkkkkkkkkKRsKKKssK
+    KhKwwwyyycccgggmmmrrrbbKRsKMKssK
+    KhKwwwyyycccgggmmmrrrbbKRsKKKssK
+    KhKwwwyyycccgggmmmrrrbbKRssssssK
+    KhKwwwyyycccgggmmmrrrbbKRsKKKssK
+    KhKnnnnnWWWWWpppppkkkkkKRssssssK
+    KhKnnnnnWWWWWpppppkkkkkKRsKKKssK
+    KhKnnnnnWWWWWpppppkkkkkKRssssssK
+    KhKKKKKKKKKKKKKKKKKKKKKKRssssssK
+    KssssssssssssssssssssssssssssssK
+    KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+    ...KKKKK................KKKKK...
+    ...KKKKK................KKKKK...
   `);
-  var bigSlots = document.querySelectorAll("[data-px-bigplane]");
-  for (var bj = 0; bj < bigSlots.length; bj++) bigSlots[bj].appendChild(icon(BIG_PLANE, "px-bigplane", 5, PLANE_MAP));
+  var TV07_MAP = {
+    K: "#1d1118", R: "#d64a3b", h: "#ef725f", s: "#a9362c", Z: "#413040", M: "#d8d2df", W: "#fbf8fd",
+    w: "#c9c3d1", y: "#ffd452", c: "#5cdbc4", g: "#6cc66a", m: "#d95bb3", r: "#ff644f", b: "#4f6fd6",
+    n: "#0e1640", p: "#2a0f45", k: "#05040a"
+  };
+  var OSD07 = art(`
+    GGG.GGG
+    G.G...G
+    G.G..G.
+    G.G..G.
+    GGG..G.
+  `);
+  var tvSlots = document.querySelectorAll("[data-px-tv07]");
+  for (var tj = 0; tj < tvSlots.length; tj++) {
+    tvSlots[tj].appendChild(
+      svgEl(draw(TV07, 0, 0, TV07_MAP) + '<g class="tv07__osd">' + draw(OSD07, 15, 10, { G: "#7dffb4" }) + "</g>", {
+        class: "px-tv07",
+        viewBox: "0 0 32 28",
+        width: 128,
+        height: 112,
+        "shape-rendering": "crispEdges",
+        "aria-hidden": "true",
+        focusable: "false"
+      })
+    );
+  }
 
   /* ======================================================= the trophy */
+  // 23 wide: the cup, the star and the base all centre on column 11
   var TROPHY = art(`
-    ....YYYYYYYYYYYYYY....
-    ..yyHHYYYYYYYYYYYYyy..
-    .y..YHHYYYYYYYYYYYs.y.
-    y...YHYYYYYYYYYYYYs..y
-    y...YHYYYYSYYYYYYYs..y
-    y...YHYYYSSSYYYYYYs..y
-    .y..YHYSSSSSSSYYYYs.y.
-    ..y.YYYYSSSSSYYYYYsy..
-    ...yYYYYSSYSSYYYYss...
-    .....YYYYYYYYYYYYs....
-    ......YYYYYYYYYYs.....
-    .......YYYYYYYYs......
-    ........YYYYYYs.......
-    .........YYYYs........
-    ..........YYs.........
-    ..........YYs.........
-    .........YYYss........
-    ........YYYYYss.......
-    .....BBBBBBBBBBBB.....
-    .....BbbbbbbbbbbB.....
-    .....BbWWWWWWWWbB.....
-    .....BbbbbbbbbbbB.....
-    ....BBBBBBBBBBBBBB....
+    ....YYYYYYYYYYYYYYY....
+    ..yyHHYYYYYYYYYYYYYyy..
+    .y..YHHYYYYYYYYYYYs..y.
+    y...YHYYYYYYYYYYYYs...y
+    y...YHYYYYYSYYYYYYs...y
+    y...YHYYYYSSSYYYYYs...y
+    .y..YHYYSSSSSSSYYYs..y.
+    ..y.YYYYYSSSSSYYYYs.y..
+    ...yYYYYYSSYSSYYYYsy...
+    .....YYYYYYYYYYYYs.....
+    ......YYYYYYYYYYs......
+    .......YYYYYYYYs.......
+    ........YYYYYYs........
+    .........YYYYs.........
+    ..........YYs..........
+    ..........YYs..........
+    .........YYYss.........
+    ........YYYYYss........
+    .....BBBBBBBBBBBBB.....
+    .....BbbbbbbbbbbbB.....
+    .....BbWWWWWWWWWbB.....
+    .....BbbbbbbbbbbbB.....
+    ....BBBBBBBBBBBBBBB....
   `);
   var TROPHY_MAP = { Y: "#f5b82e", H: "#fff1b8", y: "#d9971c", s: "#c4800f", S: "#fff6d6", B: "#3b2c39", b: "#54404f", W: "#e9e2ef" };
   var cups = document.querySelectorAll("[data-px-trophy]");
@@ -501,7 +547,6 @@
     var screen = tv.querySelector("[data-tv-screen]");
     var canvas = tv.querySelector("[data-tv-canvas]");
     var glowCanvas = tv.querySelector("[data-tv-glow]");
-    var ots = tv.querySelector("[data-tv-ots]");
     var osd = tv.querySelector("[data-tv-osd]");
     var tag = tv.querySelector("[data-tv-tag]");
     var lineEl = tv.querySelector("[data-tv-line]");
@@ -610,74 +655,17 @@
     var pointer = svg.querySelector(".tv__pointer");
     var knobHit = svg.querySelector(".tv__knob-hit");
 
-    /* ------------------------------------------------- the sprites */
-    var OTS = {
-      trophy: { rows: TROPHY, map: TROPHY_MAP },
-      mail: {
-        rows: art(`
-          KKKKKKKKKKKKKKKKKKKKKK
-          KWWKWWWWWWWWWWWWWWKWWK
-          KWWWKWWWWWWWWWWWWKWWWK
-          KWWWWKWWWWWWWWWWKWWWWK
-          KWWWWWKKWWWWWWKKWWWWWK
-          KWWWWWWWKKWWKKWWWWWWWK
-          KWWWWWWWWWKKWWWWWWWWWK
-          KWWWWWWWWWWWWWWWWRRRWK
-          KWWWWWWWWWWWWWWWRRRRRK
-          KWWWWWWWWWWWWWWWWRRRWK
-          KWWWWWWWWWWWWWWWWWRWWK
-          KKKKKKKKKKKKKKKKKKKKKK
-        `),
-        map: { K: "#1d1118", W: "#fff8ee", R: "#ff5a48" }
-      },
-      bug: {
-        rows: art(`
-          ....K......K......
-          .....K....K.......
-          ......KKKK........
-          ....KKRRRRKK......
-          K..KRRRRRRRRK..K..
-          .KKRRKRRRRKRRKK...
-          ...KRRRRRRRRK.....
-          .KKRRRRRRRRRRKK...
-          K..KRRKRRKRRK..K..
-          ....KRRRRRRK......
-          .KK..KKKKKK..KK...
-          ..............GG..
-          .............GG...
-          ..........GG.GG...
-          ...........GGG....
-          ............G.....
-        `),
-        map: { K: "#1d1118", R: "#ff6a4f", G: "#5cdbc4" }
-      }
-    };
-    function otsShow(name) {
-      if (!ots) return;
-      var o = OTS[name];
-      ots.innerHTML = "";
-      var s = svgEl(draw(o.rows, 0, 0, o.map), {
-        viewBox: "0 0 " + o.rows[0].length + " " + o.rows.length,
-        "shape-rendering": "crispEdges",
-        "aria-hidden": "true",
-        focusable: "false"
-      });
-      s.style.width = "calc(" + o.rows[0].length + " * var(--u))";
-      s.style.height = "calc(" + o.rows.length + " * var(--u))";
-      ots.appendChild(s);
-    }
-
     /* ---------------------------------------------------- channels */
     var CHANNELS = [
       {
         id: "kim",
         title: "Kim, live",
-        desc: "Full-stack, mobile and QA. Grand Champion at NASA Space Apps Legazpi 2026.",
+        desc: "Full-stack, mobile and QA: products built end to end, from the database to the screen.",
         href: "#about",
         go: "meet Kim",
         tag: "live",
-        lines: ["Grand Champion", "NASA Space Apps", "Global Nominee", "Open for work", "Web · Mobile · QA"],
-        label: "Kim's pixel portrait, live on Kim TV"
+        lines: ["Open for work", "Full-stack developer", "Web · Mobile · QA", "BSIT, Bicol University", "From database to UI"],
+        label: "Kim at the Kim TV anchor desk, in pixels"
       },
       {
         id: "pieces-of-home",
@@ -686,7 +674,7 @@
         href: "#project-pieces-of-home",
         go: "see the project",
         tag: "ch 02",
-        lines: ["Pieces of Home", "A cozy 3D game", "Global Nominee"],
+        lines: ["Pieces of Home", "A cozy 3D game", "To the Moon and Mars"],
         label: "Pieces of Home's title screen, in pixels"
       },
       {
@@ -697,7 +685,7 @@
         go: "see the project",
         tag: "ch 03",
         lines: ["DevTayo", "Tara, build tayo", "For student devs"],
-        label: "DevTayo's landing page, in pixels"
+        label: "DevTayo's logo and its line, Tara, build tayo, in pixels"
       },
       {
         id: "saro",
@@ -707,7 +695,7 @@
         go: "see the project",
         tag: "ch 04",
         lines: ["SARO", "Emergency dispatch", "3rd at Ibalong"],
-        label: "SARO's operations screen, in pixels"
+        label: "The SARO logo, in pixels"
       },
       {
         id: "argusph",
@@ -770,37 +758,30 @@
 
     /* ------------------------------------------- painting the glass */
     var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    function hex(h) {
-      return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-    }
-    var studioCache = {};
-    // Channel 01's studio: a dithered spotlight behind Kim
-    function studio() {
-      var theme = docEl.getAttribute("data-theme") === "light" ? "light" : "dark";
-      if (studioCache[theme]) return studioCache[theme];
-      var tones = (theme === "light" ? ["#3c6584", "#4f7c9d", "#6995b6", "#86afcc"] : ["#13202d", "#1b3043", "#254460", "#30587b"]).map(hex);
-      var img = ctx.createImageData(96, 72);
-      for (var y = 0; y < 72; y++)
-        for (var x = 0; x < 96; x++) {
-          var dx = (x - 60) / 54;
-          var dy = (y - 30) / 44;
-          var v = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy)) * 3.2;
-          var i = Math.min(3, Math.floor(v + BAYER[(y & 3) * 4 + (x & 3)] / 16));
-          var o = (y * 96 + x) * 4;
-          img.data[o] = tones[i][0];
-          img.data[o + 1] = tones[i][1];
-          img.data[o + 2] = tones[i][2];
-          img.data[o + 3] = 255;
-        }
-      studioCache[theme] = img;
-      return img;
-    }
+    // Channel 01 is a finished frame (tools/tv-frames.py); the page adds the
+    // cursor after the code on the video wall, and now and then a glint on
+    // the little trophy on the shelf
+    var CURSOR = [30, 27, 2, 3];
+    var cursorOn = true;
+    var glint = false;
     function paint(ch, blink) {
       ctx.imageSmoothingEnabled = false;
       if (ch === 0) {
-        ctx.putImageData(studio(), 0, 0);
         var f = frames[blink ? "kim-blink" : "kim"] || frames.kim;
         if (f) ctx.drawImage(f, 0, 0);
+        else {
+          ctx.fillStyle = "#111a35";
+          ctx.fillRect(0, 0, 96, 72);
+        }
+        if (cursorOn) {
+          ctx.fillStyle = "#5cdbc4";
+          ctx.fillRect(CURSOR[0], CURSOR[1], CURSOR[2], CURSOR[3]);
+        }
+        if (glint) {
+          ctx.fillStyle = "#fffbe6";
+          ctx.fillRect(86, 30, 1, 3);
+          ctx.fillRect(85, 31, 3, 1);
+        }
       } else {
         var g = frames[CHANNELS[ch].id];
         if (g) ctx.drawImage(g, 0, 0);
@@ -882,8 +863,6 @@
     var tookRemote = false;
     var visible = true;
     var busy = false; // static or the power fold is playing
-    var otsIndex = 0;
-    var OTS_ORDER = ["trophy", "mail", "bug"];
 
     // The lower third: one short headline at a time, flipping every few
     // seconds (held still when paused, off screen or under reduced motion)
@@ -913,7 +892,6 @@
         pointer.setAttribute("y", 46 + POINT[ch][1]);
       }
       tv.setAttribute("data-channel", c.id);
-      if (ots) ots.hidden = ch !== 0;
     }
     function showOSD(ch) {
       if (!osd) return;
@@ -1008,23 +986,30 @@
       if (reduceMotion) return;
       blinkTimer = window.setTimeout(function () {
         if (!paused && visible && power && !busy && channel === 0) {
+          blinkNow = true;
           paint(0, true);
           window.setTimeout(function () {
+            blinkNow = false;
             if (channel === 0 && power && !busy) paint(0);
           }, 140);
         }
         blinkLater();
       }, 2400 + Math.random() * 3800);
     }
-    var otsTimer = 0;
-    function otsLater() {
-      window.clearInterval(otsTimer);
+    // The cursor on the video wall blinks; every so often the trophy glints
+    var tickTimer = 0;
+    var ticks = 0;
+    var blinkNow = false;
+    function tickLater() {
+      window.clearInterval(tickTimer);
       if (reduceMotion) return;
-      otsTimer = window.setInterval(function () {
-        if (paused || !visible || !power || channel !== 0) return;
-        otsIndex = (otsIndex + 1) % OTS_ORDER.length;
-        otsShow(OTS_ORDER[otsIndex]);
-      }, 4600);
+      tickTimer = window.setInterval(function () {
+        if (paused || !visible || !power || busy || channel !== 0) return;
+        ticks++;
+        cursorOn = !cursorOn;
+        glint = ticks % 14 === 0;
+        paint(0, blinkNow);
+      }, 530);
     }
 
     var lineTimer = 0;
@@ -1115,7 +1100,6 @@
     else window.addEventListener("resize", size);
 
     /* ------------------------------------------------------- start */
-    otsShow("trophy");
     guide(0, false);
     load("kim", function () {
       if (channel === 0 && power) paint(0);
@@ -1139,13 +1123,12 @@
       ).observe(set);
     }
     document.addEventListener("visibilitychange", sync);
-    // the theme repaints the studio and the light
+    // the theme changes how the light falls on the page
     new MutationObserver(function () {
-      if (channel === 0 && power && !busy) paint(0);
       glow(ambient[channel === 0 ? "kim" : CHANNELS[channel].id] || [255, 190, 150]);
     }).observe(docEl, { attributes: true, attributeFilter: ["data-theme"] });
     blinkLater();
-    otsLater();
+    tickLater();
     linesLater();
     sync();
   }

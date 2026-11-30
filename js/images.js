@@ -24,13 +24,20 @@
    list falls back to the halftone placeholder.
 
    Portrait phone screenshots are not listed directly: they are composed into
-   one landscape slide by scripts/make-phone-slide.mjs, because a portrait
+   one landscape slide by tools/make-phone-slide.mjs, because a portrait
    screenshot in a landscape frame shrinks to an unreadable sliver. */
 var IMAGES = {
   projects: {
     "pieces-of-home": {
       title: "Pieces of Home",
       images: [
+        {
+          src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
+          caption: "Title screen"
+        },
         {
           type: "film",
           src: "assets/films/pieces-of-home-trailer.mp4",
@@ -40,13 +47,6 @@ var IMAGES = {
           duration: "0:57",
           alt: "Pieces of Home trailer: real gameplay from the prototype, from the rocket ride to the landing sites, scored with music written in code. No voice-over.",
           caption: "Trailer · 0:57"
-        },
-        {
-          src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
-          w: 1600,
-          h: 1000,
-          alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
-          caption: "Title screen"
         },
         {
           src: "assets/images/projects/pieces-of-home/02-dads-workbench.webp",
@@ -103,6 +103,13 @@ var IMAGES = {
       title: "DevTayo",
       images: [
         {
+          src: "assets/images/projects/devtayo/02-landing.webp",
+          w: 1600,
+          h: 1000,
+          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every Bicol University campus listed below.",
+          caption: "Landing page"
+        },
+        {
           type: "film",
           src: "assets/films/devtayo-launch-film.mp4",
           poster: "assets/films/devtayo-launch-film-poster.webp",
@@ -115,20 +122,6 @@ var IMAGES = {
           ],
           alt: "DevTayo launch film: Ysa and Kiko wake up inside an unfinished video and tour the real DevTayo site, from signing in to Spotlight Day. Taglish dialogue with English subtitles.",
           caption: "Launch film · 2:54"
-        },
-        {
-          src: "assets/images/projects/devtayo/01-logo.webp",
-          w: 1600,
-          h: 666,
-          alt: "DevTayo logo: a rounded D-shaped route mark ending in a coral stop, beside the DevTayo wordmark, on deep navy.",
-          caption: "DevTayo"
-        },
-        {
-          src: "assets/images/projects/devtayo/02-landing.webp",
-          w: 1600,
-          h: 1000,
-          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every Bicol University campus listed below.",
-          caption: "Landing page"
         },
         {
           src: "assets/images/projects/devtayo/03-community-feed.webp",
@@ -171,6 +164,13 @@ var IMAGES = {
           h: 1000,
           alt: "Three phones showing DevTayo on mobile: the community feed, Find Teammates with a DevTayo ID card, and upcoming opportunities.",
           caption: "Mobile app"
+        },
+        {
+          src: "assets/images/projects/devtayo/01-logo.webp",
+          w: 1600,
+          h: 666,
+          alt: "DevTayo logo: a rounded D-shaped route mark ending in a coral stop, beside the DevTayo wordmark, on deep navy.",
+          caption: "DevTayo"
         }
       ]
     },
