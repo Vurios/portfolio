@@ -5,9 +5,9 @@ makes the channels): the project's mark, its name under it and one line in
 the set's pixel type, centred on the brand's own colour, the screen a
 little darker towards its edges in coarse dither, like the set's walls.
 DevTayo's is its mark, its line from the landing page and the address
-bar, as on its channel. Pieces of Home's is its title screen in 160 x 100
-pixels, as on its channel. The card already names the channel, so the
-cover does not.
+bar, as on its channel. Pieces of Home's is its title screen in 320 x 200
+pixels, finer than its channel so the title reads. The card already names
+the channel, so the cover does not.
 
     python -I tools/covers.py
 
@@ -77,11 +77,11 @@ BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 CELL = 10  # the size of a dither dot, in px
 
 
-def edges(card):
+def edges(card, cell=CELL):
     """The screen a little darker towards its edges, in two steps dithered
     in coarse dots, the way the set's own walls are shaded (a smooth
     gradient would band on these dark colours)."""
-    cols, rows = W // CELL, H // CELL
+    cols, rows = W // cell, H // cell
     mask = Image.new("L", (cols, rows))
     mp = mask.load()
     for y in range(rows):
@@ -228,27 +228,32 @@ def devtayo():
 
 
 def pieces_of_home():
-    """Pieces of Home's title screen in 160 x 100 pixels, like its channel:
-    the game's hints painted out (tools/tv-frames.py), and the view drawn
-    back so the title and the planet sit in the middle of the frame, the
-    sky carried on above and the haze to the sides. A palette of 40 colours
-    keeps the orange of OF."""
+    """Pieces of Home's title screen in pixels, 320 x 200 of them (a dot
+    is 5 px): fine enough that the title reads and the houses are houses,
+    coarse enough to be pixel art. The game's hints are painted out
+    (tools/tv-frames.py), and the view is drawn back a little so the title
+    and the planet sit in the middle: the sky carried on above and the haze
+    to the sides, from a blurred copy so the new sky has no streaks. A
+    palette of 64 colours keeps the orange of OF."""
     shot = _tv.title_screen()
-    left, top = 160, 200
+    soft = shot.filter(ImageFilter.GaussianBlur(40))
+    left, top = 80, 100  # keeps 16:10: 1760 x 1100
     wide = Image.new("RGB", (shot.width + 2 * left, shot.height + top))
-    wide.paste(shot, (left, top))
-    px, sp = wide.load(), shot.load()
+    wide.paste(soft.resize(wide.size, Image.BILINEAR))
+    px, sp = wide.load(), soft.load()
     for y in range(wide.height):
         for x in range(wide.width):
             sx, sy = x - left, y - top
             if not (0 <= sx < shot.width and sy >= 0):
                 px[x, y] = sp[min(shot.width - 1, max(0, sx)), max(0, sy)]
-    small = wide.resize((W // CELL, H // CELL), Image.BOX)
-    small = ImageEnhance.Contrast(small).enhance(1.06)
-    small = ImageEnhance.Color(small).enhance(1.12)
-    small = small.filter(ImageFilter.UnsharpMask(radius=1, percent=60, threshold=2))
-    small = small.quantize(colors=40, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
-    return edges(small.convert("RGB").resize((W, H), Image.NEAREST))
+    wide.paste(shot, (left, top))
+    cell = 5
+    small = wide.resize((W // cell, H // cell), Image.BOX)
+    small = ImageEnhance.Contrast(small).enhance(1.05)
+    small = ImageEnhance.Color(small).enhance(1.08)
+    small = small.filter(ImageFilter.UnsharpMask(radius=1, percent=50, threshold=2))
+    small = small.quantize(colors=64, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
+    return edges(small.convert("RGB").resize((W, H), Image.NEAREST), cell)
 
 
 COVERS = {"pieces-of-home": pieces_of_home, "devtayo": devtayo, "saro": saro, "argusph": argusph, "library-assistant": library}

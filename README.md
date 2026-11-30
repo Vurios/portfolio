@@ -92,7 +92,7 @@ The covers of DevTayo, SARO, ARGUSPH and the library system are
 `00-cover.webp`, made by `python -I tools/covers.py`: the project's Kim TV
 channel at full size, its mark, its name and one line in the set's pixel
 type, centred on the brand's colour. Pieces of Home's is its title screen
-in 160 x 100 pixels, the game's hints painted out and the view drawn back
+in 320 x 200 pixels, the game's hints painted out and the view drawn back
 so the title and the planet sit in the middle. The library's says Bicol University in
 full. A cover already says its name, so its entry carries `chip: false`: the
 caption still names it in the strip and the lightbox, but no chip sits on

@@ -1141,7 +1141,7 @@ a.ext:hover::after {
   min-width: 0;
   display: flex;
   align-items: center;
-  padding: 6px 10px;
+  padding: 0 calc(3 * var(--u));
   overflow: hidden;
   background: rgb(247 242 235 / 0.94);
   color: #16121c;
@@ -1149,6 +1149,10 @@ a.ext:hover::after {
 }
 .tv__line-in {
   white-space: nowrap;
+}
+/* a headline too long for the bar (js/pixel.js measures it) */
+.tv__line-in.is-long {
+  font-size: calc(4 * var(--u));
 }
 .tv__line-in.is-flipping {
   animation: flip 240ms steps(3, end);

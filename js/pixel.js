@@ -893,7 +893,19 @@
       var ls = CHANNELS[channel].lines;
       lineIndex = i % ls.length;
       lineEl.textContent = ls[lineIndex];
+      fitLine();
     }
+    // A headline too long for the bar drops to the smaller pixel size, so
+    // no letter is ever cut off at the edge of the screen
+    function fitLine() {
+      if (!lineEl) return;
+      var bar = lineEl.parentNode;
+      var cs = window.getComputedStyle(bar);
+      var room = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      lineEl.classList.remove("is-long");
+      if (room > 0 && lineEl.offsetWidth > room) lineEl.classList.add("is-long");
+    }
+    window.addEventListener("resize", fitLine);
     function guide(ch, user) {
       var c = CHANNELS[ch];
       var num = "ch 0" + (ch + 1);
