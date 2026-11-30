@@ -676,7 +676,10 @@
   }
 
   if (reduceMotion || !svg.animate) {
-    if (fig) fig.classList.add("is-still");
+    if (fig) {
+      fig.classList.add("is-still");
+      if (fig.clientWidth < 560) fig.classList.add("is-wide"); // swipe along it
+    }
     return;
   }
 
@@ -864,7 +867,7 @@
   function camera() {
     var narrow = fig.clientWidth < 560;
     if (narrow && !pan) {
-      fig.classList.add("is-panning");
+      fig.classList.add("is-wide");
       // the left edge of a 128-pixel window, over the loop
       var stops = [[0, 0], [2.4, 0], [5.0, 8], [6.2, 26], [8.6, 46], [10.0, 74], [13.6, 86], [15.0, 128], [22.6, 128], [23.6, 0], [LOOP, 0]];
       pan = track.animate(
@@ -877,7 +880,7 @@
       if (!inView) pan.pause();
       anims.push(pan);
     } else if (!narrow && pan) {
-      fig.classList.remove("is-panning");
+      fig.classList.remove("is-wide");
       pan.cancel();
       anims.splice(anims.indexOf(pan), 1);
       pan = null;

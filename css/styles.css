@@ -2806,7 +2806,7 @@ html:not(.js) .line-fig {
 }
 .line-fig__frame {
   position: relative;
-  padding: 1.5rem 1.5rem 0.25rem;
+  padding: 1.5rem 1.5rem 0.75rem;
   border: 1px solid rgb(var(--gray-200));
   border-radius: 16px;
   background: rgb(var(--surface));
@@ -2827,9 +2827,13 @@ html:not(.js) .line-fig {
 .line-fig__stage {
   position: relative;
 }
-/* phones: twice the size, panning with the idea (js/pixel.js) */
-.line-fig.is-panning .line-fig__track {
+/* phones: twice the size, panning with the idea (js/pixel.js); with
+   reduced motion it stays put and you swipe along it instead */
+.line-fig.is-wide .line-fig__track {
   width: 200%;
+}
+.line-fig.is-wide.is-still .line-fig__frame {
+  overflow-x: auto;
 }
 .line-fig__art {
   display: block;
@@ -2864,7 +2868,7 @@ html:not(.js) .line-fig {
   border-radius: 6px;
   background: none;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: rgb(var(--gray-500));
@@ -2912,16 +2916,8 @@ html:not(.js) .line-fig {
     margin-top: 2rem;
   }
   .line-fig__frame {
-    padding: 0.9rem 0.75rem 0;
+    padding: 0.9rem 0.75rem 0.6rem;
     border-radius: 12px;
-  }
-  .line-fig:not(.is-panning) .line-fig__stages button {
-    padding: 0.35rem 0.15rem;
-    font-size: 9px;
-    letter-spacing: 0.4px;
-  }
-  .line-fig:not(.is-panning) .line-fig__your {
-    display: none;
   }
 }
 
