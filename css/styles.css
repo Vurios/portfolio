@@ -2747,3 +2747,242 @@ html.js .fade-up {
   .organizations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .organization__role { min-height: 2.8em; }
 }
+
+/* --------------------------------------------------------------------------
+   Pixel art (js/pixel.js). Drawn in the page's own ink, so it follows the
+   theme: ink pixels, a grey for shading and dither, and paper that hides
+   whatever stands behind.
+   -------------------------------------------------------------------------- */
+.px-k {
+  fill: rgb(var(--ink));
+}
+.px-g {
+  fill: rgb(var(--gray-400));
+}
+.px-w {
+  fill: rgb(var(--surface));
+}
+.px-dots {
+  fill: url(#px-dots);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.px-zap {
+  fill: none;
+  stroke: rgb(var(--ink));
+  stroke-width: 0.75;
+}
+.px-word {
+  font-family: var(--font-display);
+  font-size: 3.6px;
+  letter-spacing: 0.25px;
+  fill: rgb(var(--surface));
+}
+.px-tw {
+  animation: px-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes px-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* fig. 1, under the hero: how a project travels */
+.line-fig {
+  grid-column: 1 / -1;
+  margin-top: 2rem;
+}
+@media (min-width: 640px) {
+  .line-fig {
+    margin-top: 0; /* the hero's grid gap already spaces it */
+  }
+}
+html:not(.js) .line-fig {
+  display: none;
+}
+.line-fig__frame {
+  position: relative;
+  padding: 1.5rem 1.5rem 0.25rem;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 16px;
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow-rest);
+  overflow: hidden;
+}
+.line-fig__sky {
+  position: absolute;
+  inset: 0 0 45% 0;
+  --dot-alpha: var(--ph-dot-alpha);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  pointer-events: none;
+}
+.line-fig__track {
+  position: relative;
+}
+.line-fig__stage {
+  position: relative;
+}
+/* phones: twice the size, panning with the idea (js/pixel.js) */
+.line-fig.is-panning .line-fig__track {
+  width: 200%;
+}
+.line-fig__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.line-fig__art path,
+.line-fig__art rect {
+  shape-rendering: crispEdges;
+}
+.line-fig__stages {
+  position: relative;
+  height: 2.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line-fig__stages li {
+  position: absolute;
+  top: 0.15rem;
+  left: var(--x);
+  transform: translateX(-50%);
+}
+.line-fig__stages li.is-first {
+  transform: none;
+}
+.line-fig__stages button {
+  position: relative;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgb(var(--gray-500));
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+/* a pixel over the stage the idea is passing through */
+.line-fig__stages button::before {
+  content: "";
+  position: absolute;
+  top: -0.1rem;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  background: rgb(var(--ink));
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.line-fig__stages button:hover,
+.line-fig__stages button.is-on {
+  color: rgb(var(--ink));
+}
+.line-fig__stages button:hover {
+  background: rgb(var(--gray-50));
+}
+.line-fig__stages button.is-on::before {
+  opacity: 1;
+}
+.line-fig__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  margin-top: 0.85rem;
+  padding: 0 0.25rem;
+}
+.line-fig__note {
+  font-size: 13px;
+  color: rgb(var(--gray-600));
+}
+@media (max-width: 639px) {
+  .line-fig {
+    margin-top: 2rem;
+  }
+  .line-fig__frame {
+    padding: 0.9rem 0.75rem 0;
+    border-radius: 12px;
+  }
+  .line-fig:not(.is-panning) .line-fig__stages button {
+    padding: 0.35rem 0.15rem;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+  .line-fig:not(.is-panning) .line-fig__your {
+    display: none;
+  }
+}
+
+/* the glyph before each section title; it hops once when the title arrives */
+.px-glyph {
+  display: inline-block;
+  margin-right: 0.6rem;
+  vertical-align: -2px;
+  overflow: visible;
+}
+.px-glyph .px-k {
+  fill: currentColor;
+}
+.section__head.is-visible .px-glyph {
+  animation: px-hop 560ms steps(4, end) 250ms 1 both;
+}
+@keyframes px-hop {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* "Send an email": the paper plane takes off and comes round again */
+.px-plane {
+  width: 20px;
+  height: 16px;
+}
+.px-plane .px-k {
+  fill: currentColor;
+}
+.contact .btn--primary {
+  overflow: hidden;
+}
+.contact .btn--primary:hover .px-plane,
+.contact .btn--primary:focus-visible .px-plane {
+  animation: px-fly 900ms steps(9, end) 1;
+}
+@keyframes px-fly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(16px, -16px);
+    opacity: 0;
+  }
+  41% {
+    transform: translate(-16px, 16px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}

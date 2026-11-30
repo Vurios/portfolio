@@ -503,7 +503,7 @@
       return "Newest first. Kim led a remote intern team.";
     },
     organizations: function () {
-      return "Kim leads DevTayo for BU students.";
+      return "Kim leads DevTayo for Bicol University students.";
     },
     projects: function () {
       var n = count("#projects .project");
@@ -611,6 +611,15 @@
     say(MESSAGES[msgIndex++ % MESSAGES.length]);
     nextChatter = now + 12000 + Math.random() * 8000;
   }
+
+  // fig. 1 under the hero (js/pixel.js) says when a bug gets out at TEST;
+  // he remarks on it once, if he is on screen and not busy
+  var sawBug = false;
+  document.addEventListener("pixelline:bug", function () {
+    if (sawBug || mode === "play" || mode === "nap" || bubbleUntil || !inView()) return;
+    sawBug = true;
+    say("A bug at TEST! Kim's QA side is on it.", 2800);
+  });
 
   /* --------------------------------------- sprite alpha (hit test) ---- */
   var sheet = null;

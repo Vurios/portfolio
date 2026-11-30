@@ -127,7 +127,7 @@ var IMAGES = {
           src: "assets/images/projects/devtayo/02-landing.webp",
           w: 1600,
           h: 1000,
-          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every BU campus listed below.",
+          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every Bicol University campus listed below.",
           caption: "Landing page"
         },
         {
