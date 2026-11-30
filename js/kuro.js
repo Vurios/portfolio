@@ -540,7 +540,7 @@
       return "This is Kim: BSIT at Bicol University Polangui.";
     },
     services: function () {
-      return "Pick a service and email Kim. I'll do the QA.";
+      return "Need one of these? Email Kim. I'll do the QA.";
     },
     education: function () {
       return "President's & Dean's Lister since 2023.";

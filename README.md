@@ -81,10 +81,12 @@ the moment, then the details.
 
 Every listed file becomes a slide at once and loads as it nears the screen.
 A file that fails to load leaves its slide on the initials plate, so a card
-can be listed before its screenshots exist. With two or more images, arrows
-and the `1 / n` tally appear; project cards also get a strip of thumbnails
-under the frame (films marked with a play key), and the smaller galleries get
-dots. A picture close to the frame's shape fills it; any other shows whole, on
+can be listed before its screenshots exist. With two or more images, the
+`1 / n` tally shows at all times and the arrows come up on hover; project
+cards also get a strip of thumbnails under the frame (films marked with a
+play key) that shares one row and, where it cannot fit, scrolls without a
+bar and fades at the edge that has more. The smaller galleries get dots.
+Cards that hold a gallery do not lift on hover. A picture close to the frame's shape fills it; any other shows whole, on
 bands of its own edge colours. Every frame opens the lightbox on click, with
 arrow keys, swipe and Esc.
 
@@ -147,10 +149,10 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 ## Design
 
-Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio by day, under a clear sky, for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
+Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio with every light on, white as a cyclorama, for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
 
-The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk: a pixel portrait made from Kim's photo that blinks now and then, in a studio with an ON AIR sign, a video wall with a blinking cursor and a trophy glinting on the shelf, while the lower third flips through who Kim is. Channels 02 to 06 are the projects, pixelated from their own pictures by [tools/tv-frames.py](tools/tv-frames.py). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
+The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk of a late-night show: a pixel portrait redrawn from Kim's photo in a fixed palette (cel-shaded skin, drawn eyes and smile, a rim of light), blinking now and then. Behind is the studio window with the city at night and a radio mast whose light blinks; on the desk, a monitor with code and a blinking cursor, and a small trophy that glints. The lower third flips through who Kim is. Channels 02 to 06 are the projects, made from their own pictures by [tools/tv-frames.py](tools/tv-frames.py) and centred in the picture above the lower third: Pieces of Home on its title screen, DevTayo as its mark, its line and its address bar. The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
 
 The NASA Space Apps win is on the page without being the headline: the About trophy card, the Pieces of Home awards and the Achievements section carry it, and the set itself shows no award.
 
-The earlier designs are kept on branches: `bryl-design` (monochrome) and the pixel mission-control version in the history before this one.
+The earlier designs are in the history: the monochrome first version and the pixel mission-control one before this.

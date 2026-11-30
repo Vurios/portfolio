@@ -555,6 +555,16 @@
         picks.push(b);
       });
       host.parentNode.insertBefore(chooser, host.nextSibling);
+      // Where the row is wider than its frame it scrolls without a bar, and
+      // fades at whichever edge has more
+      var fades = function () {
+        var max = chooser.scrollWidth - chooser.clientWidth;
+        chooser.classList.toggle("has-before", chooser.scrollLeft > 2);
+        chooser.classList.toggle("has-after", chooser.scrollLeft < max - 2);
+      };
+      chooser.addEventListener("scroll", fades, { passive: true });
+      window.addEventListener("resize", fades);
+      window.requestAnimationFrame(fades);
     } else {
       chooser = el("div", "carousel__dots", { role: "tablist", "aria-label": "Choose image" });
       for (var i = 0; i < count; i++) {
@@ -731,7 +741,7 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#110e16" : "#e2ecf8");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#110e16" : "#ffffff");
     var next = theme === "dark" ? "light" : "dark";
     for (var i = 0; i < toggles.length; i++) {
       toggles[i].setAttribute("aria-label", "Switch to " + next + " mode");

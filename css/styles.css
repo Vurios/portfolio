@@ -1,9 +1,9 @@
 /* ==========================================================================
    Adrian Kim P. De Guzman — portfolio
    Kim TV: a late-night broadcast in pixels. A plum-black studio for the dark
-   theme and the same studio by day, under a clear sky, for the light one. A red set
-   in the hero, ON AIR red for what you can do, teal for the screen's own
-   text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson
+   theme and the same studio with every light on, white as a cyclorama, for
+   the light one. A red set in the hero, ON AIR red for what you can do, teal
+   for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson
    Hyperlegible to read. Square pixel corners and hard shadows throughout.
    Tokens are raw RGB channels so alpha can be applied at point of use:
    rgb(var(--ink) / 0.5).
@@ -22,29 +22,30 @@
 :root {
   color-scheme: light;
 
-  /* Day: the same studio in daylight, under a clear sky */
-  --bg: 226 236 248;
+  /* Day: the studio with every light on, white as a cyclorama. The greys
+     lean the same plum way as the night's, so ink, red and teal agree */
+  --bg: 255 255 255;
   --surface: 255 255 255;
-  --surface-top: 247 250 254;
-  --ink: 16 20 33;
-  --gray-50: 244 248 253;
-  --gray-100: 234 241 250; /* chips, wells */
-  --gray-200: 208 221 238; /* hairlines */
-  --gray-300: 170 189 214; /* card and key edges */
-  --gray-400: 78 92 116; /* dates and labels: 5.9:1 on the cards */
-  --gray-500: 62 74 96; /* muted text */
-  --gray-600: 42 50 68; /* body text */
-  --gray-700: 32 38 54;
-  --gray-800: 25 30 44;
-  --gray-900: 20 24 36;
+  --surface-top: 250 249 251;
+  --ink: 21 18 27;
+  --gray-50: 248 247 250;
+  --gray-100: 241 239 244; /* chips, wells */
+  --gray-200: 228 225 233; /* hairlines */
+  --gray-300: 198 193 207; /* card and key edges */
+  --gray-400: 98 92 110; /* dates and labels: 6.4:1 on white */
+  --gray-500: 82 77 93; /* muted text */
+  --gray-600: 56 52 65; /* body text */
+  --gray-700: 42 38 50;
+  --gray-800: 32 29 39;
+  --gray-900: 26 23 32;
   --accent: 212 56 36; /* on air */
   --accent-deep: 150 36 22;
   --accent-ink: 255 255 255;
   --teal: 10 128 112;
   --yellow: 255 205 64;
   --live: 212 56 36;
-  --edge: 42 50 68; /* frame outlines */
-  --drop: 168 188 216; /* hard shadows */
+  --edge: 42 38 50; /* frame outlines */
+  --drop: 214 209 222; /* hard shadows */
   --px-fill: 255 255 255;
   --name-shadow: 212 56 36;
 
@@ -1465,8 +1466,7 @@ a.ext:hover::after {
   text-decoration: none;
   transition: border-color 200ms ease, transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
 }
-.service:hover,
-.service:focus-visible {
+.service:hover {
   border-color: rgb(var(--accent));
   box-shadow: 0 3px 0 rgb(var(--accent-deep));
   transform: translateY(-2px);
@@ -1491,6 +1491,8 @@ a.ext:hover::after {
   animation: hop 520ms steps(4, end);
 }
 .service__title {
+  margin: 0;
+  font-weight: 400;
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.1;
@@ -1510,19 +1512,6 @@ a.ext:hover::after {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgb(var(--accent));
-}
-.service__go {
-  position: absolute;
-  top: 1.05rem;
-  right: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: rgb(var(--gray-400));
-  transition: color 200ms ease, transform 200ms var(--ease-out);
-}
-.service:hover .service__go {
-  color: rgb(var(--accent));
-  transform: translate(2px, -2px);
 }
 .services__foot {
   display: flex;
@@ -1963,14 +1952,6 @@ a.ext:hover::after {
   display: flex;
   justify-content: flex-end;
   gap: 0.3rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 200ms ease;
-}
-.carousel:hover .carousel__dots,
-.carousel:has(:focus-visible) .carousel__dots {
-  opacity: 1;
-  pointer-events: auto;
 }
 .carousel__dot {
   width: 1.4rem;
@@ -1994,9 +1975,7 @@ a.ext:hover::after {
 }
 /* No hover to give: show the controls permanently. Swipe still works. */
 @media (hover: none) {
-  .carousel__btn,
-  .carousel__dots,
-  .carousel__count {
+  .carousel__btn {
     opacity: 1;
     pointer-events: auto;
   }
@@ -2096,12 +2075,6 @@ a.ext:hover::after {
   line-height: 1.5;
   letter-spacing: 0.08em;
   color: rgb(var(--accent));
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.carousel:hover .carousel__count,
-.carousel:has(:focus-visible) .carousel__count {
-  opacity: 1;
 }
 .carousel__zoom:focus-visible,
 .thumb--zoomable:focus-visible {
@@ -2542,15 +2515,6 @@ body.is-lightboxed {
     line-height: 1.58;
   }
 }
-@container projects (min-width: 840px) and (max-width: 979.98px) {
-  .project .carousel__strip {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-  .project .carousel__thumb {
-    width: calc((100% - 3 * 0.45rem) / 4);
-  }
-}
 @container projects (min-width: 980px) {
   .project {
     grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
@@ -2560,22 +2524,44 @@ body.is-lightboxed {
   }
 }
 
-/* The strip of thumbnails under a project's picture */
+/* The strip of thumbnails under a project's picture: every picture at a
+   glance. The thumbnails share the row, shrinking to fit it; where they
+   cannot (phones), the row scrolls with no bar and fades at the edge that
+   has more. */
+.project .carousel:has(+ .carousel__strip) {
+  border-bottom: 2px solid rgb(var(--gray-200));
+}
 .carousel__strip {
   position: relative;
   display: flex;
-  gap: 0.45rem;
-  padding: 0.55rem;
+  gap: 0.4rem;
+  padding: 0.5rem 0.5rem 0.6rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  border-top: 2px solid rgb(var(--gray-200));
+  scroll-padding-inline: 0.5rem; /* snap to the padding, not past it */
+  scrollbar-width: none;
+}
+.carousel__strip::-webkit-scrollbar {
+  display: none;
+}
+.carousel__strip.has-after {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}
+.carousel__strip.has-before {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+  mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+}
+.carousel__strip.has-before.has-after {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
 }
 .carousel__thumb {
   position: relative;
-  flex: 0 0 auto;
-  width: 5.5rem;
+  flex: 1 1 0;
+  min-width: 3.5rem;
+  max-width: 6.5rem;
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
@@ -2583,8 +2569,8 @@ body.is-lightboxed {
   background: rgb(var(--gray-100));
   scroll-snap-align: start;
   cursor: pointer;
-  opacity: 0.78;
-  transition: opacity 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+  opacity: 0.7;
+  transition: opacity 200ms ease, border-color 200ms ease;
 }
 .carousel__thumb img {
   display: block;
@@ -2595,7 +2581,7 @@ body.is-lightboxed {
 }
 .carousel__thumb:hover {
   opacity: 1;
-  transform: translateY(-2px);
+  border-color: rgb(var(--gray-400));
 }
 .carousel__thumb[aria-current="true"] {
   opacity: 1;
@@ -2609,20 +2595,15 @@ body.is-lightboxed {
 /* a film's thumbnail carries a small play key */
 .carousel__thumb .icon {
   position: absolute;
-  left: 4px;
-  bottom: 4px;
-  width: 16px;
-  height: 16px;
+  left: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
   padding: 3px;
   background: rgb(var(--accent));
   color: rgb(var(--accent-ink));
   fill: currentColor;
   stroke: none;
-}
-@media (min-width: 1200px) {
-  .carousel__thumb {
-    width: 6.25rem;
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -3294,8 +3275,7 @@ html.kuro-held * {
 .service__title {
   font-size: 30px;
 }
-.service:hover,
-.service:focus-visible {
+.service:hover {
   border-color: rgb(var(--accent));
   box-shadow: 4px 4px 0 rgb(var(--accent));
   transform: translate(-2px, -2px);
@@ -3308,6 +3288,16 @@ html.kuro-held * {
 }
 .card:hover {
   transform: translate(-2px, -2px);
+}
+/* Cards that hold a gallery stay where they are under the pointer: they are
+   used, not just pointed at, and a lift would shift the controls */
+.card.project:hover,
+.card.achievement:hover {
+  transform: none;
+  box-shadow: var(--shadow-rest);
+}
+.card.project:target:hover {
+  box-shadow: 6px 6px 0 rgb(var(--accent));
 }
 .contact__tv svg {
   width: 128px;

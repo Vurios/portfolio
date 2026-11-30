@@ -2,12 +2,13 @@
    Pixel art, drawn in the browser.
 
    - Kim TV, the set in the hero. Its screen is a 96 x 72 canvas. Channel 01
-     is Kim at the anchor desk of the Kim TV set (ON AIR sign, a video wall
-     with code on it, a small trophy on a shelf), blinking now and then,
-     with headlines flipping in the lower third. Channels 02 to 06 are his
-     projects, as title cards cut from their own pictures. tools/tv-frames.py
-     makes all the frames; the page adds the cursor on the video wall and
-     the trophy's glint. Changing channel brings a burst of static; the power
+     is Kim at the anchor desk of a late-night show: the city at night in
+     the studio window, the ON AIR sign, a monitor with code on it and a
+     small trophy on the desk. Kim blinks now and then, and headlines flip
+     in the lower third. Channels 02 to 06 are Kim's projects, as title
+     cards cut from their own pictures. tools/tv-frames.py makes all the
+     frames; the page adds the cursor on the monitor, the blinking light on
+     the radio mast and the trophy's glint. Changing channel brings a burst of static; the power
      key folds the picture into a line, then a dot. The light of the screen
      spills onto the page in the colour of what is on. The set surfs by
      itself until you pick up the remote, stops while it is off screen, and
@@ -665,7 +666,7 @@
         go: "meet Kim",
         tag: "live",
         lines: ["Open for work", "Full-stack developer", "Web · Mobile · QA", "BSIT, Bicol University", "From database to UI"],
-        label: "Kim at the Kim TV anchor desk, in pixels"
+        label: "Kim at the Kim TV anchor desk, the city at night behind, in pixels"
       },
       {
         id: "pieces-of-home",
@@ -758,11 +759,15 @@
 
     /* ------------------------------------------- painting the glass */
     var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    // Channel 01 is a finished frame (tools/tv-frames.py); the page adds the
-    // cursor after the code on the video wall, and now and then a glint on
-    // the little trophy on the shelf
-    var CURSOR = [30, 27, 2, 3];
+    // Channel 01 is a finished frame (tools/tv-frames.py, which keeps the
+    // same numbers); the page adds the cursor after the code on the monitor,
+    // the light on the radio mast going on and off, and now and then a glint
+    // on the trophy
+    var CURSOR = [20, 42, 2, 5];
+    var MAST = [87, 13];
+    var GLINT = [82, 43];
     var cursorOn = true;
+    var mastOn = true;
     var glint = false;
     function paint(ch, blink) {
       ctx.imageSmoothingEnabled = false;
@@ -777,10 +782,14 @@
           ctx.fillStyle = "#5cdbc4";
           ctx.fillRect(CURSOR[0], CURSOR[1], CURSOR[2], CURSOR[3]);
         }
+        if (!mastOn) {
+          ctx.fillStyle = "#121637";
+          ctx.fillRect(MAST[0], MAST[1], 1, 1);
+        }
         if (glint) {
           ctx.fillStyle = "#fffbe6";
-          ctx.fillRect(86, 30, 1, 3);
-          ctx.fillRect(85, 31, 3, 1);
+          ctx.fillRect(GLINT[0], GLINT[1] - 1, 1, 3);
+          ctx.fillRect(GLINT[0] - 1, GLINT[1], 3, 1);
         }
       } else {
         var g = frames[CHANNELS[ch].id];
@@ -996,7 +1005,8 @@
         blinkLater();
       }, 2400 + Math.random() * 3800);
     }
-    // The cursor on the video wall blinks; every so often the trophy glints
+    // The cursor on the monitor blinks, the mast's light goes on and off,
+    // and every so often the trophy glints
     var tickTimer = 0;
     var ticks = 0;
     var blinkNow = false;
@@ -1007,6 +1017,7 @@
         if (paused || !visible || !power || busy || channel !== 0) return;
         ticks++;
         cursorOn = !cursorOn;
+        mastOn = ticks % 4 < 2;
         glint = ticks % 14 === 0;
         paint(0, blinkNow);
       }, 530);
