@@ -45,11 +45,13 @@
   --yellow: 255 205 64;
   --live: 212 56 36;
   --edge: 42 38 50; /* frame outlines */
-  --drop: 214 209 222; /* hard shadows */
+  --drop: 21 18 27; /* hard shadows: ink, as the studio lights throw them */
   --px-fill: 255 255 255;
   --name-shadow: 212 56 36;
 
-  --texture: none;
+  /* the cyclorama's floor: square pixel dots, two to every 8px tile, in a
+     plum just off white; the day's twin of the night's scanlines */
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23dedae4' d='M0 0h2v2H0zM4 4h2v2H4z'/%3E%3C/svg%3E");
   --shadow-rest: 4px 4px 0 rgb(var(--drop));
   --shadow-hover: 6px 6px 0 rgb(var(--drop));
   --bars: linear-gradient(90deg, #c9c3d1 0 14.29%, #ffd452 0 28.57%, #5cdbc4 0 42.86%, #6cc66a 0 57.14%, #d95bb3 0 71.43%, #ff644f 0 85.71%, #4f6fd6 0);
@@ -3647,6 +3649,57 @@ html.is-revealing *::after {
   }
   to {
     clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Day: studio lights. The same studio with every light on: the floor's
+   pixel dots under everything, white panels with ink outlines and ink hard
+   shadows, frame tabs in yellow like gaffer tape, and the rail a tinted
+   control panel under a strip of the set's colour bars. The night keeps its
+   own look; none of this reaches it.
+   -------------------------------------------------------------------------- */
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .organization,
+:root[data-theme="light"] .highlight:not(.highlight--trophy),
+:root[data-theme="light"] .thumb--cert {
+  border-color: rgb(var(--edge));
+}
+:root[data-theme="light"] .card:has(:focus-visible),
+:root[data-theme="light"] .thumb--cert:hover {
+  border-color: rgb(var(--accent));
+}
+:root[data-theme="light"] .frame__label {
+  background: rgb(var(--yellow));
+  color: rgb(var(--ink));
+  box-shadow: 0 0 0 2px rgb(var(--edge));
+}
+:root[data-theme="light"] .topbar {
+  background: rgb(var(--gray-100) / 0.97);
+  border-bottom-color: rgb(var(--edge));
+}
+:root[data-theme="light"] .topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--bars);
+}
+@media (min-width: 1024px) {
+  :root[data-theme="light"] .sidebar {
+    padding-top: calc(1.75rem + 6px);
+    border-right-color: rgb(var(--edge));
+    background: rgb(var(--gray-100));
+  }
+  :root[data-theme="light"] .sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--bars);
+  }
+  :root[data-theme="light"] .sidebar__group {
+    border-bottom-color: rgb(var(--gray-300));
   }
 }
 
