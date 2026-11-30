@@ -110,29 +110,19 @@ class Line:
 
 
 class Address:
-    """DevTayo's address bar in pixels: a globe and the address, underlined
-    as on the page, on a light rounded bar."""
+    """A site's address bar in pixels, as on its channel
+    (tools/tv-frames.py address_bar), every pixel `unit` px square."""
 
-    def __init__(self, url, unit=8):
+    def __init__(self, url, unit=10):
         self.url, self.unit = url, unit
-        self.cols = text_width(url) + 16
-        self.width, self.height = self.cols * unit, 9 * unit
+        cols, rows = _tv.address_bar(lambda *a: None, url)
+        self.width, self.height = cols * unit, rows * unit
 
-    def draw(self, card, draw, y):
+    def draw(self, card, draw, y, x=None):
         u = self.unit
-        x = (W - self.width) // 2
-
-        def box(cx, cy, cw, ch, colour):
-            draw.rectangle([x + cx * u, y + cy * u, x + (cx + cw) * u - 1, y + (cy + ch) * u - 1], fill=colour)
-
-        box(1, 0, self.cols - 2, 9, "#f4f2ee")  # the bar, its corners rounded
-        box(0, 1, self.cols, 7, "#f4f2ee")
-        for j, row in enumerate([".###.", "#.#.#", "#####", "#.#.#", ".###."]):  # the globe
-            for i, dot in enumerate(row):
-                if dot == "#":
-                    box(3 + i, 2 + j, 1, 1, "#7b8096")
-        pixel_text(draw, x + 11 * u, y + 2 * u, self.url, "#1d2033", u)
-        box(11, 8, text_width(self.url), 1, "#e48f86")
+        x = (W - self.width) // 2 if x is None else x
+        _tv.address_bar(lambda cx, cy, cw, ch, colour: draw.rectangle(
+            [x + cx * u, y + cy * u, x + (cx + cw) * u - 1, y + (cy + ch) * u - 1], fill=colour), self.url)
 
 
 def crop(path, box):
@@ -224,7 +214,7 @@ def devtayo():
     line.paste(one, (0, 0))
     line.paste(two, (676 - 509, one.height - 6))
     line = fit(line, h=318)
-    return screen(bg, [logo, line, Address("DEVTAYO.PAGES.DEV")], [64, 72])
+    return screen(bg, [logo, line, Address("DEVTAYO.PAGES.DEV", unit=12)], [64, 72])
 
 
 def pieces_of_home():
@@ -253,7 +243,10 @@ def pieces_of_home():
     small = ImageEnhance.Color(small).enhance(1.08)
     small = small.filter(ImageFilter.UnsharpMask(radius=1, percent=50, threshold=2))
     small = small.quantize(colors=64, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
-    return edges(small.convert("RGB").resize((W, H), Image.NEAREST), cell)
+    card = edges(small.convert("RGB").resize((W, H), Image.NEAREST), cell)
+    bar = Address("PIECESOFHOME.PAGES.DEV")  # where the game is played, as DevTayo's cover has its own
+    bar.draw(card, ImageDraw.Draw(card), H - bar.height - 50)
+    return card
 
 
 COVERS = {"pieces-of-home": pieces_of_home, "devtayo": devtayo, "saro": saro, "argusph": argusph, "library-assistant": library}

@@ -131,6 +131,8 @@ FONT = {
     "L": ["#..", "#..", "#..", "#..", "###"],
     # for Bicol University, on the library's channel
     "U": ["#.#", "#.#", "#.#", "#.#", "###"],
+    # for Pieces of Home's address, on its cover (tools/covers.py)
+    "F": ["###", "#..", "##.", "#..", "#.."],
 }
 
 
@@ -462,30 +464,57 @@ def title_screen():
     return _TITLE[0].copy()
 
 
+GLOBE = [".###.", "#.#.#", "#####", "#.#.#", ".###."]
+ARROW = ["..###", "...##", "..#.#", ".#...", "#...."]  # opens elsewhere
+
+
+def address_bar(rect, url):
+    """A site's address as a pixel address bar that reads as a link: a
+    globe, the address in dark pixel type, underlined in coral, and the
+    arrow of a link that opens elsewhere, on a white rounded bar with a hard
+    shadow. rect(x, y, w, h, colour) fills in pixels from the bar's top
+    left. Gives the bar's size, its shadow included."""
+    tw = sum(len(FONT[ch][0]) + 1 for ch in url) - 1
+    w, h = tw + 22, 10
+    for d, colour in ((1, "#0b0d18"), (0, "#fbf9f5")):  # the shadow, then the bar
+        rect(d + 1, d, w - 2, h, colour)
+        rect(d, d + 1, w, h - 2, colour)
+
+    def dots(x0, y0, rows, colour):
+        for j, row in enumerate(rows):
+            for i, dot in enumerate(row):
+                if dot == "#":
+                    rect(x0 + i, y0 + j, 1, 1, colour)
+
+    dots(3, 2, GLOBE, "#5d6380")
+    x = 11
+    for ch in url:
+        dots(x, 2, FONT[ch], "#141826")
+        x += len(FONT[ch][0]) + 1
+    rect(11, 8, tw, 1, "#e5604f")  # underlined, as links are
+    dots(11 + tw + 3, 2, ARROW, "#e5604f")
+    return w + 1, h + 1
+
+
 def devtayo():
     """DevTayo's mark and its line, Tara, build tayo., from the launch film's
-    poster, over the address bar of its landing page, redrawn in pixels."""
+    poster, over its address bar, redrawn in pixels."""
     im = Image.open(FILMS / "devtayo-launch-film-poster.webp").convert("RGB")
     bg = im.getpixel((4, 4))
     head = im.crop((338, 90, 927, 326))
     k = min(84 / head.width, 31 / head.height)
     head = head.resize((round(head.width * k), round(head.height * k)), Image.LANCZOS)
     url = "DEVTAYO.PAGES.DEV"
-    text_w = sum(len(FONT[ch][0]) + 1 for ch in url) - 1
-    pill_w, pill_h = text_w + 16, 9
-    gap = 5
-    top = (VISIBLE - (head.height + gap + pill_h)) // 2
+    bar_w, bar_h = address_bar(lambda *a: None, url)
+    gap = 4
+    top = (VISIBLE - (head.height + gap + bar_h)) // 2
     card = Image.new("RGB", (W, H), bg)
     card.paste(head, ((W - head.width) // 2, top))
     c = Canvas(W, H, "#000000")
     c.im = card.convert("RGBA")
     c.px = c.im.load()
-    px0, py0 = (W - pill_w) // 2, top + head.height + gap
-    c.rect(px0 + 1, py0, pill_w - 2, pill_h, "#f4f2ee")  # the bar, its corners rounded
-    c.rect(px0, py0 + 1, pill_w, pill_h - 2, "#f4f2ee")
-    c.sprite(px0 + 3, py0 + 2, [".###.", "#.#.#", "#####", "#.#.#", ".###."], {"#": "#7b8096"})  # the globe
-    c.text(px0 + 11, py0 + 2, url, "#1d2033")
-    c.rect(px0 + 11, py0 + 8, text_w, 1, "#e48f86")  # underlined, as on the page
+    x0, y0 = (W - bar_w) // 2, top + head.height + gap
+    address_bar(lambda x, y, w, h, colour: c.rect(x0 + x, y0 + y, w, h, colour), url)
     return c.im.convert("RGB")
 
 

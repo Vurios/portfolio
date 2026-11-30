@@ -93,7 +93,12 @@ The covers of DevTayo, SARO, ARGUSPH and the library system are
 channel at full size, its mark, its name and one line in the set's pixel
 type, centred on the brand's colour. Pieces of Home's is its title screen
 in 320 x 200 pixels, the game's hints painted out and the view drawn back
-so the title and the planet sit in the middle. The library's says Bicol University in
+so the title and the planet sit in the middle. The two that are live carry
+their address in a pixel link bar (a globe, the address underlined in coral,
+an arrow that says it opens elsewhere, a hard shadow): DEVTAYO.PAGES.DEV on
+DevTayo's and PIECESOFHOME.PAGES.DEV on Pieces of Home's. The bar is drawn by
+`address_bar` in `tools/tv-frames.py`, so the cover and Kim TV's channel 03
+share it. The library's says Bicol University in
 full. A cover already says its name, so its entry carries `chip: false`: the
 caption still names it in the strip and the lightbox, but no chip sits on
 it. The `01-logo.webp` files they are made from stay in the folders for the
@@ -109,7 +114,9 @@ play key) that shares one row and, where it cannot fit, scrolls without a
 bar and fades at the edge that has more. The smaller galleries get dots.
 Cards that hold a gallery do not lift on hover. A picture close to the frame's shape fills it; any other shows whole, on
 bands of its own edge colours. Every frame opens the lightbox on click, with
-arrow keys, swipe and Esc.
+arrow keys, swipe and Esc. Films are slides in the lightbox too, with their
+own controls and full-screen button; the arrow keys leave a focused film to
+seek, and closing or moving on stops it.
 
 | Card | Config key | Folder |
 |---|---|---|
@@ -122,11 +129,13 @@ arrow keys, swipe and Esc.
 | Ibalong Hackathon 2026 | `achievements["ibalong-2026"]` | `assets/images/achievements/ibalong-2026/` |
 | AI4AI Fair 2026 | `achievements["ai4ai-2026"]` | `assets/images/achievements/ai4ai-2026/` |
 
-**Films** are the first slide of their project's carousel: an entry with
+**Films** come right after the cover in their project's carousel: an entry with
 `type: "film"` in `js/images.js` (src, poster, duration, optional subtitle
 tracks). The poster shows until play; the play key always sits in the poster's
 bottom-left corner, and the project's "watch the trailer" / "watch the launch
-film" button plays it in place. One film plays at a time.
+film" button plays it in place. One film plays at a time. DevTayo's card
+also has a "visit the site" button to devtayo.pages.dev, next to the launch
+film, as Pieces of Home has "play the game".
 
 **Award certificates** (first three rows of the Certificates section) are single
 images referenced directly in `index.html`:

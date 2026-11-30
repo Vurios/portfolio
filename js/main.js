@@ -54,7 +54,7 @@
     var node = el("div", "lightbox", {
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": "Image viewer",
+      "aria-label": "Picture and film viewer",
       hidden: "hidden"
     });
     var backdrop = el("div", "lightbox__backdrop");
@@ -75,7 +75,7 @@
     var rail = el("div", "lightbox__thumbs", { role: "tablist", "aria-label": "Choose image" });
     stage.appendChild(rail);
 
-    var close = el("button", "lightbox__close", { type: "button", "aria-label": "Close image viewer" });
+    var close = el("button", "lightbox__close", { type: "button", "aria-label": "Close the viewer" });
     close.appendChild(iconSvg("i-close"));
     var prev = el("button", "lightbox__btn lightbox__btn--prev", { type: "button", "aria-label": "Previous image" });
     prev.appendChild(iconSvg("i-arrow-left"));
@@ -91,6 +91,18 @@
 
     var state = { items: [], index: 0, opener: null, title: "", onClose: null };
     var thumbEls = [];
+    var film = null; // the film on show, if the current item is one
+
+    // A film plays in the viewer as on its card: its poster until play,
+    // its own controls and captions. It goes when the viewer moves on.
+    function dropFilm() {
+      if (!film) return;
+      film.pause();
+      film.removeAttribute("src");
+      film.load();
+      film.remove();
+      film = null;
+    }
 
     function buildThumbs() {
       rail.textContent = "";
@@ -100,13 +112,19 @@
       rail.hidden = !wanted;
       if (!wanted) return;
       state.items.forEach(function (it, i) {
+        var isFilm = it.type === "film";
         var b = el("button", "lightbox__thumb", {
           type: "button",
           role: "tab",
-          "aria-label": "Image " + (i + 1) + " of " + state.items.length
+          "aria-label": (isFilm ? "Film " : "Picture ") + (i + 1) + " of " + state.items.length
         });
-        var t = el("img", null, { src: it.src, alt: "", loading: "lazy", decoding: "async" });
+        var t = el("img", null, { src: isFilm ? thumbOf(it.poster) : it.src, alt: "", loading: "lazy", decoding: "async" });
+        if (isFilm)
+          t.addEventListener("error", function () {
+            if (t.getAttribute("src") !== it.poster) t.setAttribute("src", it.poster);
+          });
         b.appendChild(t);
+        if (isFilm) b.appendChild(iconSvg("i-play"));
         b.addEventListener("click", function () {
           show(i);
         });
@@ -117,6 +135,7 @@
 
     function focusables() {
       return [close, prev, next]
+        .concat(film ? [film] : [])
         .concat(thumbEls)
         .filter(function (b) {
           return !b.hidden && b.offsetParent !== null;
@@ -127,14 +146,29 @@
       var total = state.items.length;
       state.index = ((n % total) + total) % total;
       var it = state.items[state.index];
-      img.setAttribute("src", it.src);
-      img.setAttribute("alt", it.alt);
-      if (it.w && it.h) {
-        img.setAttribute("width", it.w);
-        img.setAttribute("height", it.h);
+      dropFilm();
+      if (it.type === "film") {
+        img.hidden = true;
+        img.removeAttribute("src");
+        film = makeVideo(it);
+        film.className = "lightbox__img lightbox__film";
+        film.setAttribute("preload", "metadata");
+        if (it.w && it.h) {
+          film.setAttribute("width", it.w);
+          film.setAttribute("height", it.h);
+        }
+        fig.insertBefore(film, cap);
       } else {
-        img.removeAttribute("width");
-        img.removeAttribute("height");
+        img.hidden = false;
+        img.setAttribute("src", it.src);
+        img.setAttribute("alt", it.alt);
+        if (it.w && it.h) {
+          img.setAttribute("width", it.w);
+          img.setAttribute("height", it.h);
+        } else {
+          img.removeAttribute("width");
+          img.removeAttribute("height");
+        }
       }
       title.textContent = state.title || "";
       text.textContent = it.caption || "";
@@ -178,6 +212,7 @@
       if (document.body.style.paddingRight) {
         document.body.style.paddingRight = "";
       }
+      dropFilm();
       img.removeAttribute("src");
       // Hand the card the slide the visitor ended on, so the two agree.
       if (state.onClose) state.onClose(state.index);
@@ -205,6 +240,8 @@
     });
     document.addEventListener("keydown", function (e) {
       if (node.hidden) return;
+      // on a focused film the arrow keys seek, as its controls expect
+      if (film && e.target === film && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
       if (e.key === "Escape") {
         e.preventDefault();
         shut();
@@ -458,15 +495,13 @@
       }
     }
 
-    // The viewer shows pictures only; films play where they are.
-    var pics = loaded.filter(function (it) {
-      return it.type !== "film";
-    });
+    // The viewer shows every slide, the films too.
+    var pics = loaded;
     var index = 0;
     var goTo = null; // set below when there is more than one slide
     var zoom = el("button", "carousel__zoom", {
       type: "button",
-      "aria-label": "Enlarge " + title + (pics.length > 1 ? ", " + pics.length + " images" : "")
+      "aria-label": "Enlarge " + title + (pics.length > 1 ? ", " + pics.length + " slides" : "")
     });
     host.appendChild(zoom);
     function syncSlide(n) {

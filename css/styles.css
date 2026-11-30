@@ -2198,8 +2198,14 @@ a.ext:hover::after {
   overflow-x: auto;
   scrollbar-width: thin;
 }
+.lightbox__img[hidden],
 .lightbox__thumbs[hidden] {
   display: none;
+}
+.lightbox__film {
+  background: #000;
+  -webkit-user-select: auto;
+  user-select: auto;
 }
 .lightbox__thumb {
   flex: none;
@@ -2211,10 +2217,26 @@ a.ext:hover::after {
   opacity: 0.55;
   transition: opacity 200ms ease, border-color 200ms ease;
 }
+.lightbox__thumb {
+  position: relative;
+}
 .lightbox__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* a film's thumbnail carries the play key, as in the card's strip */
+.lightbox__thumb .icon {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  padding: 2px;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
+  fill: currentColor;
+  stroke: none;
 }
 .lightbox__thumb:hover,
 .lightbox__thumb:focus-visible {
