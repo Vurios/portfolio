@@ -36,11 +36,12 @@ var IMAGES = {
       title: "Pieces of Home",
       images: [
         {
-          src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
+          src: "assets/images/projects/pieces-of-home/00-cover.webp",
           w: 1600,
           h: 1000,
-          alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
-          caption: "Title screen"
+          alt: "Pieces of Home's title screen in pixels: the title, its O a light bulb, centred over the tiny planet with the house and Dad's workshop at dusk.",
+          caption: "Pieces of Home",
+          chip: false
         },
         {
           type: "film",
@@ -51,6 +52,13 @@ var IMAGES = {
           duration: "0:57",
           alt: "Pieces of Home trailer: real gameplay from the prototype, from the rocket ride to the landing sites, scored with music written in code. No voice-over.",
           caption: "Trailer · 0:57"
+        },
+        {
+          src: "assets/images/projects/pieces-of-home/01-title-screen.webp",
+          w: 1600,
+          h: 1000,
+          alt: "Pieces of Home title screen: the lettered logo floating above a tiny planet with a house and Dad's workshop at dusk, and a “Pull the chain” tag to begin.",
+          caption: "Title screen"
         },
         {
           src: "assets/images/projects/pieces-of-home/02-dads-workbench.webp",

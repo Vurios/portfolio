@@ -1,7 +1,10 @@
 /* Adrian Kim P. De Guzman — portfolio
    Pixel art, drawn in the browser.
 
-   - Kim TV, the set in the hero. Its screen is a 96 x 72 canvas. Channel 01
+   - Kim TV, the set in the hero. Its screen is 96 x 72 pixels, on a canvas
+     of twice that, 192 x 144: every drawing here works in screen pixels,
+     and channel 01 alone carries all the canvas's dots, so Kim's face is
+     drawn finely enough to look like Kim. Channel 01
      is Kim at the anchor desk of a late-night show: the city at night in
      the studio window, the ON AIR sign, a monitor with code on it and a
      small trophy on the desk. Kim blinks now and then, and headlines flip
@@ -560,6 +563,10 @@
     var powerBtn = tv.querySelector("[data-tv-power]");
     if (!set || !screen || !canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d");
+    // the canvas has two dots a screen pixel; everything below draws in
+    // screen pixels (96 x 72) except channel 01's frames, which have a dot each
+    var DOTS = 2;
+    ctx.setTransform(DOTS, 0, 0, DOTS, 0, 0);
 
     /* ------------------------------------------------------ the set */
     var W = 132, H = 126;
@@ -773,7 +780,7 @@
       ctx.imageSmoothingEnabled = false;
       if (ch === 0) {
         var f = frames[blink ? "kim-blink" : "kim"] || frames.kim;
-        if (f) ctx.drawImage(f, 0, 0);
+        if (f) ctx.drawImage(f, 0, 0, 96, 72);
         else {
           ctx.fillStyle = "#111a35";
           ctx.fillRect(0, 0, 96, 72);
@@ -793,7 +800,7 @@
         }
       } else {
         var g = frames[CHANNELS[ch].id];
-        if (g) ctx.drawImage(g, 0, 0);
+        if (g) ctx.drawImage(g, 0, 0, 96, 72);
         else {
           ctx.fillStyle = "#05040a";
           ctx.fillRect(0, 0, 96, 72);
@@ -801,17 +808,22 @@
       }
     }
     function noise() {
-      var img = ctx.createImageData(96, 72);
+      // static in screen pixels: each grain fills its DOTS x DOTS dots
+      var cw = 96 * DOTS;
+      var img = ctx.createImageData(cw, 72 * DOTS);
       var roll = Math.floor(Math.random() * 72);
       for (var y = 0; y < 72; y++) {
         var band = Math.abs(y - roll) < 3 ? 70 : 0;
         for (var x = 0; x < 96; x++) {
           var v = Math.min(255, Math.floor(Math.random() * 200) + band);
-          var o = (y * 96 + x) * 4;
-          img.data[o] = v;
-          img.data[o + 1] = v;
-          img.data[o + 2] = Math.min(255, v + 12);
-          img.data[o + 3] = 255;
+          for (var dy = 0; dy < DOTS; dy++)
+            for (var dx = 0; dx < DOTS; dx++) {
+              var o = ((y * DOTS + dy) * cw + x * DOTS + dx) * 4;
+              img.data[o] = v;
+              img.data[o + 1] = v;
+              img.data[o + 2] = Math.min(255, v + 12);
+              img.data[o + 3] = 255;
+            }
         }
       }
       ctx.putImageData(img, 0, 0);

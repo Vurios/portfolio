@@ -5,8 +5,9 @@ makes the channels): the project's mark, its name under it and one line in
 the set's pixel type, centred on the brand's own colour, the screen a
 little darker towards its edges in coarse dither, like the set's walls.
 DevTayo's is its mark, its line from the landing page and the address
-bar, as on its channel. The card already names the channel, so the cover
-does not.
+bar, as on its channel. Pieces of Home's is its title screen in 160 x 100
+pixels, as on its channel. The card already names the channel, so the
+cover does not.
 
     python -I tools/covers.py
 
@@ -19,7 +20,7 @@ UI, as on its logo (Windows has it).
 import importlib.util
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ROOT / "assets" / "images" / "projects"
@@ -226,7 +227,31 @@ def devtayo():
     return screen(bg, [logo, line, Address("DEVTAYO.PAGES.DEV")], [64, 72])
 
 
-COVERS = {"devtayo": devtayo, "saro": saro, "argusph": argusph, "library-assistant": library}
+def pieces_of_home():
+    """Pieces of Home's title screen in 160 x 100 pixels, like its channel:
+    the game's hints painted out (tools/tv-frames.py), and the view drawn
+    back so the title and the planet sit in the middle of the frame, the
+    sky carried on above and the haze to the sides. A palette of 40 colours
+    keeps the orange of OF."""
+    shot = _tv.title_screen()
+    left, top = 160, 200
+    wide = Image.new("RGB", (shot.width + 2 * left, shot.height + top))
+    wide.paste(shot, (left, top))
+    px, sp = wide.load(), shot.load()
+    for y in range(wide.height):
+        for x in range(wide.width):
+            sx, sy = x - left, y - top
+            if not (0 <= sx < shot.width and sy >= 0):
+                px[x, y] = sp[min(shot.width - 1, max(0, sx)), max(0, sy)]
+    small = wide.resize((W // CELL, H // CELL), Image.BOX)
+    small = ImageEnhance.Contrast(small).enhance(1.06)
+    small = ImageEnhance.Color(small).enhance(1.12)
+    small = small.filter(ImageFilter.UnsharpMask(radius=1, percent=60, threshold=2))
+    small = small.quantize(colors=40, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
+    return edges(small.convert("RGB").resize((W, H), Image.NEAREST))
+
+
+COVERS = {"pieces-of-home": pieces_of_home, "devtayo": devtayo, "saro": saro, "argusph": argusph, "library-assistant": library}
 
 
 if __name__ == "__main__":

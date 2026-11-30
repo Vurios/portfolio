@@ -40,7 +40,7 @@ assets/
   profile/              # portrait (kim.png), Open Graph card
   films/                # Pieces of Home trailer (0:57) and DevTayo launch film (2:54), with posters and subtitles
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
-  tv/                   # Kim TV's 96 x 72 frames: Kim at the anchor desk (and a blink), one per project
+  tv/                   # Kim TV's frames: Kim at the anchor desk (and a blink) at 192 x 144, one per project at 96 x 72
   thumbs/               # 208px copies of the project pictures for the thumbnail strips (tools/thumbs.py)
 tools/                # authoring tools, run by hand; the site never needs them
   tv-frames.py          # makes assets/tv/ from the portrait and the project pictures (needs Pillow)
@@ -91,7 +91,9 @@ the moment, then the details.
 The covers of DevTayo, SARO, ARGUSPH and the library system are
 `00-cover.webp`, made by `python -I tools/covers.py`: the project's Kim TV
 channel at full size, its mark, its name and one line in the set's pixel
-type, centred on the brand's colour. The library's says Bicol University in
+type, centred on the brand's colour. Pieces of Home's is its title screen
+in 160 x 100 pixels, the game's hints painted out and the view drawn back
+so the title and the planet sit in the middle. The library's says Bicol University in
 full. A cover already says its name, so its entry carries `chip: false`: the
 caption still names it in the strip and the lightbox, but no chip sits on
 it. The `01-logo.webp` files they are made from stay in the folders for the
@@ -160,7 +162,7 @@ publish a resized progressive JPEG — under about 150 KB for a cover or card,
 under about 300 KB for a gallery image, longest edge 1200 to 1600 px.
 Certificates are only resized and compressed, never cropped or retouched.
 
-**Portrait**: overwrite `assets/profile/kim.png` (transparent PNG, square). `og.png` is a separate file in the same folder and needs regenerating if the portrait changes. Kim TV's channel 01 is made from it by `tools/tv-frames.py`, where the face's features are placed by measurements taken on this photo (`EYES`, `SMILE` and the rows next to them): a new photo needs them measured again.
+**Portrait**: overwrite `assets/profile/kim.png` (transparent PNG, square). `og.png` is a separate file in the same folder and needs regenerating if the portrait changes. Kim TV's channel 01 is made from it by `tools/tv-frames.py`; only the eyes' boxes (`EYES`, which the blink shuts) are measured on this photo, so a new photo needs them measured again.
 
 ## Deployment
 
@@ -170,7 +172,7 @@ Live on Vercel as a static site with zero configuration. Every push to `main` re
 
 Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio with every light on, white as a cyclorama, for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
 
-The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk of a late-night show: a pixel portrait made from Kim's photo, its shapes and its light the photo's own, painted in a fixed palette of a few tones a region, with the eyes, the brows and the smile drawn where the photo has them and a rim of light from the window. It blinks now and then. Behind is the studio window with the city at night and a radio mast whose light blinks; on the desk, a monitor with an editor full of code and a blinking cursor, and a small trophy that glints. The lower third flips through who Kim is. Channels 02 to 06 are the projects, made from their own pictures by [tools/tv-frames.py](tools/tv-frames.py) and centred in the picture above the lower third: Pieces of Home on its title screen, DevTayo as its mark, its line and its address bar, and SARO, ARGUSPH and the library system (as Bicol University) as a centred stack of their mark, their name and one line in pixel type. The same title cards, at full size, are the covers of the project cards ([tools/covers.py](tools/covers.py)). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
+The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk of a late-night show. It has twice the screen's density: the canvas behind the 96 x 72 screen is 192 x 144, the set is drawn in 2 x 2 dots like every channel, and Kim in single ones, the photo shrunk into 32 colours with no dither, so the face has the dots to be Kim's and is still pixel art, with a rim of the window's light on the hair. At 96 x 72 the face had 25 dots across, and every way of drawing it came out distorted. It blinks now and then. Behind is the studio window with the city at night and a radio mast whose light blinks; on the desk, a monitor with an editor full of code and a blinking cursor, and a small trophy that glints. The lower third flips through who Kim is. Channels 02 to 06 are the projects, made from their own pictures by [tools/tv-frames.py](tools/tv-frames.py) and centred in the picture above the lower third: Pieces of Home on its title screen (the game's hints painted out), DevTayo as its mark, its line and its address bar, and SARO, ARGUSPH and the library system (as Bicol University) as a centred stack of their mark, their name and one line in pixel type. The same title cards, at full size, are the covers of the project cards ([tools/covers.py](tools/covers.py)). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
 
 The NASA Space Apps win is on the page without being the headline: the About trophy card, the Pieces of Home awards and the Achievements section carry it, and the set itself shows no award.
 
