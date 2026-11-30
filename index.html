@@ -31,7 +31,18 @@
     <!-- Favicon is Kuro's face, cut from assets/kuro/jess.png at runtime by
          js/kuro.js -->
 
-    <!-- Resolve the theme before first paint to avoid a flash -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Jersey+10&family=Silkscreen&display=swap"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Resolve the theme before first paint to avoid a flash. This sits after
+         the stylesheets on purpose: the parser waits for them here, so the
+         page is never laid out unstyled. (A reload would otherwise restore
+         its scroll against that tall unstyled layout and jump.) -->
     <script>
       (function () {
         var root = document.documentElement;
@@ -42,16 +53,16 @@
         } catch (e) {}
         // Dark by default; light only when the visitor chose it
         root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+        // A reload puts the page back where it was in one step, not with a
+        // long glide; smooth scrolling for links starts once it has loaded
+        root.style.scrollBehavior = "auto";
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            root.style.scrollBehavior = "";
+          }, 0);
+        });
       })();
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Jersey+10&family=Silkscreen&display=swap"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
