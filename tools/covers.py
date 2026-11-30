@@ -4,8 +4,8 @@ A cover is the project's Kim TV channel at full size (tools/tv-frames.py
 makes the channels): the project's mark, its name under it and one line in
 the set's pixel type, centred on the brand's own colour, the screen a
 little darker towards its edges in coarse dither, like the set's walls.
-DevTayo's is its mark, its line from the landing page and the address
-bar, as on its channel. Pieces of Home's is its title screen in 320 x 200
+DevTayo's is its mark, its line from the landing page and its address in
+a pixel link bar. Pieces of Home's is its title screen in 320 x 200
 pixels, finer than its channel so the title reads. The card already names
 the channel, so the cover does not.
 
@@ -109,55 +109,104 @@ class Line:
         pixel_text(draw, (W - self.width) // 2, y, self.s, self.colour, self.unit)
 
 
+# A finer pixel type for addresses: 5 x 7 capitals, the way an old
+# terminal sets them, so a link stays pixel art and still reads at a card's
+# size. "I", "." and "-" are narrower, as in a proportional terminal font.
+FONT7 = {
+    "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+    "B": ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
+    "C": [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
+    "D": ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+    "E": ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    "F": ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
+    "G": [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".####"],
+    "H": ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+    "I": ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
+    "K": ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
+    "L": ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
+    "M": ["#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#"],
+    "N": ["#...#", "#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#"],
+    "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "P": ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+    "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+    "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+    "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+    "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "V": ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."],
+    "Y": ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."],
+    "Z": ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
+    ".": [".", ".", ".", ".", ".", ".", "#"],
+    "-": ["...", "...", "...", "###", "...", "...", "..."],
+}
+GLOBE7 = ["..###..", ".#.#.#.", "#..#..#", "#######", "#..#..#", ".#.#.#.", "..###.."]
+ARROW7 = ["..#####", ".....##", "....#.#", "...#..#", "..#...#", ".#.....", "#......"]  # opens elsewhere
+
+
+def pixel_address(url):
+    """A site's address as a pixel link bar, on a grid of dots: a globe,
+    the address in the 5 x 7 capitals, underlined in coral, and the arrow of
+    a link that opens elsewhere, on a light bar with a dark outline, cut
+    corners and a hard shadow. Gives the dots as {(x, y): colour}, and the
+    bar's size in dots, its shadow included."""
+    url = url.upper()
+    tw = sum(len(FONT7[ch][0]) + 1 for ch in url) - 1
+    w, h = 1 + 2 + 7 + 3 + tw + 3 + 7 + 2 + 1, 14
+    dots = {}
+
+    def fill(x0, y0, x1, y1, colour):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                dots[(x, y)] = colour
+
+    def bar(d, colour):  # the bar's shape, its corners cut
+        fill(d + 1, d, d + w - 1, d + h, colour)
+        fill(d, d + 1, d + w, d + h - 1, colour)
+
+    def art(x0, y0, rows, colour):
+        for j, row in enumerate(rows):
+            for i, dot in enumerate(row):
+                if dot == "#":
+                    dots[(x0 + i, y0 + j)] = colour
+
+    bar(1, "#0b0d18")  # the shadow
+    bar(0, "#0b0d18")  # the outline
+    fill(1, 1, w - 1, h - 1, "#fbf9f5")
+    for x, y in ((1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)):
+        dots[(x, y)] = "#0b0d18"  # the outline turns the corners
+    art(3, 3, GLOBE7, "#5d6380")
+    x = 13
+    for ch in url:
+        art(x, 3, FONT7[ch], "#141826")
+        x += len(FONT7[ch][0]) + 1
+    fill(13, 11, 13 + tw, 12, "#e5604f")  # underlined, as links are
+    art(13 + tw + 3, 3, ARROW7, "#e5604f")
+    return dots, (w + 1, h + 1)
+
+
 class Address:
-    """A site's address as a link: a light bar with a globe, the address
-    in Segoe UI Semibold underlined in coral, and the arrow of a link that
-    opens elsewhere, on the site's hard shadow. Drawn smooth, four times
-    over and scaled down, so the address reads at a card's size without
-    taking the cover over."""
+    """The pixel link bar as a part of a cover, every dot `unit` px square:
+    big enough to read on a phone's card, small enough to leave the cover
+    to its picture."""
 
-    SS = 4  # drawn at four times the size, then scaled down
-
-    def __init__(self, url, size=52):
-        # every measure is for a 46 px address, scaled to the size asked for;
-        # 52 px keeps the address about 11 px tall on a phone's card
-        s = self.SS * size / 46
-        font = ImageFont.truetype(str(FONTS / "seguisb.ttf"), round(size * self.SS))
-        a, b, c, d = font.getbbox(url)
-        tw = c - a
-        pad, icon, gap, shadow = round(26 * s), round(30 * s), round(18 * s), round(6 * s)
-        bw, bh = pad + icon + gap + tw + gap + icon + pad, round(78 * s)
-        art = Image.new("RGBA", (bw + shadow, bh + shadow), (0, 0, 0, 0))
-        g = ImageDraw.Draw(art)
-        r = round(16 * s)
-        g.rounded_rectangle([shadow, shadow, bw + shadow - 1, bh + shadow - 1], r, fill="#0b0d18")
-        g.rounded_rectangle([0, 0, bw - 1, bh - 1], r, fill="#fbf9f5", outline="#0b0d18", width=round(3 * s))
-        cy = bh // 2
-        # the globe: a ring, its equator and one meridian
-        gx, gr, line = pad + icon // 2, icon // 2 - round(s), round(3 * s)
-        g.ellipse([gx - gr, cy - gr, gx + gr, cy + gr], outline="#5d6380", width=line)
-        g.ellipse([gx - gr // 2, cy - gr, gx + gr // 2, cy + gr], outline="#5d6380", width=line)
-        g.line([gx - gr, cy, gx + gr, cy], fill="#5d6380", width=line)
-        # the address and its underline, under the descenders, centred
-        # together on the bar
-        tx = pad + icon + gap
-        ascent, descent = font.getmetrics()
-        top = font.getbbox("d", anchor="ls")[1]  # the ascenders, above the baseline
-        under, rule = descent + round(2 * s), round(4 * s)  # the underline's top, below the baseline, and its weight
-        base = cy - (top + under + rule) // 2  # top is negative
-        g.text((tx - a, base), url, font=font, fill="#141826", anchor="ls")
-        g.rectangle([tx, base + under, tx + tw - 1, base + under + rule - 1], fill="#e5604f")
-        # the arrow out, up and to the right
-        ax, half, nib, stroke = tx + tw + gap + icon // 2, icon // 2 - round(4 * s), round(2 * s), round(5 * s)
-        g.line([ax - half, cy + half, ax + half, cy - half], fill="#e5604f", width=stroke)
-        g.line([ax - nib, cy - half, ax + half + nib, cy - half], fill="#e5604f", width=stroke)
-        g.line([ax + half, cy - half - nib, ax + half, cy + nib], fill="#e5604f", width=stroke)
-        self.art = art.resize((art.width // self.SS, art.height // self.SS), Image.LANCZOS)
-        self.width, self.height = self.art.size
+    def __init__(self, url, unit=6):
+        self.dots, (cols, rows) = pixel_address(url)
+        self.unit = unit
+        self.width, self.height = cols * unit, rows * unit
 
     def draw(self, card, draw, y, x=None):
+        u = self.unit
         x = (W - self.width) // 2 if x is None else x
-        card.paste(self.art, (x, y), self.art)
+        for (cx, cy), colour in self.dots.items():
+            draw.rectangle([x + cx * u, y + cy * u, x + (cx + 1) * u - 1, y + (cy + 1) * u - 1], fill=colour)
+
+    def image(self):
+        """The bar alone, on a clear ground, one px a dot."""
+        cols, rows = self.width // self.unit, self.height // self.unit
+        im = Image.new("RGBA", (cols, rows), (0, 0, 0, 0))
+        px = im.load()
+        for (cx, cy), colour in self.dots.items():
+            px[cx, cy] = tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+        return im
 
 
 def crop(path, box):

@@ -465,16 +465,29 @@ def title_screen():
 
 
 def devtayo():
-    """DevTayo's front page: its mark and its line, Tara, build tayo., from
-    the launch film's poster, centred above the lower third. The set shows
-    no address; the cover and the card carry the link."""
-    im = Image.open(FILMS / "devtayo-launch-film-poster.webp").convert("RGB")
-    bg = im.getpixel((4, 4))
-    head = im.crop((338, 90, 927, 326))
-    k = min(84 / head.width, 31 / head.height)
-    head = head.resize((round(head.width * k), round(head.height * k)), Image.LANCZOS)
+    """DevTayo's front page, set as its cover sets it (tools/covers.py): the
+    mark, then the landing page's line in two, Tara, build and tayo. under
+    its end, centred above the lower third. The set shows no address; the
+    cover and the card carry the link."""
+    page = Image.open(ROOT / "assets" / "images" / "_originals" / "projects" / "devtayo" / "02-landing.webp").convert("RGB")
+    bg = page.getpixel((700, 140))
+    logo = Image.open(ROOT / "assets" / "images" / "projects" / "devtayo" / "01-logo.webp").convert("RGB").crop((240, 222, 1358, 442))
+    one, two = page.crop((509, 160, 1080, 289)), page.crop((676, 295, 920, 432))
+    line = Image.new("RGB", (one.width, one.height + two.height - 6), bg)
+    line.paste(one, (0, 0))
+    line.paste(two, (676 - 509, one.height - 6))
+    # the stack at the cover's size (the mark 104 px tall, the line 318),
+    # then the whole of it brought down to the screen at once
+    logo = logo.resize((round(logo.width * 104 / logo.height), 104), Image.LANCZOS)
+    line = line.resize((round(line.width * 318 / line.height), 318), Image.LANCZOS)
+    gap = 44
+    stack = Image.new("RGB", (max(logo.width, line.width), logo.height + gap + line.height), bg)
+    stack.paste(logo, ((stack.width - logo.width) // 2, 0))
+    stack.paste(line, ((stack.width - line.width) // 2, logo.height + gap))
+    k = min(84 / stack.width, 46 / stack.height)
+    stack = stack.resize((round(stack.width * k), round(stack.height * k)), Image.LANCZOS)
     card = Image.new("RGB", (W, H), bg)
-    card.paste(head, ((W - head.width) // 2, (VISIBLE - head.height) // 2))
+    card.paste(stack, ((W - stack.width) // 2, (VISIBLE - stack.height) // 2))
     return card
 
 
