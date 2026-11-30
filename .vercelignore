@@ -10,4 +10,7 @@
 # Full-size originals and unpublished photos stay in the repo only
 /assets/images/_originals
 /assets/images/_unused
+# The logos the covers and Kim TV's channels are made from (tools/); the
+# page shows the covers
+/assets/images/projects/*/01-logo.webp
 *.md

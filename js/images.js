@@ -9,7 +9,10 @@
      alt      what the picture shows, for someone who cannot see it
      pos      optional object-position, when a centre crop would cut the
               part that matters (the placement line on an award card)
-     caption  optional chip on the slide, kept to a few words
+     caption  optional chip on the slide, kept to a few words; it also
+              names the picture in the strip and the lightbox
+     chip     false keeps the caption off the slide, for a cover that
+              already says its name
 
    A film is an entry with type: "film": src is the .mp4, poster is the
    still shown until play, duration is the running time as text, and tracks
@@ -18,8 +21,9 @@
    poster frame that leaves that corner clear.
    The poster is what the plate shows; the film loads only when played.
 
-   Order is the display order: for a project, the logo, then the login screen,
-   then the web hero, then features, with the phone slide last. An item with a
+   Order is the display order: for a project, its cover (made by
+   tools/covers.py, in the style of its Kim TV channel), then the login
+   screen, then the web hero, then features, with the phone slide last. An item with a
    single image renders as a plain image with no carousel controls; an empty
    list falls back to the halftone placeholder.
 
@@ -103,11 +107,12 @@ var IMAGES = {
       title: "DevTayo",
       images: [
         {
-          src: "assets/images/projects/devtayo/02-landing.webp",
+          src: "assets/images/projects/devtayo/00-cover.webp",
           w: 1600,
           h: 1000,
-          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every Bicol University campus listed below.",
-          caption: "Landing page"
+          alt: "DevTayo title card: the DevTayo mark and wordmark over its line, “Tara, build tayo.”, and its address, devtayo.pages.dev, in pixel type.",
+          caption: "DevTayo",
+          chip: false
         },
         {
           type: "film",
@@ -122,6 +127,13 @@ var IMAGES = {
           ],
           alt: "DevTayo launch film: Ysa and Kiko wake up inside an unfinished video and tour the real DevTayo site, from signing in to Spotlight Day. Taglish dialogue with English subtitles.",
           caption: "Launch film · 2:54"
+        },
+        {
+          src: "assets/images/projects/devtayo/02-landing.webp",
+          w: 1600,
+          h: 1000,
+          alt: "DevTayo landing page headed “Tara, build tayo.”, inviting Bicol University students to show what they make, find teammates by skill and catch the next hackathon, with every Bicol University campus listed below.",
+          caption: "Landing page"
         },
         {
           src: "assets/images/projects/devtayo/03-community-feed.webp",
@@ -164,13 +176,6 @@ var IMAGES = {
           h: 1000,
           alt: "Three phones showing DevTayo on mobile: the community feed, Find Teammates with a DevTayo ID card, and upcoming opportunities.",
           caption: "Mobile app"
-        },
-        {
-          src: "assets/images/projects/devtayo/01-logo.webp",
-          w: 1600,
-          h: 666,
-          alt: "DevTayo logo: a rounded D-shaped route mark ending in a coral stop, beside the DevTayo wordmark, on deep navy.",
-          caption: "DevTayo"
         }
       ]
     },
@@ -178,11 +183,12 @@ var IMAGES = {
       title: "SARO",
       images: [
         {
-          src: "assets/images/projects/saro/01-logo.webp",
+          src: "assets/images/projects/saro/00-cover.webp",
           w: 1600,
-          h: 666,
-          alt: "SARO logo: a white house-and-pin mark beside the SARO wordmark on deep navy.",
-          caption: "SARO"
+          h: 1000,
+          alt: "SARO title card: the white house-and-pin mark over the SARO wordmark and the line “Emergency dispatch” in pixel type, on deep navy.",
+          caption: "SARO",
+          chip: false
         },
         {
           src: "assets/images/projects/saro/02-operations-hero.webp",
@@ -225,11 +231,12 @@ var IMAGES = {
       title: "ARGUSPH",
       images: [
         {
-          src: "assets/images/projects/argusph/01-logo.webp",
+          src: "assets/images/projects/argusph/00-cover.webp",
           w: 1600,
-          h: 666,
-          alt: "ARGUSPH logo: a gold shield with a lightning bolt cut out of it, beside the ARGUSPH wordmark in white, on deep navy.",
-          caption: "ARGUSPH"
+          h: 1000,
+          alt: "ARGUSPH title card: the gold shield with a lightning bolt cut out of it, over the ARGUSPH wordmark and the line “Incident reporting” in pixel type, on deep navy.",
+          caption: "ARGUSPH",
+          chip: false
         },
         {
           src: "assets/images/projects/argusph/02-login.webp",
@@ -272,17 +279,18 @@ var IMAGES = {
       title: "AI-Integrated Book Collection System With Data Analytics",
       images: [
         {
-          src: "assets/images/projects/library-assistant/01-logo.webp",
+          src: "assets/images/projects/library-assistant/00-cover.webp",
           w: 1600,
-          h: 650,
-          alt: "BU Library Polangui Campus logo: the Bicol University seal beside the library wordmark, on deep navy.",
-          caption: "BU Library"
+          h: 1000,
+          alt: "Title card: the Bicol University Polangui seal over “Bicol University”, “Library · Polangui Campus” and the line “AI book collection” in pixel type, on deep navy.",
+          caption: "Bicol University Library",
+          chip: false
         },
         {
           src: "assets/images/projects/library-assistant/02-login.webp",
           w: 1600,
           h: 1000,
-          alt: "Current BU Library sign-in screen with catalog search, AI cover scanning and collection analysis features.",
+          alt: "Current sign-in screen of the Bicol University library system, Polangui Campus, with catalog search, AI cover scanning and collection analysis features.",
           caption: "Sign in"
         },
         {

@@ -25,6 +25,6 @@ STORY: visitor meets Kim's face on the set, reads the name and roles, flips thro
 
 FIRST VIEWPORT: fixed sidebar nav (>=1024px) with the ON AIR status, Philippine clock and numbered anchors. Hero: text left (ON AIR pill, typed name, typed roles, intro, email and resume keys, socials), the red set right with its guide and remote; on narrow screens the set comes first. Kuro sits on the set.
 
-FORM: numbered long scroll; project cards carry their channel, a thumbnail strip of every picture and a "watch on kim tv" key back to the set.
+FORM: numbered long scroll; project cards carry their channel, open on that channel's title card at full size (a centred stack: mark, name, one line in pixel type), a thumbnail strip of every picture and a "watch on kim tv" key back to the set.
 
 FINISH: unreviewed and undocumented is unfinished.

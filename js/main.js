@@ -276,7 +276,7 @@
   }
 
   /* Accepts a path string, a { src, caption } pair, or the full
-     { src, w, h, alt, pos, caption } record that js/images.js writes. */
+     { src, w, h, alt, pos, caption, chip } record that js/images.js writes. */
   function normalize(entry, i, altBase) {
     var e = typeof entry === "string" ? { src: entry } : entry;
     return {
@@ -288,7 +288,8 @@
       h: e.h || 0,
       alt: e.alt || altBase + " " + (i + 1),
       pos: e.pos || "",
-      caption: e.caption || ""
+      caption: e.caption || "",
+      chip: e.chip !== false
     };
   }
 
@@ -420,7 +421,9 @@
           startFilm(slide, it);
         });
         slide.appendChild(play);
-      } else if (it.caption) {
+      } else if (it.caption && it.chip) {
+        // a cover already says its name, so it keeps the caption for the
+        // strip and the lightbox but not as a chip on the slide
         var cap = el("p", "carousel__caption");
         cap.textContent = it.caption;
         slide.appendChild(cap);

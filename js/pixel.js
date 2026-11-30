@@ -696,7 +696,7 @@
         go: "see the project",
         tag: "ch 04",
         lines: ["SARO", "Emergency dispatch", "3rd at Ibalong"],
-        label: "The SARO logo, in pixels"
+        label: "The SARO mark over its name and its line, in pixels"
       },
       {
         id: "argusph",
@@ -706,7 +706,7 @@
         go: "see the project",
         tag: "ch 05",
         lines: ["ARGUSPH", "Incident reports", "Web and mobile"],
-        label: "The ARGUSPH logo, in pixels"
+        label: "The ARGUSPH shield over its name and its line, in pixels"
       },
       {
         id: "library-assistant",
@@ -715,8 +715,8 @@
         href: "#project-library-assistant",
         go: "see the project",
         tag: "ch 06",
-        lines: ["Book Collection", "AI and analytics", "Library system"],
-        label: "The library system's logo, in pixels"
+        lines: ["Book Collection", "AI and analytics", "Bicol University"],
+        label: "The Bicol University library system's seal over its name and its line, in pixels"
       }
     ];
     var frames = {};
