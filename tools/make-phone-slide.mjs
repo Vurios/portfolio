@@ -14,7 +14,7 @@
  * Point --browser at an existing Chromium if Playwright's own is missing.
  *
  * Usage:
- *   node scripts/make-phone-slide.mjs \
+ *   node tools/make-phone-slide.mjs \
  *     --out assets/images/projects/saro/06-mobile-app.webp \
  *     --bg "#1e2d6b" \
  *     --shot path/to/a.png --shot path/to/b.png --shot path/to/c.png

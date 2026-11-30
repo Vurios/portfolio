@@ -24,26 +24,32 @@ Then visit <http://localhost:8000>.
 
 ```
 index.html            # the whole site
+resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones
 css/styles.css        # tokens, layout, components, motion
 js/images.js          # the image lists: one entry per project / achievement
-js/main.js            # carousels, lightbox, theme, mobile menu, active nav, reveals, typed name and roles, clock
-js/pixel.js           # the pixel art: Kim TV in the hero, section glyphs, service icons, paper planes, remote keys
+js/main.js            # carousels and their thumbnail strips, lightbox, theme, mobile menu, active nav, reveals, typed name and roles, clock
+js/pixel.js           # the pixel art: Kim TV in the hero, section glyphs, service icons, envelopes, channel 07 in Contact, remote keys
 js/kuro.js            # Kuro, the cat: oneko.js sprites/idle logic (MIT) with smooth movement, wander / follow / stay modes, petting, drag, speech bubble, favicon
 assets/
   images/projects/      # one folder per project, numbered in display order
   images/achievements/  # one folder per award, numbered in display order
   images/internships/   # internship completion certificates (single image each)
   images/certificates/  # certificate scans (single image each)
-  images/_originals/    # every photo at full resolution, as delivered
-  images/_unused/       # shot but not published, with the reason in git log
+  images/_originals/    # every photo at full resolution, as delivered (kept in the repo, not deployed)
+  images/_unused/       # shot but not published, with the reason in git log (not deployed)
   profile/              # portrait (kim.png), Open Graph card
   films/                # Pieces of Home trailer (0:57) and DevTayo launch film (2:54), with posters and subtitles
   kuro/jess.png         # Kuro's sprite sheet: 256x128, 8x4 cells of 32x32, oneko layout
-  tv/                   # Kim TV's 96 x 72 frames: Kim's pixel portrait (and a blink), one per project
-tools/tv-frames.py    # makes assets/tv/ from the portrait and the project pictures (needs Pillow)
-resume.pdf            # shown by "view resume": a viewer dialog on desktop, the file itself on phones.
-                      # Exported from the developer resume source in resumes/ (gitignored, kept on this machine only,
-                      # together with the private photo version, which never ships with the site)
+  tv/                   # Kim TV's 96 x 72 frames: Kim at the anchor desk (and a blink), one per project
+tools/                # authoring tools, run by hand; the site never needs them
+  tv-frames.py          # makes assets/tv/ from the portrait and the project pictures (needs Pillow)
+  make-phone-slide.mjs  # composes portrait app screenshots into one landscape gallery slide
+PRODUCT.md            # who the site is for, what it must do, its look (read by the impeccable design skill)
+.impeccable/          # impeccable's notes on the page
+.claude/              # the impeccable skill and its helper agents, for Claude Code
+.vercelignore         # Vercel ships only index.html, resume.pdf, css/, js/ and assets/
+private/              # gitignored, kept on this machine only: the source photo and the resume sources
+                      # (resume.pdf is exported from private/resumes/; the photo version never ships)
 ```
 
 Kuro, the black cat, is built on [oneko.js](https://github.com/adryd325/oneko.js) by adryd (MIT, license kept in `js/kuro.js`). He sits on the page and scrolls with it. Clicking him (tapping, on phones) opens his tricks: **play ball** (click or tap the yarn ball to throw it; he chases, pounces and bats it back), **follow me** (desktop), **roam around**, **stay here** and **take a nap**. Roaming, he catches up when you scroll away from him, and he says a line about each section the first time you reach it. He reacts to films playing, the theme switch, copying the email and opening the resume. Drag him anywhere and he stays there; rest the cursor on him to pet him (the cursor turns to a grab hand and a tag says what he does). He remembers his mode and spot between visits. His sprite sheet is `assets/kuro/jess.png`; swap that file for another 256x128 oneko-layout sheet to change his look. The favicon is his face, cropped from the same sheet at runtime; there is no committed favicon file.
@@ -73,10 +79,14 @@ display order: `01-`, `02-`, `03-`. The first image is the cover, and it is
 the one the card shows. Order the rest as a story — the finished thing, then
 the moment, then the details.
 
-Missing files are skipped, so a card can be listed before its screenshots
-exist; when none of a card's files load, the dotted placeholder shows. Arrows,
-dots and the `1 / n` tally appear only when two or more images load. Every
-frame opens the lightbox on click, with arrow keys, swipe and Esc.
+Every listed file becomes a slide at once and loads as it nears the screen.
+A file that fails to load leaves its slide on the initials plate, so a card
+can be listed before its screenshots exist. With two or more images, arrows
+and the `1 / n` tally appear; project cards also get a strip of thumbnails
+under the frame (films marked with a play key), and the smaller galleries get
+dots. A picture close to the frame's shape fills it; any other shows whole, on
+bands of its own edge colours. Every frame opens the lightbox on click, with
+arrow keys, swipe and Esc.
 
 | Card | Config key | Folder |
 |---|---|---|
@@ -133,12 +143,14 @@ Certificates are only resized and compressed, never cropped or retouched.
 
 ## Deployment
 
-Live on Vercel as a static site with zero configuration. Every push to `main` redeploys.
+Live on Vercel as a static site with zero configuration. Every push to `main` redeploys. [.vercelignore](.vercelignore) keeps the deploy to the site itself, so the docs, the tools and the full-size originals stay in the repo only.
 
 ## Design
 
-Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio with the lights up for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
+Kim TV: a late-night broadcast in pixels, its own look and not a copy of the [GitHub profile](https://github.com/Vurios). A plum-black studio for the dark theme (the default) and the same studio by day, under a clear sky, for the light one; ON AIR red for actions, teal for the screen's own text. Jersey 10 for titles, Silkscreen for the screen's labels, Atkinson Hyperlegible Next and Mono to read, all from Google Fonts. Square pixel corners, hard shadows, a colour-bar rule after every section title, and sections that switch on like a set.
 
-The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim, live: a pixel portrait made from his photo that blinks now and then, with a graphic over his shoulder and a headline that flips along the bottom. Channels 02 to 06 are the projects, pixelated from their own pictures by [tools/tv-frames.py](tools/tv-frames.py). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
+The hero is a red retro set drawn in code by [js/pixel.js](js/pixel.js). Channel 01 is Kim at the anchor desk: a pixel portrait made from Kim's photo that blinks now and then, in a studio with an ON AIR sign, a video wall with a blinking cursor and a trophy glinting on the shelf, while the lower third flips through who Kim is. Channels 02 to 06 are the projects, pixelated from their own pictures by [tools/tv-frames.py](tools/tv-frames.py). The remote changes channel (with a burst of static), turns the set off (the picture folds to a line, then a dot) and pauses it; the screen's light spills onto the page in the colour of what is on; every project card has a "watch on kim tv" key. Contact ends on channel 07, an empty set waiting for your project. Kuro sits on top of the set on a first visit and likes sitting on the top edges of frames and cards. With reduced motion the set holds still on channel 01.
+
+The NASA Space Apps win is on the page without being the headline: the About trophy card, the Pieces of Home awards and the Achievements section carry it, and the set itself shows no award.
 
 The earlier designs are kept on branches: `bryl-design` (monochrome) and the pixel mission-control version in the history before this one.

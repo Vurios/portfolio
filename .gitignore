@@ -9,31 +9,27 @@ desktop.ini
 *.swp
 *.swo
 
-# Tooling (none required today, kept in case it gets added)
+# Tooling (the site itself needs none)
 node_modules/
 npm-debug.log*
 yarn-error.log*
+__pycache__/
 .vercel/
+.env*
 
-# Impeccable local overrides
-.impeccable/config.local.json
-.impeccable/live/
-
-# Claude Code local settings + downloaded impeccable engine binary
+# Claude Code and impeccable: local settings, the downloaded engine, scratch
 .claude/settings.local.json
 .claude/skills/impeccable/scripts/bin/
+.impeccable/config.local.json
+.impeccable/live/
 .impeccable/review/
 .impeccable/questions/
 .impeccable/hook.cache.json
 
-# Source photo (the web-ready cut-out lives in assets/profile/)
-DeGuzman_Photo.jpg
+# Other coding agents' local copies of the skills
+.agents/
+.codex/
 
-.vercel
-.env*
-
-DeGuzman_Photo.png
-
-# Resume sources and the private photo resume: kept on this machine, never deployed
-resumes/
-developer-resume-template.docx
+# Kept on this machine only, never committed or deployed: the source photo,
+# the resume sources and the photo resume
+private/

@@ -1,0 +1,13 @@
+# Vercel ships the site and nothing else. The rest of the repo is for
+# building and documenting it.
+/*
+!/index.html
+!/resume.pdf
+!/css
+!/js
+!/assets
+
+# Full-size originals and unpublished photos stay in the repo only
+/assets/images/_originals
+/assets/images/_unused
+*.md
